@@ -62,7 +62,7 @@
     "@rhumb/eslint-config": "workspace:*",
     "@rhumb/tsconfig": "workspace:*",
     "@trivago/prettier-plugin-sort-imports": "^6.0.2",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "@vitest/coverage-v8": "^5.1.1",
     "@vitest/ui": "^5.1.1",
     "eslint": "^10.15.0",
