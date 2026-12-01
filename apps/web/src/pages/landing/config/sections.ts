@@ -3,10 +3,10 @@ import type { TranslationKey } from "@shared/i18n";
 export const LANDING_SECTIONS = [
   { id: "overview", label: "site.rail.overview" },
   { id: "editor", label: "site.rail.editor" },
-  { id: "blocks", label: "site.rail.blocks" },
   { id: "standards", label: "site.rail.standards" },
   { id: "principles", label: "site.rail.principles" },
   { id: "agents", label: "site.rail.agents" },
+  { id: "blocks", label: "site.rail.blocks" },
   { id: "start", label: "site.rail.start" },
 ] as const satisfies readonly { id: string; label: TranslationKey }[];
 
