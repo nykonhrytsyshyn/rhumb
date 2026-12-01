@@ -1,0 +1,22 @@
+---
+title: "Common errors"
+description: "An error message starts with the line to fix. These are the usual ones."
+group: "Help"
+order: 9
+---
+
+# Common errors
+
+An error message starts with the line to fix. These are the usual ones.
+
+| Message | Meaning |
+| --- | --- |
+| `"style" is not supported yet` | Remove classDef, class, style, linkStyle, click and direction. Rhumb has no styling. |
+| `Expected a link such as -->` | Something between two blocks is not a line: look for an unquoted bracket in the text, a hyphen in an identifier, or & joining blocks. |
+| `Expected "]" after quoted text` | There is a double quote inside the text. Use ' or « » instead. |
+| `Unknown shape "..."` | Use one of the shape names; see Blocks by name and properties. |
+| `Missing "end" for the subgraph "..."` | Close every subgraph with end. |
+| `The frame "..." holds no blocks` | Put at least one block in the frame. |
+| `The comment "..." is not linked to a block or a frame` | Tie every comment to exactly one block or frame with `-.-`. |
+| `The loop "..." has no end to match` | Every loop start needs an end with the same name. |
+| `Diagram type "..." is not supported yet` | Rhumb draws flowcharts only; start with flowchart. |

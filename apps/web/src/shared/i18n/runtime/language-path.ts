@@ -18,12 +18,23 @@ export function pathForLanguage(language: Language): string {
   return language === DEFAULT_LANGUAGE ? "/" : `/${language}/`;
 }
 
-/** Whether the URL is one of the editor's own addresses, not an unknown one. */
-export function isEditorPath(pathname: string): boolean {
-  const segments = segmentsOf(pathname);
+/** The path without its language prefix: `/uk/docs/` becomes `/docs/`. */
+export function stripLanguagePrefix(pathname: string): string {
+  if (languageFromPath(pathname) === null) {
+    return pathname;
+  }
 
-  return (
-    segments.length === 0 ||
-    (segments.length === 1 && languageFromPath(pathname) !== null)
-  );
+  const rest = pathname.replace(/^\/[^/]+/, "");
+
+  return rest === "" ? "/" : rest;
+}
+
+/** The same page in a language: `/docs/` becomes `/uk/docs/` for Ukrainian. */
+export function withLanguagePrefix(
+  pathname: string,
+  language: Language,
+): string {
+  const bare = stripLanguagePrefix(pathname);
+
+  return language === DEFAULT_LANGUAGE ? bare : `/${language}${bare}`;
 }

@@ -1,12 +1,24 @@
+import { createHash } from "node:crypto";
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 
 import { type Plugin, build, createServer } from "vite";
 
-import type { AgentKitFile, AgentKitInput } from "@rhumb/agent-kit";
+import type {
+  AgentKitFile,
+  AgentKitFileInfo,
+  AgentKitInput,
+} from "@rhumb/agent-kit";
 
-interface KitModule {
+interface ServedFile {
+  readonly fileName: string;
+  readonly mime: string;
+  readonly data: Uint8Array;
+}
+
+export interface KitModule {
   readonly buildAgentKit: (input: AgentKitInput) => readonly AgentKitFile[];
+  readonly AGENT_KIT_FILES: readonly AgentKitFileInfo[];
 }
 
 const BASE_PATH = "/agents/";
@@ -31,7 +43,7 @@ function walk(dir: string): readonly string[] {
 }
 
 /** The texts of the content folder, by path inside it. */
-function readSources(): Readonly<Record<string, string>> {
+export function readSources(): Readonly<Record<string, string>> {
   return Object.fromEntries(
     walk(CONTENT_DIR).map((file) => [
       path.relative(CONTENT_DIR, file).split(path.sep).join("/"),
@@ -80,7 +92,7 @@ function packageVersion(root: string): string {
  * The kit is TypeScript of a workspace package, which Node cannot load by
  * itself, so it is loaded through a short-lived Vite server that transforms it.
  */
-async function loadKit(root: string): Promise<KitModule> {
+export async function loadKit(root: string): Promise<KitModule> {
   const server = await createServer({
     configFile: false,
     root,
@@ -97,14 +109,49 @@ async function loadKit(root: string): Promise<KitModule> {
   }
 }
 
-async function makeKit(root: string): Promise<readonly AgentKitFile[]> {
+async function makeKit(root: string): Promise<readonly ServedFile[]> {
   const kit = await loadKit(root);
-
-  return kit.buildAgentKit({
+  const files = kit.buildAgentKit({
     version: packageVersion(root),
     sources: readSources(),
     validator: await bundleValidator(),
   });
+
+  return [
+    ...files,
+    {
+      fileName: "index.json",
+      mime: "application/json; charset=utf-8",
+      data: new TextEncoder().encode(
+        makeIndex(kit, files, packageVersion(root)),
+      ),
+    },
+  ];
+}
+
+/** A machine-readable list of the files, so a tool need not parse a page. */
+function makeIndex(
+  kit: KitModule,
+  files: readonly AgentKitFile[],
+  version: string,
+): string {
+  return `${JSON.stringify(
+    {
+      name: "rhumb-diagrams",
+      version,
+      homepage: "https://rhumb.nykon.me",
+      files: files.map((file) => ({
+        id: file.id,
+        kind: kit.AGENT_KIT_FILES.find((info) => info.id === file.id)?.kind,
+        path: `${BASE_PATH}${file.fileName}`,
+        mime: file.mime,
+        bytes: file.data.byteLength,
+        sha256: createHash("sha256").update(file.data).digest("hex"),
+      })),
+    },
+    null,
+    2,
+  )}\n`;
 }
 
 /**
@@ -115,7 +162,7 @@ async function makeKit(root: string): Promise<readonly AgentKitFile[]> {
  */
 export function agentKit(): Plugin {
   let root = process.cwd();
-  let cached: Promise<readonly AgentKitFile[]> | undefined;
+  let cached: Promise<readonly ServedFile[]> | undefined;
 
   return {
     name: "rhumb:agent-kit",

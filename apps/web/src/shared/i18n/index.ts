@@ -8,10 +8,11 @@ export {
 } from "./constants";
 export {
   type InterpolationParams,
-  isEditorPath,
   languageFromPath,
   pathForLanguage,
+  stripLanguagePrefix,
   translate,
+  withLanguagePrefix,
 } from "./runtime";
 export {
   LOCALES_BY_LANGUAGE,

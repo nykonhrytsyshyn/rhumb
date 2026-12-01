@@ -1,12 +1,15 @@
 import type { JSX } from "react";
 
+import { useRouterState } from "@tanstack/react-router";
+
 import { DiagramCanvas } from "@widgets/diagram-canvas";
 import { EditorPanel } from "@widgets/editor-panel";
 
 import { LanguageSwitcher } from "@features/i18n";
 import { ThemeToggler } from "@features/theme";
 
-import { useT } from "@shared/i18n";
+import { useI18n } from "@shared/i18n";
+import { usePageMeta } from "@shared/lib/use-page-meta";
 
 import { EDITOR_TABS } from "../config/editor-tabs";
 import { useDeveloperMode } from "../model/use-developer-mode";
@@ -22,9 +25,19 @@ import {
 } from "./panel";
 
 export function EditorPage(): JSX.Element {
-  const t = useT();
+  const { t, language } = useI18n();
+  const pathname = useRouterState({
+    select: (state) => state.location.pathname,
+  });
   const page = useEditorPage();
   const developer = useDeveloperMode();
+
+  usePageMeta({
+    title: t("site.meta.editorTitle"),
+    description: t("site.meta.editorDescription"),
+    path: pathname,
+    language,
+  });
 
   const tabs = EDITOR_TABS.map((tab) => ({
     value: tab.value,

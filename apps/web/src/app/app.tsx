@@ -1,33 +1,18 @@
-import { type JSX, useEffect, useState } from "react";
+import type { JSX } from "react";
 
-import { EditorPage } from "@pages/editor";
-import { NotFoundPage } from "@pages/not-found";
+import { RouterProvider } from "@tanstack/react-router";
 
 import { ThemeProvider } from "@features/theme";
 
-import { isEditorPath } from "@shared/i18n";
 import { TooltipProvider } from "@shared/ui/tooltip";
 
+import { router } from "./router/router";
+
 export function App(): JSX.Element {
-  const [pathname, setPathname] = useState(() => window.location.pathname);
-
-  useEffect(() => {
-    const handlePopState = (): void => {
-      setPathname(window.location.pathname);
-    };
-
-    window.addEventListener("popstate", handlePopState);
-    return () => {
-      window.removeEventListener("popstate", handlePopState);
-    };
-  }, []);
-
-  const isNotFound = !isEditorPath(pathname);
-
   return (
     <ThemeProvider>
       <TooltipProvider delay={300}>
-        {isNotFound ? <NotFoundPage /> : <EditorPage />}
+        <RouterProvider router={router} />
       </TooltipProvider>
     </ThemeProvider>
   );

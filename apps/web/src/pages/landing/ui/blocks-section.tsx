@@ -1,0 +1,62 @@
+import type { JSX } from "react";
+
+import { IconArrowRight } from "@tabler/icons-react";
+import { Link } from "@tanstack/react-router";
+
+import { useLocalizedPath } from "@widgets/site-shell";
+
+import { DOCS_BLOCK_ROWS } from "@shared/config/docs-rows";
+import { useT } from "@shared/i18n";
+
+import { SectionFrame } from "./section-frame";
+import { SectionHeader } from "./section-header";
+import { SectionTitle } from "./section-title";
+
+export function BlocksSection(): JSX.Element {
+  const t = useT();
+  const localize = useLocalizedPath();
+
+  return (
+    <SectionFrame id="blocks">
+      <SectionHeader
+        id="blocks"
+        label={t("site.blocks.label")}
+        meta={t("site.blocks.meta", { count: DOCS_BLOCK_ROWS.length })}
+      />
+      <SectionTitle
+        title={t("site.blocks.title")}
+        accent={t("site.blocks.accent")}
+        text={t("site.blocks.text")}
+        side="center"
+        className="min-w-full"
+      />
+
+      <ul className="grid border-t sm:grid-cols-2 lg:grid-cols-3">
+        {DOCS_BLOCK_ROWS.map(([code, key], index) => (
+          <li
+            key={key}
+            className="flex flex-col gap-3 border-b p-5 sm:border-r sm:nth-[2n]:border-r-0 lg:nth-[2n]:border-r lg:nth-[3n]:border-r-0"
+          >
+            <span className="font-mono text-[11px] text-muted-foreground">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <code className="w-fit border bg-muted px-2 py-1 font-mono text-sm">
+              {code}
+            </code>
+            <span className="text-sm text-foreground/80">{t(key)}</span>
+          </li>
+        ))}
+      </ul>
+
+      <div className="px-6 py-5 md:px-10">
+        <Link
+          to={localize("/docs/blocks/")}
+          className="inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.14em] uppercase hover:underline"
+        >
+          {t("site.blocks.link")}
+          <IconArrowRight className="size-4" />
+        </Link>
+      </div>
+    </SectionFrame>
+  );
+}

@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
 
 import {
-  isEditorPath,
   languageFromPath,
   pathForLanguage,
+  stripLanguagePrefix,
+  withLanguagePrefix,
 } from "./language-path";
 
 describe("languageFromPath", () => {
@@ -26,13 +27,13 @@ describe("pathForLanguage", () => {
   });
 });
 
-describe("isEditorPath", () => {
-  it("accepts the root and the language roots only", () => {
-    expect(isEditorPath("/")).toBe(true);
-    expect(isEditorPath("/uk/")).toBe(true);
-    expect(isEditorPath("/uk")).toBe(true);
-    expect(isEditorPath("/uk/other")).toBe(false);
-    expect(isEditorPath("/docs/")).toBe(false);
-    expect(isEditorPath("/nope")).toBe(false);
+describe("stripLanguagePrefix and withLanguagePrefix", () => {
+  it("moves a page between languages", () => {
+    expect(stripLanguagePrefix("/uk/docs/blocks/")).toBe("/docs/blocks/");
+    expect(stripLanguagePrefix("/uk/")).toBe("/");
+    expect(stripLanguagePrefix("/docs/")).toBe("/docs/");
+    expect(withLanguagePrefix("/docs/", "uk")).toBe("/uk/docs/");
+    expect(withLanguagePrefix("/uk/docs/", "en")).toBe("/docs/");
+    expect(withLanguagePrefix("/", "uk")).toBe("/uk/");
   });
 });
