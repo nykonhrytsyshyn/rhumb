@@ -13,6 +13,8 @@ export const badgeVariants = cva(
         outline: "border-border text-muted-foreground [a]:hover:bg-muted",
         "outline-secondary":
           "border-border text-secondary-foreground [a]:hover:bg-secondary/80",
+        "outline-blurred":
+          "border-border bg-background/60 text-muted-foreground backdrop-blur-sm [a]:hover:bg-background/80",
         ghost:
           "hover:bg-muted hover:text-muted-foreground dark:hover:bg-muted/50",
         link: "text-primary underline-offset-4 hover:underline",

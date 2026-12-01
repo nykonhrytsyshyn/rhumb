@@ -22,7 +22,7 @@ export function DocsSidebar({
 
   return (
     <>
-      <div className="border-b lg:hidden">
+      <div className="border-b pt-20 lg:hidden">
         <button
           type="button"
           aria-expanded={open}
@@ -55,7 +55,7 @@ export function DocsSidebar({
 
       <nav
         aria-label={t("site.docs.sidebar")}
-        className="sticky top-12 hidden h-[calc(100dvh-3rem)] overflow-y-auto border-r p-6 lg:block"
+        className="sticky top-0 hidden h-dvh overflow-y-auto border-r p-6 pt-24 lg:block"
       >
         <DocsNavList groups={groups} current={current} />
       </nav>

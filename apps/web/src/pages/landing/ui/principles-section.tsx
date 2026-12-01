@@ -10,6 +10,7 @@ import {
 } from "@tabler/icons-react";
 
 import { useT } from "@shared/i18n";
+import { Reveal } from "@shared/ui/reveal";
 
 import { SectionFrame } from "./section-frame";
 import { SectionHeader } from "./section-header";
@@ -44,13 +45,15 @@ export function PrinciplesSection(): JSX.Element {
 
       <ul className="grid border-t sm:grid-cols-2 lg:grid-cols-3">
         {ITEMS.map(({ id, icon: Icon }, index) => (
-          <li
+          <Reveal
+            as="li"
             key={id}
-            className="flex flex-col gap-4 border-b p-6 sm:border-r sm:nth-[2n]:border-r-0 lg:nth-[2n]:border-r lg:nth-[3n]:border-r-0 lg:nth-last-[-n+3]:border-b-0"
+            delay={(index % 3) * 80}
+            className="group flex flex-col gap-4 border-b p-6 transition-colors hover:bg-muted/50 sm:border-r sm:nth-[2n]:border-r-0 lg:nth-[2n]:border-r lg:nth-[3n]:border-r-0 lg:nth-last-[-n+3]:border-b-0"
           >
             <div className="flex items-center justify-between">
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border">
-                <Icon className="size-5 text-muted-foreground" />
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border transition-colors group-hover:bg-foreground group-hover:text-background">
+                <Icon className="size-5 text-muted-foreground group-hover:text-background" />
               </span>
 
               <span className="font-mono text-[11px] text-muted-foreground">
@@ -65,7 +68,7 @@ export function PrinciplesSection(): JSX.Element {
             <p className="text-sm text-muted-foreground">
               {t(`site.principles.items.${id}.text`)}
             </p>
-          </li>
+          </Reveal>
         ))}
       </ul>
     </SectionFrame>

@@ -6,11 +6,6 @@ export interface SiteLink {
   readonly path: string;
 }
 
-export const NAV_LINKS: readonly SiteLink[] = [
-  { id: "overview", label: "site.nav.overview", path: "/about/" },
-  { id: "docs", label: "site.nav.docs", path: "/docs/" },
-];
-
 export const EDITOR_PATH = "/";
 
 export interface FooterLink extends SiteLink {

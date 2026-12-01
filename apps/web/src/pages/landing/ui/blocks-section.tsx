@@ -7,6 +7,7 @@ import { useLocalizedPath } from "@widgets/site-shell";
 
 import { DOCS_BLOCK_ROWS } from "@shared/config/docs-rows";
 import { useT } from "@shared/i18n";
+import { Reveal } from "@shared/ui/reveal";
 
 import { SectionFrame } from "./section-frame";
 import { SectionHeader } from "./section-header";
@@ -33,18 +34,20 @@ export function BlocksSection(): JSX.Element {
 
       <ul className="grid border-t sm:grid-cols-2 lg:grid-cols-3">
         {DOCS_BLOCK_ROWS.map(([code, key], index) => (
-          <li
+          <Reveal
+            as="li"
             key={key}
-            className="flex flex-col gap-3 border-b p-5 sm:border-r sm:nth-[2n]:border-r-0 lg:nth-[2n]:border-r lg:nth-[3n]:border-r-0"
+            delay={(index % 3) * 60}
+            className="group flex flex-col gap-3 border-b p-5 transition-colors hover:bg-muted/50 sm:border-r sm:nth-[2n]:border-r-0 lg:nth-[2n]:border-r lg:nth-[3n]:border-r-0"
           >
             <span className="font-mono text-[11px] text-muted-foreground">
               {String(index + 1).padStart(2, "0")}
             </span>
-            <code className="w-fit border bg-muted px-2 py-1 font-mono text-sm">
+            <code className="w-fit border bg-muted px-2 py-1 font-mono text-sm transition-colors group-hover:bg-foreground group-hover:text-background">
               {code}
             </code>
             <span className="text-sm text-foreground/80">{t(key)}</span>
-          </li>
+          </Reveal>
         ))}
       </ul>
 

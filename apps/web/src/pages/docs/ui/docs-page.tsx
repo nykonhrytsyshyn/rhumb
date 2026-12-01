@@ -43,13 +43,13 @@ export function DocsPage(): JSX.Element {
   });
 
   return (
-    <SiteShell>
+    <SiteShell back>
       <div className="mx-auto grid max-w-7xl border-x lg:grid-cols-[16rem_minmax(0,1fr)] xl:grid-cols-[16rem_minmax(0,1fr)_16rem]">
         <DocsSidebar groups={groups} current={slug} />
 
         <article className="flex min-w-0 flex-col justify-between">
           {entry === undefined ? (
-            <div className="docs-prose px-6 py-10 md:px-10 md:py-14">
+            <div className="docs-prose px-6 pt-10 pb-10 md:px-10 md:pb-14 lg:pt-24">
               <h1>{t("site.docs.notFound")}</h1>
               <p>
                 <Link to={localize("/docs/")}>{t("site.docs.back")}</Link>
@@ -63,7 +63,7 @@ export function DocsPage(): JSX.Element {
                 </p>
               ) : null}
 
-              <div className="docs-prose px-6 py-10 md:px-10 md:py-14">
+              <div className="docs-prose px-6 pt-10 pb-10 md:px-10 md:pb-14 lg:pt-24">
                 <entry.Content components={DOCS_COMPONENTS} />
               </div>
 

@@ -23,7 +23,7 @@ export function DocsToc({ headings }: DocsTocProps): JSX.Element | null {
   return (
     <nav
       aria-label={t("site.docs.toc")}
-      className="sticky top-12 hidden max-h-[calc(100dvh-3rem)] overflow-y-auto border-l p-6 xl:block"
+      className="sticky top-0 hidden max-h-dvh overflow-y-auto border-l p-6 pt-24 xl:block"
     >
       {items.length > 0 && (
         <>

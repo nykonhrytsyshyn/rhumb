@@ -16,13 +16,20 @@
     "github": "GitHub",
     "home": "Rhumb home",
     "main": "Main navigation",
-    "language": "Language"
+    "language": "Language",
+    "back": "Back"
   },
   "hero": {
     "title": "Flowcharts by the standard.",
     "text": "Write Mermaid-like text. Rhumb draws the block diagram the way GOST 19.701-90 or ISO 5807 requires, then exports it as SVG, PNG, JPEG or WebP.",
     "open": "Open the editor",
-    "docs": "Read the docs"
+    "docs": "Read the docs",
+    "chips": {
+      "formats": "SVG · PNG · JPEG · WebP",
+      "open": "Open source",
+      "offline": "Works offline"
+    },
+    "phoneAlt": "The Rhumb editor on a phone"
   },
   "rail": {
     "overview": "Overview",
@@ -77,7 +84,10 @@
     "font": "Font",
     "unit": "mm",
     "builtIn": "Built in",
-    "link": "How standards work"
+    "link": "How standards work",
+    "thick": "Thick line",
+    "arrow": "Arrowhead",
+    "gap": "Block gap"
   },
   "principles": {
     "label": "Principles",
@@ -162,5 +172,41 @@
     "notFound": "This page of the documentation does not exist.",
     "back": "Back to the documentation",
     "markdown": "View as Markdown"
+  },
+  "menu": {
+    "title": "Navigate",
+    "here": "You are here",
+    "language": "Language",
+    "theme": "Theme",
+    "source": {
+      "title": "Source code",
+      "text": "Open source on GitHub, MIT license."
+    },
+    "cards": {
+      "editor": {
+        "title": "Editor",
+        "text": "Open the app and draw a flowchart from text."
+      },
+      "overview": {
+        "title": "Overview",
+        "text": "What Rhumb is and how it works."
+      },
+      "docs": {
+        "title": "Documentation",
+        "text": "The whole syntax with examples to copy."
+      },
+      "standards": {
+        "title": "Standards",
+        "text": "ISO 5807 and profiles you can edit."
+      },
+      "blocks": {
+        "title": "Blocks",
+        "text": "Every block and its short form."
+      },
+      "agents": {
+        "title": "AI agents",
+        "text": "Skills, prompts and llms.txt."
+      }
+    }
   }
 }

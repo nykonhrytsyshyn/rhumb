@@ -1,0 +1,174 @@
+/* Animated lines in the manner of the banner: wavy contours with a sheen. */
+.flow-lines {
+  --flow-base: color-mix(in oklab, var(--foreground) 9%, transparent);
+  --flow-peak: color-mix(in oklab, var(--foreground) 55%, transparent);
+
+  pointer-events: none;
+  background-image: linear-gradient(
+    100deg,
+    var(--flow-base) 0%,
+    var(--flow-base) 38%,
+    var(--flow-peak) 50%,
+    var(--flow-base) 62%,
+    var(--flow-base) 100%
+  );
+  background-size: 300% 100%;
+  mask-image: url("/assets/flow-lines.svg");
+  mask-size: cover;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  animation:
+    flow-sheen 11s linear infinite,
+    flow-drift 28s ease-in-out infinite alternate;
+}
+
+@keyframes flow-sheen {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: 0% 0;
+  }
+}
+
+@keyframes flow-drift {
+  from {
+    mask-position: 48% 50%;
+  }
+
+  to {
+    mask-position: 52% 54%;
+  }
+}
+
+/* Registration marks set where two borders cross. */
+.corner-plus {
+  position: absolute;
+  z-index: 1;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+  translate: -6px -6px;
+  opacity: 0.25;
+}
+
+.corner-plus::before,
+.corner-plus::after {
+  content: "";
+  position: absolute;
+  background: var(--foreground);
+}
+
+.corner-plus::before {
+  top: 6px;
+  left: 0;
+  width: 13px;
+  height: 1px;
+}
+
+.corner-plus::after {
+  top: 0;
+  left: 6px;
+  width: 1px;
+  height: 13px;
+}
+
+/* Entrances. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.rise {
+  animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1)
+    calc(var(--reveal-base, 0s) + var(--d, 0s)) both;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition:
+    opacity 0.7s ease var(--d, 0s),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s);
+}
+
+.reveal[data-in="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -10px;
+  }
+}
+
+.float-y {
+  animation: float-y var(--duration, 7s) ease-in-out var(--delay, 0s) infinite;
+}
+
+@keyframes scan {
+  from {
+    transform: translateY(-100%);
+  }
+
+  to {
+    transform: translateY(320%);
+  }
+}
+
+@keyframes curtain-out {
+  to {
+    opacity: 0;
+  }
+}
+
+.intro-curtain {
+  animation: curtain-out 0.8s ease 0.7s forwards;
+}
+
+.intro-logo {
+  animation: fade-in 0.25s ease 1.45s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-lines,
+  .float-y,
+  .rise,
+  .scan {
+    animation: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+.scan {
+  animation: scan 7s linear infinite;
+}

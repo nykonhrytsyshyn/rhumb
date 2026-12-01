@@ -1,6 +1,7 @@
 import type { JSX, ReactNode } from "react";
 
 import { cn } from "@shared/lib/cn";
+import { CornerPlus } from "@shared/ui/corner-plus";
 
 import type { LandingSectionId } from "../config/sections";
 
@@ -21,10 +22,17 @@ export function SectionFrame({
     <section
       id={id}
       data-landing-section={id}
-      className={cn("relative scroll-mt-12", !last && "lg:border-b")}
+      className={cn("relative", !last && "lg:border-b")}
     >
-      <div className={cn("mx-auto max-w-7xl lg:border-x", className)}>
+      <div className={cn("relative mx-auto max-w-7xl lg:border-x", className)}>
         {children}
+
+        {last ? null : (
+          <>
+            <CornerPlus top="100%" left="-1px" className="max-lg:hidden" />
+            <CornerPlus top="100%" left="100%" className="max-lg:hidden" />
+          </>
+        )}
       </div>
     </section>
   );

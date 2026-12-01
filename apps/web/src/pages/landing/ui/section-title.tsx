@@ -1,6 +1,7 @@
 import type { JSX } from "react";
 
 import { cn } from "@shared/lib/cn";
+import { Reveal } from "@shared/ui/reveal";
 
 export interface SectionTitleProps {
   readonly title: string;
@@ -18,7 +19,7 @@ export function SectionTitle({
   className,
 }: SectionTitleProps): JSX.Element {
   return (
-    <div
+    <Reveal
       className={cn(
         "flex max-w-3xl flex-col gap-6 px-6 py-14 md:px-10 md:py-20",
         side === "left" && "items-start text-left",
@@ -37,6 +38,6 @@ export function SectionTitle({
       <p className="max-w-2xl text-base text-muted-foreground md:text-lg">
         {text}
       </p>
-    </div>
+    </Reveal>
   );
 }
