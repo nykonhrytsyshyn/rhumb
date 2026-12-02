@@ -1,4 +1,4 @@
-import { type CSSProperties, type JSX, useLayoutEffect, useRef } from "react";
+import { type JSX, useLayoutEffect, useRef } from "react";
 
 import { FlowLines } from "@shared/ui/flow-lines";
 
@@ -20,13 +20,8 @@ const SCROLL_KEYS = new Set([
   "End",
 ]);
 
-const LINES_ON_BLACK = {
-  "--flow-base": "rgb(255 255 255 / 0.07)",
-  "--flow-peak": "rgb(255 255 255 / 0.5)",
-} as CSSProperties;
-
 export function HeroIntro({ onDone }: HeroIntroProps): JSX.Element {
-  const logo = useRef<HTMLImageElement>(null);
+  const logo = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
     const element = logo.current;
@@ -62,8 +57,6 @@ export function HeroIntro({ onDone }: HeroIntroProps): JSX.Element {
       const heroLogo = document.getElementById("hero-logo");
       const cornerLogo = document.getElementById("corner-logo");
 
-      const hash = window.location.hash;
-      const hashId = hash.startsWith("#") ? hash.slice(1) : hash;
       const overviewRect = overview?.getBoundingClientRect();
       const heroRect = heroLogo?.getBoundingClientRect();
 
@@ -72,9 +65,6 @@ export function HeroIntro({ onDone }: HeroIntroProps): JSX.Element {
         heroTop: heroRect?.top ?? 0,
         heroBottom: heroRect?.bottom ?? 0,
         viewportHeight: window.innerHeight,
-        hash,
-        hasHashTarget:
-          hashId !== "" && document.getElementById(hashId) !== null,
       });
 
       const target =
@@ -131,20 +121,26 @@ export function HeroIntro({ onDone }: HeroIntroProps): JSX.Element {
 
   return (
     <div aria-hidden="true" className="fixed inset-0 z-200 touch-none">
-      <div className="intro-curtain absolute inset-0 overflow-hidden bg-black">
-        <div className="absolute inset-0" style={LINES_ON_BLACK}>
-          <FlowLines />
-        </div>
+      <div className="intro-curtain absolute inset-0 overflow-hidden bg-background">
+        <FlowLines className="opacity-70" />
       </div>
 
-      <img
-        ref={logo}
-        src="/assets/logo/logo-text-dark.png"
-        width={2850}
-        height={681}
-        alt=""
-        className="fixed h-auto opacity-0"
-      />
+      <div ref={logo} className="fixed opacity-0">
+        <img
+          src="/assets/logo/logo-text-light.png"
+          width={1900}
+          height={454}
+          alt=""
+          className="h-auto w-full dark:hidden"
+        />
+        <img
+          src="/assets/logo/logo-text-dark.png"
+          width={2850}
+          height={681}
+          alt=""
+          className="hidden h-auto w-full dark:block"
+        />
+      </div>
     </div>
   );
 }

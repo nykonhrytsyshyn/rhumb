@@ -7,28 +7,11 @@ const base = {
   heroTop: 200,
   heroBottom: 310,
   viewportHeight: 900,
-  hash: "",
-  hasHashTarget: false,
 } as const;
 
 describe("resolveIntroTarget", () => {
-  it("targets the hero logo at the top of the page", () => {
+  it("targets the hero logo when the hero section is on screen", () => {
     expect(resolveIntroTarget(base)).toBe("hero");
-    expect(
-      resolveIntroTarget({ ...base, hash: "#overview", hasHashTarget: true }),
-    ).toBe("hero");
-  });
-
-  it("targets the corner logo when opening another section via hash", () => {
-    expect(
-      resolveIntroTarget({ ...base, hash: "#standards", hasHashTarget: true }),
-    ).toBe("corner");
-  });
-
-  it("targets the hero logo when the hash does not match any section", () => {
-    expect(
-      resolveIntroTarget({ ...base, hash: "#missing", hasHashTarget: false }),
-    ).toBe("hero");
   });
 
   it("targets the corner logo when scrolled past the hero section", () => {

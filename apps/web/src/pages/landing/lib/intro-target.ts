@@ -3,8 +3,6 @@ export interface HeroVisibilityInput {
   readonly heroTop: number;
   readonly heroBottom: number;
   readonly viewportHeight: number;
-  readonly hash: string;
-  readonly hasHashTarget: boolean;
 }
 
 export type IntroTargetKind = "hero" | "corner" | "none";
@@ -16,14 +14,8 @@ export function resolveIntroTarget({
   heroTop,
   heroBottom,
   viewportHeight,
-  hash,
-  hasHashTarget,
 }: HeroVisibilityInput): IntroTargetKind {
-  const hashId = hash.startsWith("#") ? hash.slice(1) : hash;
-  const hashTargetsOtherSection =
-    hashId !== "" && hashId !== "overview" && hasHashTarget;
-
-  if (hashTargetsOtherSection || overviewBottom < CORNER_LOGO_THRESHOLD) {
+  if (overviewBottom < CORNER_LOGO_THRESHOLD) {
     return "corner";
   }
 
