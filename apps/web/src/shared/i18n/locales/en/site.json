@@ -1,0 +1,208 @@
+{
+  "meta": {
+    "editorTitle": "Rhumb: flowcharts by GOST 19.701-90 and ISO 5807",
+    "editorDescription": "Free online flowchart maker: write Mermaid-like text and get a block diagram that follows GOST 19.701-90 or ISO 5807. Export SVG, PNG, JPEG and WebP.",
+    "landingTitle": "About Rhumb: a free flowchart editor for GOST and ISO standards",
+    "landingDescription": "Rhumb is a free, open-source editor that draws flowcharts from Mermaid-like text by GOST 19.701-90 or ISO 5807. Runs in your browser, works offline, exports SVG, PNG, JPEG and WebP.",
+    "docsTitle": "{title} · Rhumb documentation"
+  },
+  "nav": {
+    "overview": "Overview",
+    "docs": "Docs",
+    "standards": "Standards",
+    "agents": "AI agents",
+    "launch": "Launch app",
+    "menu": "Menu",
+    "github": "GitHub",
+    "home": "Rhumb home",
+    "main": "Main navigation",
+    "language": "Language",
+    "back": "Back"
+  },
+  "hero": {
+    "title": "Flowcharts by the standard.",
+    "text": "Write Mermaid-like text. Rhumb draws the block diagram the way GOST 19.701-90 or ISO 5807 requires, then exports it as SVG, PNG, JPEG or WebP.",
+    "open": "Open the editor",
+    "docs": "Read the docs",
+    "chips": {
+      "formats": "SVG · PNG · JPEG · WebP",
+      "open": "Open source",
+      "offline": "Works offline"
+    },
+    "phoneAlt": "The Rhumb editor on a phone"
+  },
+  "rail": {
+    "overview": "Overview",
+    "editor": "The editor",
+    "blocks": "The blocks",
+    "standards": "Standards",
+    "principles": "Principles",
+    "agents": "AI agents",
+    "start": "Get started"
+  },
+  "editor": {
+    "label": "The editor",
+    "meta": "Text in · standard out",
+    "title": "Text in.",
+    "accent": "Standard out.",
+    "text": "Type on the left and the diagram is redrawn as you go. A mistake is reported with the line to fix. Switch the standard and the same text is drawn again, now by different rules.",
+    "tabs": {
+      "code": "Code",
+      "config": "Config",
+      "library": "Library",
+      "docs": "Docs"
+    },
+    "captions": {
+      "code": "Write the diagram as text, with highlighting, samples and an instant redraw.",
+      "config": "Pick GOST 19.701-90, ISO 5807 or a standard of your own, and tune every value.",
+      "library": "Save diagrams in your browser, search them and compare versions before you overwrite one.",
+      "docs": "The whole syntax is one tab away, with examples you can copy."
+    },
+    "alt": {
+      "code": "The Code tab of the Rhumb editor",
+      "config": "The Config tab of the Rhumb editor",
+      "library": "The library of saved diagrams in Rhumb",
+      "docs": "The Docs tab of the Rhumb editor"
+    }
+  },
+  "blocks": {
+    "label": "The blocks",
+    "meta": "{count} blocks · one syntax",
+    "title": "Every block",
+    "accent": "of the standard.",
+    "text": "From process and decision to loop limits, parallel actions and transfers of control. Each block has a short form you can type, and a name you can use instead.",
+    "link": "Read the blocks reference"
+  },
+  "standards": {
+    "label": "Standards",
+    "meta": "Profiles you can edit",
+    "title": "A standard is",
+    "accent": "a profile.",
+    "text": "Block sizes, line widths, fonts and the sides on which branches leave are values in a JSON profile. Switch it and the same text is redrawn. Start your own from a built-in one and share the file.",
+    "grid": "Grid",
+    "line": "Line",
+    "font": "Font",
+    "unit": "mm",
+    "builtIn": "Built in",
+    "link": "How standards work",
+    "thick": "Thick line",
+    "arrow": "Arrowhead",
+    "gap": "Block gap"
+  },
+  "principles": {
+    "label": "Principles",
+    "meta": "Shared by every diagram",
+    "title": "Built to be",
+    "accent": "trusted.",
+    "text": "Rhumb is a small, strict tool. These rules hold for every diagram you draw.",
+    "items": {
+      "open": {
+        "title": "Open source",
+        "text": "Every line is on GitHub under the MIT license. Read it, fork it, build on it."
+      },
+      "local": {
+        "title": "In your browser",
+        "text": "Diagrams are drawn and saved on your device. There is no account and no upload."
+      },
+      "offline": {
+        "title": "Works offline",
+        "text": "Install it as an app and keep drawing without a connection."
+      },
+      "strict": {
+        "title": "A strict parser",
+        "text": "Anything the syntax does not allow is an error with a line number, so a diagram never half-works."
+      },
+      "agents": {
+        "title": "Agent-ready",
+        "text": "Skills, prompts and Markdown documentation let AI assistants write diagrams Rhumb accepts."
+      },
+      "languages": {
+        "title": "English and Ukrainian",
+        "text": "The interface and the documentation come in both languages, with light and dark themes."
+      }
+    }
+  },
+  "agents": {
+    "label": "AI agents",
+    "meta": "Skills, prompts, llms.txt",
+    "title": "Teach your AI",
+    "accent": "the syntax.",
+    "text": "An assistant knows Mermaid, but not the blocks and rules that are Rhumb's own. Give it the skill or a prompt and it writes diagrams that draw on the first try.",
+    "docs": "Read about AI agents",
+    "llms": "llms.txt for tools"
+  },
+  "start": {
+    "label": "Get started",
+    "meta": "No sign-up",
+    "title": "Start",
+    "accent": "drawing.",
+    "text": "Free, open source and ready in a browser tab.",
+    "open": "Open the editor",
+    "docs": "Read the documentation"
+  },
+  "footer": {
+    "tagline": "Flowcharts by the standard, drawn from text.",
+    "product": "Product",
+    "documentation": "Documentation",
+    "ai": "For AI",
+    "editor": "Editor",
+    "overview": "Overview",
+    "quickStart": "Quick start",
+    "blocks": "Blocks",
+    "lines": "Lines",
+    "errors": "Common errors",
+    "standards": "Standards",
+    "export": "Export",
+    "agentKit": "Agent kit",
+    "llms": "llms.txt",
+    "llmsFull": "Full documentation (Markdown)",
+    "repository": "Source code",
+    "security": "Security",
+    "author": "Author",
+    "copyright": "© {year} Rhumb · v{version}",
+    "license": "Free and open source"
+  },
+  "docs": {
+    "sidebar": "Documentation",
+    "toc": "On this page",
+    "previous": "Previous",
+    "next": "Next",
+    "menu": "Documentation menu",
+    "notTranslated": "This page is not translated yet, so it is shown in English.",
+    "notFound": "This page of the documentation does not exist.",
+    "back": "Back to the documentation",
+    "markdown": "View as Markdown"
+  },
+  "menu": {
+    "title": "Navigate",
+    "here": "You are here",
+    "language": "Language",
+    "theme": "Theme",
+    "source": {
+      "title": "Source code",
+      "text": "Open source on GitHub, MIT license."
+    },
+    "cards": {
+      "editor": {
+        "title": "Editor",
+        "text": "Open the app and draw a flowchart from text."
+      },
+      "overview": {
+        "title": "Overview",
+        "text": "What Rhumb is and how it works."
+      },
+      "docs": {
+        "title": "Documentation",
+        "text": "The whole syntax with examples to copy."
+      },
+      "standards": {
+        "title": "Standards",
+        "text": "ISO 5807 and profiles you can edit."
+      },
+      "agents": {
+        "title": "AI agents",
+        "text": "Skills, prompts and llms.txt."
+      }
+    }
+  }
+}

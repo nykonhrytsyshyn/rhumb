@@ -1,6 +1,6 @@
 {
   "name": "@rhumb/flowchart",
-  "version": "26.11.6",
+  "version": "26.12.1",
   "private": true,
   "type": "module",
   "exports": {
@@ -17,7 +17,7 @@
     "@rhumb/layout-elk": "workspace:*",
     "@rhumb/source-mermaid": "workspace:*",
     "@rhumb/tsconfig": "workspace:*",
-    "elkjs": "^0.12.1",
-    "vite": "^8.3.8"
+    "elkjs": "^0.12.2",
+    "vite": "^8.4.0"
   }
 }

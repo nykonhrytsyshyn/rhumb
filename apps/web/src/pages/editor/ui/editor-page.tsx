@@ -1,4 +1,6 @@
-import type { JSX } from "react";
+import { type JSX, useLayoutEffect } from "react";
+
+import { useRouterState } from "@tanstack/react-router";
 
 import { DiagramCanvas } from "@widgets/diagram-canvas";
 import { EditorPanel } from "@widgets/editor-panel";
@@ -6,7 +8,8 @@ import { EditorPanel } from "@widgets/editor-panel";
 import { LanguageSwitcher } from "@features/i18n";
 import { ThemeToggler } from "@features/theme";
 
-import { useT } from "@shared/i18n";
+import { useI18n } from "@shared/i18n";
+import { usePageMeta } from "@shared/lib/use-page-meta";
 
 import { EDITOR_TABS } from "../config/editor-tabs";
 import { useDeveloperMode } from "../model/use-developer-mode";
@@ -22,9 +25,31 @@ import {
 } from "./panel";
 
 export function EditorPage(): JSX.Element {
-  const t = useT();
+  const { t, language } = useI18n();
+  const pathname = useRouterState({
+    select: (state) => state.location.pathname,
+  });
   const page = useEditorPage();
   const developer = useDeveloperMode();
+
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0);
+
+    const root = document.documentElement;
+    const previousOverflow = root.style.overflow;
+    root.style.overflow = "hidden";
+
+    return () => {
+      root.style.overflow = previousOverflow;
+    };
+  }, []);
+
+  usePageMeta({
+    title: t("site.meta.editorTitle"),
+    description: t("site.meta.editorDescription"),
+    path: pathname,
+    language,
+  });
 
   const tabs = EDITOR_TABS.map((tab) => ({
     value: tab.value,
@@ -33,7 +58,7 @@ export function EditorPage(): JSX.Element {
   }));
 
   return (
-    <main className="relative flex h-dvh w-full overflow-hidden">
+    <main className="fixed inset-0 flex overflow-hidden">
       <h1 className="sr-only">
         {t("common.app.name")}: {t("common.app.tagline")}
       </h1>

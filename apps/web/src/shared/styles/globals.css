@@ -1,5 +1,6 @@
 @import "./theme.css";
 @import "./fonts.css";
+@import "./effects.css";
 
 @layer base {
   ::-webkit-scrollbar {
@@ -31,7 +32,7 @@
   }
 
   body {
-    @apply bg-background text-foreground antialiased;
+    @apply overflow-x-clip bg-background text-foreground antialiased;
 
     font-variant-ligatures: none;
   }

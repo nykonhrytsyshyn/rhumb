@@ -1,10 +1,13 @@
 import type { JSX } from "react";
 
+import { useRouter, useRouterState } from "@tanstack/react-router";
+
 import {
   LANGUAGE_OPTIONS,
   type Language,
   isLanguage,
   useI18n,
+  withLanguagePrefix,
 } from "@shared/i18n";
 import {
   Select,
@@ -24,6 +27,11 @@ export function LanguageSwitcher({
   onChange,
 }: LanguageSwitcherProps): JSX.Element {
   const { t, language, setLanguage } = useI18n();
+  const router = useRouter();
+  const unknownPage = useRouterState({
+    select: (state) =>
+      state.matches.some((match) => match.status === "notFound"),
+  });
 
   return (
     <Select
@@ -32,6 +40,15 @@ export function LanguageSwitcher({
         if (typeof value === "string" && isLanguage(value)) {
           onChange?.(value);
           setLanguage(value);
+
+          if (!unknownPage) {
+            const { pathname } = window.location;
+
+            void router.navigate({
+              href: `${withLanguagePrefix(pathname, value)}${window.location.search}${window.location.hash}`,
+              replace: true,
+            });
+          }
         }
       }}
     >

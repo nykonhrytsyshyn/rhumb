@@ -1,9 +1,14 @@
+import mdx from "@mdx-js/rollup";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
+import rehypeSlug from "rehype-slug";
+import remarkFrontmatter from "remark-frontmatter";
+import remarkGfm from "remark-gfm";
+import remarkMdxFrontmatter from "remark-mdx-frontmatter";
 import { VitePWA } from "vite-plugin-pwa";
 import { defineConfig } from "vitest/config";
 
-import { agentKit, notFoundShell } from "./vite";
+import { agentKit, notFoundShell, rehypeToc, seo } from "./vite";
 
 /**
  * Vite configuration.
@@ -12,8 +17,22 @@ import { agentKit, notFoundShell } from "./vite";
  */
 export default defineConfig({
   plugins: [
+    {
+      enforce: "pre",
+      ...mdx({
+        include: /\.mdx?$/,
+        format: "detect",
+        remarkPlugins: [
+          remarkGfm,
+          remarkFrontmatter,
+          [remarkMdxFrontmatter, { name: "metadata" }],
+        ],
+        rehypePlugins: [rehypeSlug, rehypeToc],
+      }),
+    },
     react(),
     tailwindcss(),
+    seo(),
     notFoundShell(),
     agentKit(),
     VitePWA({
@@ -25,6 +44,7 @@ export default defineConfig({
         description:
           "Draw flowcharts from Mermaid-like text in the style required by standards.",
         categories: ["productivity", "developer", "utilities", "design"],
+        lang: "en",
         start_url: "/",
         scope: "/",
         id: "/",
@@ -145,6 +165,8 @@ export default defineConfig({
           /^\/\.well-known\//,
           /^\/manifest\.webmanifest$/,
           /^\/agents\//,
+          /\.md$/,
+          /^\/llms.*\.txt$/,
         ],
       },
     }),

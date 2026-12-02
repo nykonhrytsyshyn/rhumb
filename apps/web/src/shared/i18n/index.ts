@@ -6,7 +6,14 @@ export {
   type Language,
   type LanguageOptionItem,
 } from "./constants";
-export { type InterpolationParams, translate } from "./runtime";
+export {
+  type InterpolationParams,
+  languageFromPath,
+  pathForLanguage,
+  stripLanguagePrefix,
+  translate,
+  withLanguagePrefix,
+} from "./runtime";
 export {
   LOCALES_BY_LANGUAGE,
   type Messages,

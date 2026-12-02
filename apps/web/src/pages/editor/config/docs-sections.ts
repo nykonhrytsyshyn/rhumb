@@ -1,6 +1,3 @@
-import type { TranslationKey } from "@shared/i18n";
-
-import type { DocsExampleId } from "./docs-examples";
 import {
   DOCS_BLOCK_ROWS,
   DOCS_ERROR_ROWS,
@@ -8,7 +5,10 @@ import {
   DOCS_FRAME_ROWS,
   DOCS_LINE_ROWS,
   type DocsRow,
-} from "./docs-rows";
+} from "@shared/config/docs-rows";
+import type { TranslationKey } from "@shared/i18n";
+
+import type { DocsExampleId } from "./docs-examples";
 
 export type DocsItem =
   | { readonly kind: "text"; readonly key: TranslationKey }

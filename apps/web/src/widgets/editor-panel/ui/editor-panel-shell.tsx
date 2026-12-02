@@ -36,8 +36,8 @@ export function EditorPanelShell({
           "z-30 flex shrink-0 flex-col overflow-hidden bg-background",
 
           // Mobile: fixed height, reveal the panel by translating it.
-          "fixed inset-x-0 bottom-0 h-[72dvh] border-t",
-          "translate-y-[calc(100%-2.5rem)]",
+          "absolute inset-x-0 bottom-0 h-[72%] border-t",
+          "translate-y-[calc(100%-2.5rem-env(safe-area-inset-bottom))]",
           "transition-transform duration-300 ease-out",
           "data-[open=true]:translate-y-0",
           "motion-reduce:transition-none",

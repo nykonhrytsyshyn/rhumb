@@ -4,6 +4,10 @@
   "copied": "Copied",
   "wrap": "Wrap lines",
   "example": "Example",
+  "links": {
+    "about": "About Rhumb",
+    "full": "Full documentation"
+  },
   "start": {
     "title": "Quick start",
     "text": "A diagram is plain text. Rhumb redraws it as you type; an error message tells you which line to fix.",

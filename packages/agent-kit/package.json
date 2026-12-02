@@ -1,6 +1,6 @@
 {
   "name": "@rhumb/agent-kit",
-  "version": "26.11.6",
+  "version": "26.12.1",
   "description": "Skills and prompts that teach AI agents to write Rhumb diagrams",
   "type": "module",
   "private": true,
@@ -20,6 +20,6 @@
     "@rhumb/layout-elk": "workspace:*",
     "@rhumb/profiles": "workspace:*",
     "@rhumb/tsconfig": "workspace:*",
-    "elkjs": "^0.12.1"
+    "elkjs": "^0.12.2"
   }
 }
