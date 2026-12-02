@@ -1,4 +1,4 @@
-import type { JSX } from "react";
+import { type JSX, useLayoutEffect } from "react";
 
 import { useRouterState } from "@tanstack/react-router";
 
@@ -32,6 +32,18 @@ export function EditorPage(): JSX.Element {
   const page = useEditorPage();
   const developer = useDeveloperMode();
 
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0);
+
+    const root = document.documentElement;
+    const previousOverflow = root.style.overflow;
+    root.style.overflow = "hidden";
+
+    return () => {
+      root.style.overflow = previousOverflow;
+    };
+  }, []);
+
   usePageMeta({
     title: t("site.meta.editorTitle"),
     description: t("site.meta.editorDescription"),
@@ -46,7 +58,7 @@ export function EditorPage(): JSX.Element {
   }));
 
   return (
-    <main className="relative flex h-dvh w-full overflow-hidden">
+    <main className="fixed inset-0 flex overflow-hidden">
       <h1 className="sr-only">
         {t("common.app.name")}: {t("common.app.tagline")}
       </h1>

@@ -23,11 +23,15 @@ export function DiagramCanvasSlot({
     "top-right": "absolute top-3 right-3",
     "bottom-left": cn(
       "absolute left-3 flex items-center gap-2 md:bottom-3",
-      fullscreen ? "bottom-3" : "bottom-12",
+      fullscreen
+        ? "bottom-3"
+        : "bottom-[calc(3rem+env(safe-area-inset-bottom))]",
     ),
     "bottom-right": cn(
       "absolute right-3 flex items-center gap-2 md:bottom-3",
-      fullscreen ? "bottom-3" : "bottom-12",
+      fullscreen
+        ? "bottom-3"
+        : "bottom-[calc(3rem+env(safe-area-inset-bottom))]",
     ),
   }[position];
 
