@@ -1,7 +1,12 @@
 import type { JSX } from "react";
 
-import { useT } from "@shared/i18n";
+import { IconBook, IconInfoCircle } from "@tabler/icons-react";
+import { Link } from "@tanstack/react-router";
+
+import { useI18n, withLanguagePrefix } from "@shared/i18n";
+import { cn } from "@shared/lib/cn";
 import { Accordion } from "@shared/ui/accordion";
+import { ButtonGroup, buttonVariants } from "@shared/ui/button";
 
 import { DOCS_SECTIONS } from "../../../config/docs-sections";
 import { useScrollMemory } from "../../../lib/use-scroll-memory";
@@ -9,7 +14,7 @@ import { useDocsState } from "../../../model/use-docs-state";
 import { DocsSectionView } from "./docs-section";
 
 export function DocsTab(): JSX.Element {
-  const t = useT();
+  const { language, t } = useI18n();
   const { open, setOpen } = useDocsState();
   const ref = useScrollMemory("docs");
 
@@ -28,6 +33,32 @@ export function DocsTab(): JSX.Element {
       />
 
       <p className="text-muted-foreground">{t("docs.intro")}</p>
+
+      <ButtonGroup className="w-full">
+        <Link
+          to={withLanguagePrefix("/about/", language)}
+          data-slot="button"
+          className={cn(
+            buttonVariants({ variant: "outline" }),
+            "min-w-0 flex-1 overflow-hidden",
+          )}
+        >
+          <IconInfoCircle className="shrink-0" />
+          <span className="min-w-0 truncate">{t("docs.links.about")}</span>
+        </Link>
+
+        <Link
+          to={withLanguagePrefix("/docs/", language)}
+          data-slot="button"
+          className={cn(
+            buttonVariants({ variant: "outline" }),
+            "min-w-0 flex-1 overflow-hidden",
+          )}
+        >
+          <IconBook className="shrink-0" />
+          <span className="min-w-0 truncate">{t("docs.links.full")}</span>
+        </Link>
+      </ButtonGroup>
 
       <Accordion
         multiple
