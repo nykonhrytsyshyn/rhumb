@@ -8,7 +8,6 @@ import { cn } from "@shared/lib/cn";
 
 import type { MenuCard } from "../../config/menu-cards";
 import { useLocalizedPath } from "../../model/use-localized-path";
-import { MENU_ART } from "./art";
 
 export interface NavMenuCardProps {
   readonly card: MenuCard;
@@ -25,7 +24,6 @@ export function NavMenuCard({
 }: NavMenuCardProps): JSX.Element {
   const t = useT();
   const localize = useLocalizedPath();
-  const Art = MENU_ART[card.id];
 
   return (
     <Link
@@ -34,7 +32,8 @@ export function NavMenuCard({
       aria-current={active ? "page" : undefined}
       style={{ animationDelay: `${String(120 + index * 55)}ms` }}
       className={cn(
-        "group relative flex aspect-square animate-in flex-col justify-between overflow-hidden bg-background p-5 transition-colors duration-300 fade-in-0 fill-mode-both slide-in-from-bottom-3 hover:bg-muted",
+        "group relative flex animate-in flex-col justify-between overflow-hidden bg-background p-5 transition-colors duration-300 fade-in-0 fill-mode-both slide-in-from-bottom-3 hover:bg-muted",
+        card.wide === true ? "col-span-2 aspect-[2/1]" : "aspect-square",
         card.primary === true &&
           "bg-foreground text-background hover:bg-foreground/90",
       )}
@@ -49,24 +48,30 @@ export function NavMenuCard({
 
       <div
         aria-hidden="true"
-        className={cn(
-          "pointer-events-none absolute right-0 bottom-[14%] left-[10%] z-0 aspect-video text-muted-foreground transition-colors group-hover:text-foreground",
-          card.primary === true &&
-            "text-background/70 group-hover:text-background",
-        )}
+        className="pointer-events-none absolute inset-x-0 top-4 bottom-[10%] z-0 flex items-center justify-end"
       >
-        <div className="size-full origin-right transition-transform duration-500 ease-out group-hover:scale-105">
-          <Art />
+        <div className="aspect-square h-full translate-x-[15%] translate-y-[5%]">
+          <img
+            src={card.image}
+            alt=""
+            width={512}
+            height={512}
+            className="size-full object-contain transition-transform duration-500 ease-out group-hover:scale-105"
+          />
         </div>
       </div>
 
       <div
         aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-2/5 [mask-image:linear-gradient(to_bottom,transparent_0%,black_65%)] backdrop-blur-sm"
+      />
+      <div
+        aria-hidden="true"
         className={cn(
-          "pointer-events-none absolute inset-x-0 bottom-0 z-10 h-3/5 [mask-image:linear-gradient(to_bottom,transparent,black_55%)] backdrop-blur-md transition-colors duration-300",
+          "pointer-events-none absolute inset-x-0 bottom-0 z-10 h-1/2 [mask-image:linear-gradient(to_bottom,transparent_0%,black_75%)] backdrop-blur-xl transition-colors duration-300",
           card.primary === true
-            ? "bg-linear-to-t from-foreground via-foreground/85 to-transparent group-hover:from-foreground/90 group-hover:via-foreground/75"
-            : "bg-linear-to-t from-background via-background/85 to-transparent group-hover:from-muted group-hover:via-muted/85",
+            ? "bg-foreground/30 group-hover:bg-foreground/35"
+            : "bg-background/30 group-hover:bg-muted/35",
         )}
       />
 

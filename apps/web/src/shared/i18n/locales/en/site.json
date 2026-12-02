@@ -199,10 +199,6 @@
         "title": "Standards",
         "text": "ISO 5807 and profiles you can edit."
       },
-      "blocks": {
-        "title": "Blocks",
-        "text": "Every block and its short form."
-      },
       "agents": {
         "title": "AI agents",
         "text": "Skills, prompts and llms.txt."

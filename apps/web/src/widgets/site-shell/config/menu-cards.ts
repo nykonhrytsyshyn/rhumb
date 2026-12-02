@@ -1,14 +1,16 @@
 import type { TranslationKey } from "@shared/i18n";
 
-export type MenuArtId =
-  "editor" | "overview" | "docs" | "standards" | "blocks" | "agents";
+export type MenuCardId =
+  "editor" | "overview" | "docs" | "standards" | "agents";
 
 export interface MenuCard {
-  readonly id: MenuArtId;
+  readonly id: MenuCardId;
   readonly path: string;
   readonly title: TranslationKey;
   readonly text: TranslationKey;
+  readonly image: string;
   readonly primary?: boolean;
+  readonly wide?: boolean;
 }
 
 export const MENU_CARDS: readonly MenuCard[] = [
@@ -17,37 +19,37 @@ export const MENU_CARDS: readonly MenuCard[] = [
     path: "/",
     title: "site.menu.cards.editor.title",
     text: "site.menu.cards.editor.text",
+    image: "/assets/nav-cards/editor_512.webp",
     primary: true,
+    wide: true,
   },
   {
     id: "overview",
     path: "/about/",
     title: "site.menu.cards.overview.title",
     text: "site.menu.cards.overview.text",
+    image: "/assets/nav-cards/rhumb_512.webp",
   },
   {
     id: "docs",
     path: "/docs/",
     title: "site.menu.cards.docs.title",
     text: "site.menu.cards.docs.text",
+    image: "/assets/nav-cards/documentation_512.webp",
   },
   {
     id: "standards",
     path: "/docs/standards/",
     title: "site.menu.cards.standards.title",
     text: "site.menu.cards.standards.text",
-  },
-  {
-    id: "blocks",
-    path: "/docs/blocks/",
-    title: "site.menu.cards.blocks.title",
-    text: "site.menu.cards.blocks.text",
+    image: "/assets/nav-cards/ruler_512.webp",
   },
   {
     id: "agents",
     path: "/docs/ai-agents/",
     title: "site.menu.cards.agents.title",
     text: "site.menu.cards.agents.text",
+    image: "/assets/nav-cards/agent_512.webp",
   },
 ];
 

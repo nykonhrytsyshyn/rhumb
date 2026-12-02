@@ -1,6 +1,6 @@
 import type { JSX } from "react";
 
-import { IconMenu2, IconX } from "@tabler/icons-react";
+import { IconMenu, IconX } from "@tabler/icons-react";
 
 import { useT } from "@shared/i18n";
 import { Button } from "@shared/ui/button";
@@ -27,7 +27,7 @@ export function NavMenuButton({
         key={open ? "x" : "menu"}
         className="inline-flex animate-in duration-300 fade-in-90 spin-in-270"
       >
-        {open ? <IconX className="size-5" /> : <IconMenu2 className="size-5" />}
+        {open ? <IconX className="size-5" /> : <IconMenu className="size-5" />}
       </span>
     </Button>
   );
