@@ -22,7 +22,7 @@ export function DocsSidebar({
 
   return (
     <>
-      <div className="border-b pt-20 lg:hidden">
+      <div className="border-b sm:pt-20 lg:hidden">
         <button
           type="button"
           aria-expanded={open}

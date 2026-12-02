@@ -20,7 +20,6 @@ export function NavMenuButton({
     <Button
       variant="outline-blurred"
       aria-label={t("site.nav.menu")}
-      aria-expanded={open}
       onClick={onToggle}
       className="relative z-110 size-14 rounded-full"
     >

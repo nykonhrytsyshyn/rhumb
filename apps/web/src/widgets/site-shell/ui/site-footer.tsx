@@ -21,8 +21,10 @@ export function SiteFooter(): JSX.Element {
   const localize = useLocalizedPath();
 
   return (
-    <footer className="border-t">
-      <div className="mx-auto grid max-w-7xl border-x md:grid-cols-5">
+    <footer className="border-t max-sm:border-b">
+      {/* Footer content */}
+      <div className="mx-auto grid max-w-7xl md:grid-cols-5 xl:border-x">
+        {/* Logo and tagline */}
         <div className="flex flex-col gap-4 p-6 md:col-span-2 md:p-8">
           <img
             src="/assets/logo/text-light.png"
@@ -40,6 +42,7 @@ export function SiteFooter(): JSX.Element {
           </p>
         </div>
 
+        {/* Footer links */}
         {FOOTER_GROUPS.map((group) => (
           <nav key={group.title} aria-label={t(group.title)} className={CELL}>
             <h2 className={LABEL}>{t(group.title)}</h2>
@@ -59,7 +62,9 @@ export function SiteFooter(): JSX.Element {
         ))}
       </div>
 
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 border-x border-t px-6 py-4 md:px-8">
+      {/* Footer bottom */}
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 border-t px-6 py-4 md:px-8 xl:border-x">
+        {/* Copyright and version */}
         <span className={LABEL}>
           {t("site.footer.copyright", {
             year: new Date().getFullYear(),
@@ -67,6 +72,7 @@ export function SiteFooter(): JSX.Element {
           })}
         </span>
 
+        {/* Additional links */}
         <nav className="flex">
           <Button size="xs" variant="text" className={LABEL}>
             <Link to={SITE.repositoryUrl}>{t("site.footer.repository")}</Link>

@@ -22,15 +22,15 @@ export function SectionFrame({
     <section
       id={id}
       data-landing-section={id}
-      className={cn("relative", !last && "lg:border-b")}
+      className={cn("relative", !last && "border-b")}
     >
-      <div className={cn("relative mx-auto max-w-7xl lg:border-x", className)}>
+      <div className={cn("relative mx-auto max-w-7xl xl:border-x", className)}>
         {children}
 
         {last ? null : (
           <>
-            <CornerPlus top="100%" left="-1px" className="max-lg:hidden" />
-            <CornerPlus top="100%" left="100%" className="max-lg:hidden" />
+            <CornerPlus top="100%" left="-1px" className="max-xl:hidden" />
+            <CornerPlus top="100%" left="100%" className="max-xl:hidden" />
           </>
         )}
       </div>
