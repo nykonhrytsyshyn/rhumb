@@ -38,7 +38,7 @@ export function HeroSection({
       <div className="absolute inset-0 opacity-60" aria-hidden="true" />
       <FlowLines className="opacity-70" />
 
-      <div className="relative mx-auto grid min-h-dvh max-w-[90rem] items-center px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
+      <div className="relative mx-auto grid min-h-svh max-w-360 items-center px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
         <div className="flex flex-col items-start gap-7 max-lg:pt-6">
           <div
             id="hero-logo"
@@ -104,7 +104,7 @@ export function HeroSection({
           alt={t("site.hero.phoneAlt")}
           width={1920}
           height={992}
-          className="block h-auto w-full"
+          className="block h-auto w-full max-sm:hidden"
         />
       </div>
     </section>
