@@ -12,6 +12,7 @@ import {
   agentKit,
   markdownNegotiation,
   notFoundShell,
+  pagesWorker,
   rehypeToc,
   seo,
 } from "./vite";
@@ -41,6 +42,7 @@ export default defineConfig({
     seo(),
     notFoundShell(),
     markdownNegotiation(),
+    pagesWorker(),
     agentKit(),
     VitePWA({
       registerType: "autoUpdate",
@@ -165,7 +167,7 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ["**/*.{js,css,html,ico,png,svg,woff2}"],
-        globIgnores: ["404.html"],
+        globIgnores: ["404.html", "_worker.js"],
         navigateFallbackDenylist: [
           /\/[^/]+\.[a-z0-9]+$/i,
           /^\/\.well-known\//,
