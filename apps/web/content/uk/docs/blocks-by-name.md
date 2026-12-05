@@ -1,6 +1,6 @@
 ---
 title: "Блоки за назвою та властивості"
-description: "Будь-який блок можна записати й так: A@{ shape: name, label: \"текст\" } з назвами форм, які використовує Mermaid (`doc`, `sl-rect`, `trap-t`, `fork`, ...); Rhumb додає `seq-store`, `loop-start` і `loop-end`. У тих с"
+description: "Запис блоку за назвою форми через A@{ shape: name } і властивості, які може мати блок."
 group: "Довідник"
 order: 4
 ---

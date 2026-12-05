@@ -43,10 +43,11 @@ import {
 } from "../../../lib/export-diagram";
 import type { RenderState } from "../../../model/diagram";
 import { useExportActions } from "../../../model/use-export-actions";
-import { useExportSettings } from "../../../model/use-export-settings";
+import type { ExportSettingsModel } from "../../../model/use-export-settings";
 import { ExportSettingsDialog } from "./export-settings-dialog";
 
 export interface ActionsSectionProps {
+  readonly model: ExportSettingsModel;
   readonly source: string;
   readonly profile: StandardProfile | undefined;
   readonly rendered: RenderState;
@@ -54,13 +55,13 @@ export interface ActionsSectionProps {
 }
 
 export function ActionsSection({
+  model,
   source,
   profile,
   rendered,
   diagramName,
 }: ActionsSectionProps): JSX.Element {
   const t = useT();
-  const model = useExportSettings();
   const actions = useExportActions(
     source,
     profile,

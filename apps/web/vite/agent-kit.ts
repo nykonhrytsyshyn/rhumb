@@ -10,6 +10,8 @@ import type {
   AgentKitInput,
 } from "@rhumb/agent-kit";
 
+import { readZip } from "./zip-reader";
+
 interface ServedFile {
   readonly fileName: string;
   readonly mime: string;
@@ -154,6 +156,71 @@ function makeIndex(
   )}\n`;
 }
 
+const DISCOVERY_DIR = ".well-known/agent-skills";
+const DISCOVERY_SCHEMA =
+  "https://schemas.agentskills.io/discovery/0.2.0/schema.json";
+
+function skillDescription(skillMd: string): string {
+  const match = /^description:\s*(".*")\s*$/m.exec(skillMd);
+
+  return match?.[1] === undefined ? "" : String(JSON.parse(match[1]));
+}
+
+/**
+ * The skill laid out for the Agent Skills Discovery index: its files under
+ * `/.well-known/agent-skills/<name>/` and an `index.json` that lists it with
+ * the digest of its `SKILL.md`, so an installer can find and update it.
+ */
+function skillDiscovery(
+  zip: Uint8Array,
+): ReadonlyMap<string, Uint8Array | string> {
+  const entries = readZip(zip);
+  const output = new Map<string, Uint8Array | string>();
+  let skillMd: Uint8Array | undefined;
+  let name = "";
+
+  for (const [entry, data] of entries) {
+    const [folder, ...rest] = entry.split("/");
+
+    if (folder === undefined || rest.length === 0) {
+      continue;
+    }
+
+    name = folder;
+    output.set(`${DISCOVERY_DIR}/${folder}/${rest.join("/")}`, data);
+
+    if (rest.join("/") === "SKILL.md") {
+      skillMd = data;
+    }
+  }
+
+  if (skillMd === undefined) {
+    throw new Error("The skill archive has no SKILL.md");
+  }
+
+  output.set(
+    `${DISCOVERY_DIR}/index.json`,
+    `${JSON.stringify(
+      {
+        $schema: DISCOVERY_SCHEMA,
+        skills: [
+          {
+            name,
+            type: "skill-md",
+            description: skillDescription(new TextDecoder().decode(skillMd)),
+            url: `/${DISCOVERY_DIR}/${name}/SKILL.md`,
+            digest: `sha256:${createHash("sha256").update(skillMd).digest("hex")}`,
+          },
+        ],
+      },
+      null,
+      2,
+    )}\n`,
+  );
+
+  return output;
+}
+
 /**
  * Serves the skills and prompts for AI agents under `/agents/`: emitted as
  * files by a build, built on demand (and again after an edit of the content)
@@ -176,12 +243,22 @@ export function agentKit(): Plugin {
         return;
       }
 
-      for (const file of await makeKit(root)) {
+      const files = await makeKit(root);
+
+      for (const file of files) {
         this.emitFile({
           type: "asset",
           fileName: `${BASE_PATH.slice(1)}${file.fileName}`,
           source: file.data,
         });
+      }
+
+      const skill = files.find((file) => file.fileName.endsWith(".zip"));
+
+      if (skill !== undefined) {
+        for (const [fileName, source] of skillDiscovery(skill.data)) {
+          this.emitFile({ type: "asset", fileName, source });
+        }
       }
     },
 

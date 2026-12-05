@@ -1,6 +1,6 @@
 ---
 title: "Rhumb documentation"
-description: "Write a flowchart as text and Rhumb draws it by GOST 19.701-90 or ISO 5807. Learn the syntax, the blocks, standards, export and how to use AI agents."
+description: "Overview of Rhumb and a map of the documentation: syntax, blocks, lines, standards, export, library and AI agents."
 group: "Overview"
 order: 0
 ---

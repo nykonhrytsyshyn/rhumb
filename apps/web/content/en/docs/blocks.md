@@ -1,13 +1,13 @@
 ---
 title: "Blocks"
-description: "Pick the block by what the step means, not by looks. In the forms below, A is any identifier. Click a form to copy it."
+description: "All 22 blocks with the exact text that draws each one, and which block to pick for which step."
 group: "Reference"
 order: 3
 ---
 
 # Blocks
 
-Pick the block by what the step means, not by looks. In the forms below, A is any identifier. Click a form to copy it.
+Pick the block by what the step means, not by looks. In the forms below, A is any identifier.
 
 | Write | Meaning |
 | --- | --- |

@@ -1,6 +1,6 @@
 ---
 title: "Quick start"
-description: "A diagram is plain text. Rhumb redraws it as you type; an error message tells you which line to fix."
+description: "Your first diagram in five steps: the flowchart header, blocks, arrows, labelled branches, then the standard and export."
 group: "Getting started"
 order: 1
 ---

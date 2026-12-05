@@ -11,6 +11,7 @@ import { ThemeToggler } from "@features/theme";
 import { useI18n } from "@shared/i18n";
 import { usePageMeta } from "@shared/lib/use-page-meta";
 
+import { useEditorAgentActions } from "../agent";
 import { EDITOR_TABS } from "../config/editor-tabs";
 import { useDeveloperMode } from "../model/use-developer-mode";
 import { useEditorPage } from "../model/use-editor-page";
@@ -31,6 +32,8 @@ export function EditorPage(): JSX.Element {
   });
   const page = useEditorPage();
   const developer = useDeveloperMode();
+
+  useEditorAgentActions(page);
 
   useLayoutEffect(() => {
     window.scrollTo(0, 0);
@@ -112,6 +115,7 @@ export function EditorPage(): JSX.Element {
             )}
 
             <ActionsSection
+              model={page.exportSettings}
               source={page.source}
               profile={page.editor.active}
               rendered={page.rendered}

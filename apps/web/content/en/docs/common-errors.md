@@ -1,6 +1,6 @@
 ---
 title: "Common errors"
-description: "An error message starts with the line to fix. These are the usual ones."
+description: "The usual error messages, what each means and how to fix it. A message starts with the line to change."
 group: "Help"
 order: 9
 ---

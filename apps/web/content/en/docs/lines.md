@@ -1,6 +1,6 @@
 ---
 title: "Lines and labels"
-description: "Longer runs such as ---> mean the same. Mermaid's `--o`, `--x` and <--> are not supported."
+description: "Arrows, plain, dashed and thick lines, labels on lines, omission and communication links. Mermaid-only line types are rejected."
 group: "Reference"
 order: 5
 ---

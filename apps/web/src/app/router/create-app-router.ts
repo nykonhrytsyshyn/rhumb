@@ -1,7 +1,7 @@
 import { type RouterHistory, createRouter } from "@tanstack/react-router";
 
-import { NotFoundPage } from "@pages/not-found";
-
+import { withTrailingSlash, withoutTrailingSlash } from "./normalize-path";
+import { RouteNotFound } from "./route-not-found";
 import { routeTree } from "./route-tree";
 
 export function createAppRouter(history?: RouterHistory) {
@@ -11,15 +11,18 @@ export function createAppRouter(history?: RouterHistory) {
     trailingSlash: "always",
     rewrite: {
       input: ({ url }) => {
-        if (!url.pathname.endsWith("/")) {
-          url.pathname = `${url.pathname}/`;
-        }
+        url.pathname = withTrailingSlash(url.pathname);
+
+        return url;
+      },
+      output: ({ url }) => {
+        url.pathname = withoutTrailingSlash(url.pathname);
 
         return url;
       },
     },
     defaultPreload: "intent",
     scrollRestoration: true,
-    defaultNotFoundComponent: NotFoundPage,
+    defaultNotFoundComponent: RouteNotFound,
   });
 }

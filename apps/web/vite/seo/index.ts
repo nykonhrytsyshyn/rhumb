@@ -36,6 +36,7 @@ function allPages(
 ): {
   readonly pages: readonly SitePage[];
   readonly docs: readonly DocSource[];
+  readonly ukrainian: readonly DocSource[];
 } {
   const docsByLanguage = new Map<SeoLanguage, readonly DocSource[]>(
     SEO_LANGUAGES.map((language) => [language, readDocs(webRoot, language)]),
@@ -55,7 +56,11 @@ function allPages(
     ),
   ]);
 
-  return { pages, docs: docsByLanguage.get("en") ?? [] };
+  return {
+    pages,
+    docs: docsByLanguage.get("en") ?? [],
+    ukrainian: docsByLanguage.get("uk") ?? [],
+  };
 }
 
 /**
@@ -93,36 +98,9 @@ export function seo(): Plugin {
       },
     },
 
-    async generateBundle() {
+    async closeBundle() {
       const site = readSite(root);
-      const { pages, docs } = allPages(root, site);
-      const kit = await loadKit(root);
-      const emit = (fileName: string, source: string): void => {
-        this.emitFile({ type: "asset", fileName, source });
-      };
-
-      emit(
-        "llms.txt",
-        renderLlmsTxt(
-          site,
-          docs,
-          kit.AGENT_KIT_FILES.map((file) => ({
-            fileName: file.fileName,
-            description: AGENT_FILE_NOTES[file.id] ?? file.kind,
-          })),
-        ),
-      );
-      emit("llms-full.txt", renderLlmsFull(site, docs));
-      emit("sitemap.xml", renderSitemap(site, pages, lastModified(root)));
-
-      for (const doc of docs) {
-        emit(`docs/${doc.slug}.md`, `${doc.body}\n`);
-      }
-    },
-
-    closeBundle() {
-      const site = readSite(root);
-      const { pages } = allPages(root, site);
+      const { pages, docs, ukrainian } = allPages(root, site);
       const shell = readFileSync(path.join(outDir, "index.html"), "utf8");
 
       for (const page of pages) {
@@ -139,6 +117,35 @@ export function seo(): Plugin {
 
         mkdirSync(path.dirname(target), { recursive: true });
         writeFileSync(target, html);
+      }
+
+      const kit = await loadKit(root);
+      const files = new Map<string, string>([
+        [
+          "llms.txt",
+          renderLlmsTxt(
+            site,
+            docs,
+            ukrainian,
+            kit.AGENT_KIT_FILES.map((file) => ({
+              fileName: file.fileName,
+              description: AGENT_FILE_NOTES[file.id] ?? file.kind,
+            })),
+          ),
+        ],
+        ["llms-full.txt", renderLlmsFull(site, docs)],
+        ["sitemap.xml", renderSitemap(site, pages, lastModified(root))],
+        ...pages.map((page): [string, string] => [
+          page.markdown.path.slice(1),
+          page.markdown.content,
+        ]),
+      ]);
+
+      for (const [fileName, content] of files) {
+        const target = path.join(outDir, fileName);
+
+        mkdirSync(path.dirname(target), { recursive: true });
+        writeFileSync(target, content);
       }
     },
   };

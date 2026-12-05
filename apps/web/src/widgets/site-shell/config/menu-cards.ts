@@ -52,20 +52,3 @@ export const MENU_CARDS: readonly MenuCard[] = [
     image: "/assets/nav-cards/agent_512.webp",
   },
 ];
-
-export interface MenuFileLink {
-  readonly id: string;
-  readonly label: TranslationKey;
-  readonly path: string;
-  readonly external?: boolean;
-}
-
-export const MENU_FILE_LINKS: readonly MenuFileLink[] = [
-  { id: "llms", label: "site.footer.llms", path: "/llms.txt" },
-  { id: "llms-full", label: "site.footer.llmsFull", path: "/llms-full.txt" },
-  {
-    id: "security",
-    label: "site.footer.security",
-    path: "/.well-known/security.txt",
-  },
-];

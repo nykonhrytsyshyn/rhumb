@@ -1,6 +1,6 @@
 ---
 title: "Frames and comments"
-description: "A frame is a dashed outline around blocks: subgraph id [\"Title\"] ... end. The identifier is required, frames nest, a frame holds at least one block, and a block belongs to the frame it is first named "
+description: "Dashed frames around groups of blocks with subgraph, and comments attached to a block or a frame."
 group: "Reference"
 order: 7
 ---

@@ -75,17 +75,19 @@ export function SiteFooter(): JSX.Element {
         {/* Additional links */}
         <nav className="flex">
           <Button size="xs" variant="text" className={LABEL}>
-            <Link to={SITE.repositoryUrl}>{t("site.footer.repository")}</Link>
+            <a href={SITE.repositoryUrl} target="_blank" rel="noreferrer">
+              {t("site.footer.repository")}
+            </a>
           </Button>
 
           <Button size="xs" variant="text" className={LABEL}>
-            <Link to="/.well-known/security.txt">
-              {t("site.footer.security")}
-            </Link>
+            <a href="/.well-known/security.txt">{t("site.footer.security")}</a>
           </Button>
 
           <Button size="xs" variant="text" className={LABEL}>
-            <Link to={SITE.author.url}>{t("site.footer.author")}</Link>
+            <a href={SITE.author.url} target="_blank" rel="noreferrer">
+              {t("site.footer.author")}
+            </a>
           </Button>
         </nav>
       </div>

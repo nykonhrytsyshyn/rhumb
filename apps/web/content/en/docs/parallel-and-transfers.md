@@ -1,6 +1,6 @@
 ---
 title: "Parallel actions, transfers and sheets"
-description: "One bar [=] splits the flow, another joins it. Use two bars, never one for both."
+description: "Parallel actions with two bars, transfers of control, and breaking a line between sheets with connectors."
 group: "Reference"
 order: 8
 ---

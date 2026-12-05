@@ -1,6 +1,6 @@
 ---
 title: "AI agents"
-description: "Skills and prompts that teach AI assistants to write Rhumb diagrams, plus llms.txt and Markdown documentation for tools that read the site."
+description: "Skills and prompts that teach AI assistants to write Rhumb diagrams, plus llms.txt and Markdown pages for tools that read the site."
 group: "AI agents"
 order: 13
 ---
