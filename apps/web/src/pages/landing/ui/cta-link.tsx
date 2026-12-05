@@ -3,6 +3,7 @@ import type { JSX, ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 
 import { cn } from "@shared/lib/cn";
+import { isFilePath } from "@shared/lib/is-file-path";
 import { Button } from "@shared/ui/button";
 
 export interface CtaLinkProps {
@@ -11,6 +12,8 @@ export interface CtaLinkProps {
   readonly primary?: boolean;
   readonly className?: string;
 }
+
+const LINK = "inline-flex h-12 w-full items-center justify-center gap-3 px-6";
 
 export function CtaLink({
   to,
@@ -24,12 +27,15 @@ export function CtaLink({
       variant={primary ? "default" : "outline-blurred"}
       className={cn("h-12 p-0 tracking-[0.14em] uppercase", className)}
     >
-      <Link
-        to={to}
-        className="inline-flex h-12 w-full items-center justify-center gap-3 px-6"
-      >
-        {children}
-      </Link>
+      {isFilePath(to) || /^https?:/.test(to) ? (
+        <a href={to} className={LINK}>
+          {children}
+        </a>
+      ) : (
+        <Link to={to} className={LINK}>
+          {children}
+        </Link>
+      )}
     </Button>
   );
 }

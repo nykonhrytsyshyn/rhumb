@@ -38,7 +38,7 @@ export function HeroSection({
       <div className="absolute inset-0 opacity-60" aria-hidden="true" />
       <FlowLines className="opacity-70" />
 
-      <div className="relative mx-auto grid min-h-svh max-w-360 items-center px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
+      <div className="relative mx-auto grid min-h-svh max-w-360 items-center gap-12 px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
         <div className="flex flex-col items-start gap-7 max-lg:pt-6">
           <div
             id="hero-logo"

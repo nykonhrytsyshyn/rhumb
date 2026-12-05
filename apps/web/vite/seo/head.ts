@@ -12,6 +12,7 @@ export interface PageSpec {
   readonly title: string;
   readonly description: string;
   readonly type: "website" | "article";
+  readonly markdown: string;
   readonly alternates: readonly {
     readonly language: SeoLanguage;
     readonly path: string;
@@ -101,7 +102,7 @@ export function renderHead(site: SiteInfo, page: PageSpec): string {
       : [
           `<link rel="alternate" hreflang="x-default" href="${absolute(site, english.path)}" />`,
         ]),
-    `<link rel="alternate" type="text/markdown" href="/llms.txt" title="Rhumb for LLMs" />`,
+    `<link rel="alternate" type="text/markdown" href="${page.markdown}" title="${title}" />`,
     `<meta property="og:type" content="${page.type}" />`,
     `<meta property="og:site_name" content="${site.name}" />`,
     `<meta property="og:title" content="${title}" />`,
@@ -121,27 +122,4 @@ export function renderHead(site: SiteInfo, page: PageSpec): string {
     `<meta name="twitter:image:alt" content="${title}" />`,
     `<script type="application/ld+json">${jsonForScript({ "@context": "https://schema.org", "@graph": [...siteGraph(site), page.structured] })}</script>`,
   ].join("\n    ");
-}
-
-export function renderNoscript(
-  site: SiteInfo,
-  language: SeoLanguage,
-  heading: string,
-  lead: string,
-  content: string,
-): string {
-  const others = SEO_LANGUAGES.filter((other) => other !== language)
-    .map(
-      (other) =>
-        `<a href="${SEO_COPY[other].path}" hreflang="${other}" lang="${other}">${escapeHtml(SEO_COPY[other].heading)}</a>`,
-    )
-    .join(" · ");
-
-  return `<noscript><main><h1>${escapeHtml(heading)}</h1><p>${escapeHtml(lead)}</p>${content}<p><a href="${language === "en" ? "" : `/${language}`}/docs/">${escapeHtml(SEO_COPY[language].docsLabel)}</a> · <a href="${site.repository}">GitHub</a> · ${others}</p><p><strong>${escapeHtml(SEO_COPY[language].noscript)}</strong></p></main></noscript>`;
-}
-
-export function featureList(language: SeoLanguage): string {
-  const copy = SEO_COPY[language];
-
-  return `<h2>${escapeHtml(copy.featuresHeading)}</h2><ul>${copy.features.map((feature) => `<li>${escapeHtml(feature)}</li>`).join("")}</ul>`;
 }

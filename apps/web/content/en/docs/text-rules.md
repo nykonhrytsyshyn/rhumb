@@ -1,6 +1,6 @@
 ---
 title: "Text rules"
-description: "Always put the text in double quotes: A[\"text\"]. Without quotes the text ends at the first closing bracket, so a[i] or `f(x)` would break it. A double quote cannot be used inside the text; use ' or « » "
+description: "How to write the text of a block: double quotes, line breaks, identifiers, comments and characters that need care."
 group: "Getting started"
 order: 2
 ---

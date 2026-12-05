@@ -1,6 +1,6 @@
 ---
 title: "Decisions and loops"
-description: "Label every branch of a decision, Yes and No for two exits, one value per exit for more. The profile decides which side each one leaves from; unlabeled branches use the free sides in order. Where the "
+description: "Labelling the branches of a decision, which side each branch leaves from, and drawing loops with preparation and loop-limit blocks."
 group: "Reference"
 order: 6
 ---

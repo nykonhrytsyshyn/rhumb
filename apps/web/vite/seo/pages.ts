@@ -4,18 +4,21 @@ import { Marked } from "marked";
 
 import { SEO_COPY, SEO_LANGUAGES, type SeoLanguage } from "./content";
 import { type DocSource, docUrlPath } from "./docs";
+import { type PageSpec, applicationData } from "./head";
 import {
-  type PageSpec,
-  applicationData,
-  featureList,
-  renderNoscript,
-} from "./head";
+  absoluteLinks,
+  docMarkdown,
+  docMarkdownPath,
+  markdownPath,
+  overviewMarkdown,
+} from "./markdown";
 import { escapeHtml } from "./markers";
 import type { SiteInfo } from "./site";
 
 export interface SitePage {
   readonly spec: PageSpec;
   readonly noscript: string;
+  readonly markdown: { readonly path: string; readonly content: string };
 }
 
 function prefix(language: SeoLanguage): string {
@@ -38,16 +41,15 @@ export function editorPage(site: SiteInfo, language: SeoLanguage): SitePage {
       title: copy.title,
       description: copy.description,
       type: "website",
+      markdown: markdownPath(language, "index.md"),
       alternates: alternatesOf((other) => SEO_COPY[other].path),
       structured: applicationData(site, language),
     },
-    noscript: renderNoscript(
-      site,
-      language,
-      copy.heading,
-      copy.lead,
-      featureList(language),
-    ),
+    noscript: readable(site, language),
+    markdown: {
+      path: markdownPath(language, "index.md"),
+      content: overviewMarkdown(site, language),
+    },
   };
 }
 
@@ -56,7 +58,6 @@ export function landingPage(
   language: SeoLanguage,
   texts: { title: string; description: string },
 ): SitePage {
-  const copy = SEO_COPY[language];
   const path = `${prefix(language)}/about/`;
 
   return {
@@ -66,6 +67,7 @@ export function landingPage(
       title: texts.title,
       description: texts.description,
       type: "website",
+      markdown: markdownPath(language, "about.md"),
       alternates: alternatesOf((other) => `${prefix(other)}/about/`),
       structured: {
         "@type": "AboutPage",
@@ -77,14 +79,19 @@ export function landingPage(
         about: { "@id": `${site.origin}/#app` },
       },
     },
-    noscript: renderNoscript(
-      site,
-      language,
-      copy.heading,
-      copy.lead,
-      featureList(language),
-    ),
+    noscript: readable(site, language),
+    markdown: {
+      path: markdownPath(language, "about.md"),
+      content: overviewMarkdown(site, language),
+    },
   };
+}
+
+function readable(site: SiteInfo, language: SeoLanguage): string {
+  const copy = SEO_COPY[language];
+  const body = markdown(overviewMarkdown(site, language));
+
+  return `<noscript><main>${body}<p><a href="${prefix(language)}/docs/">${escapeHtml(copy.docsLabel)}</a> · <a href="${site.repository}">GitHub</a></p><p><strong>${escapeHtml(copy.noscript)}</strong></p></main></noscript>`;
 }
 
 function markdown(source: string): string {
@@ -106,6 +113,7 @@ export function docPage(
       title,
       description: doc.description,
       type: "article",
+      markdown: docMarkdownPath(doc.language, doc.slug),
       alternates: alternatesOf((other) => docUrlPath(other, doc.slug)),
       structured: [
         {
@@ -138,6 +146,17 @@ export function docPage(
       ],
     },
     noscript: `<noscript><main>${markdown(doc.body)}<p><a href="${SEO_COPY[doc.language].path}">Rhumb</a> · <a href="${prefix(doc.language)}/docs/">${escapeHtml(SEO_COPY[doc.language].docsLabel)}</a></p><p><strong>${escapeHtml(SEO_COPY[doc.language].noscript)}</strong></p></main></noscript>`,
+    markdown: {
+      path: docMarkdownPath(doc.language, doc.slug),
+      content: docMarkdown(
+        site,
+        doc.language,
+        doc.slug,
+        doc.title,
+        doc.description,
+        doc.body,
+      ),
+    },
   };
 }
 
@@ -181,8 +200,12 @@ export interface AgentFileLink {
 export function renderLlmsTxt(
   site: SiteInfo,
   docs: readonly DocSource[],
+  ukrainian: readonly DocSource[],
   agentFiles: readonly AgentFileLink[],
 ): string {
+  const doc = (item: DocSource): string =>
+    `- [${item.title}](${site.origin}${docMarkdownPath(item.language, item.slug)}): ${item.description}`;
+
   return [
     `# ${site.name}`,
     "",
@@ -190,18 +213,16 @@ export function renderLlmsTxt(
     "",
     "The syntax is a dialect of Mermaid's flowchart, not Mermaid itself: it has extra blocks (document, manual input, loop limits, parallel actions, transfer of control, comments) and rejects styling. Read the documentation before writing a diagram; do not answer from general Mermaid knowledge. Rhumb draws flowcharts only.",
     "",
+    "Every page of this site also exists as Markdown: add `.md` to a documentation address (`/docs/blocks/` becomes `/docs/blocks.md`), or send `Accept: text/markdown` to the page.",
+    "",
     "## Use it",
     "",
     `- [Editor](${site.origin}/): write the text, pick a standard, export SVG, PNG, JPEG or WebP`,
-    `- [About Rhumb](${site.origin}/about/): what it does and why`,
-    `- [Редактор українською](${site.origin}/uk/): the same editor with a Ukrainian interface`,
+    `- [About Rhumb](${site.origin}/about.md): what it does and why, as Markdown`,
     "",
     "## Documentation",
     "",
-    ...docs.map(
-      (doc) =>
-        `- [${doc.title}](${site.origin}/docs/${doc.slug}.md): ${doc.description}`,
-    ),
+    ...docs.map(doc),
     `- [Full documentation](${site.origin}/llms-full.txt): every page above in one Markdown file`,
     "",
     "## For AI agents",
@@ -211,6 +232,7 @@ export function renderLlmsTxt(
         `- [${file.fileName}](${site.origin}/agents/${file.fileName}): ${file.description}`,
     ),
     `- [index.json](${site.origin}/agents/index.json): machine-readable list of these files with versions and checksums`,
+    `- [Skill discovery index](${site.origin}/.well-known/agent-skills/index.json): the skill as \`SKILL.md\` with its references, for installers`,
     "",
     "## Source",
     "",
@@ -219,6 +241,8 @@ export function renderLlmsTxt(
     "## Optional",
     "",
     `- [Security contact](${site.origin}/.well-known/security.txt)`,
+    `- [Редактор українською](${site.origin}/uk/): the editor with a Ukrainian interface`,
+    ...ukrainian.map(doc),
     "",
   ].join("\n");
 }
@@ -229,5 +253,5 @@ export function renderLlmsFull(
 ): string {
   const intro = `# ${site.name}: full documentation\n\n> ${SEO_COPY.en.lead}\n\nVersion ${site.version}. Source: ${site.origin}/docs/\n`;
 
-  return `${[intro, ...docs.map((doc) => doc.body)].join("\n\n---\n\n")}\n`;
+  return `${[intro, ...docs.map((doc) => absoluteLinks(doc.body, site, "en"))].join("\n\n---\n\n")}\n`;
 }

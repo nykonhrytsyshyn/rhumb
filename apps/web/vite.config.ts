@@ -8,7 +8,13 @@ import remarkMdxFrontmatter from "remark-mdx-frontmatter";
 import { VitePWA } from "vite-plugin-pwa";
 import { defineConfig } from "vitest/config";
 
-import { agentKit, notFoundShell, rehypeToc, seo } from "./vite";
+import {
+  agentKit,
+  markdownNegotiation,
+  notFoundShell,
+  rehypeToc,
+  seo,
+} from "./vite";
 
 /**
  * Vite configuration.
@@ -34,6 +40,7 @@ export default defineConfig({
     tailwindcss(),
     seo(),
     notFoundShell(),
+    markdownNegotiation(),
     agentKit(),
     VitePWA({
       registerType: "autoUpdate",
@@ -160,13 +167,9 @@ export default defineConfig({
         globPatterns: ["**/*.{js,css,html,ico,png,svg,woff2}"],
         globIgnores: ["404.html"],
         navigateFallbackDenylist: [
-          /^\/robots\.txt$/,
-          /^\/sitemap.*\.xml$/,
+          /\/[^/]+\.[a-z0-9]+$/i,
           /^\/\.well-known\//,
-          /^\/manifest\.webmanifest$/,
           /^\/agents\//,
-          /\.md$/,
-          /^\/llms.*\.txt$/,
         ],
       },
     }),

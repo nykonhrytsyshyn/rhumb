@@ -18,10 +18,15 @@ import {
   type ProfileEditor,
   useProfileEditor,
 } from "./profile/use-profile-editor";
+import {
+  type ExportSettingsModel,
+  useExportSettings,
+} from "./use-export-settings";
 
 export interface EditorPageModel {
   readonly editor: ProfileEditor;
   readonly library: DiagramLibrary;
+  readonly exportSettings: ExportSettingsModel;
   readonly source: string;
   readonly setSource: (source: string) => void;
   readonly rendered: RenderState;
@@ -45,6 +50,7 @@ export function useEditorPage(): EditorPageModel {
   const { language } = useI18n();
   const editor = useProfileEditor();
   const library = useDiagramLibrary();
+  const exportSettings = useExportSettings();
   const [source, setSource] = usePersistedState(
     SOURCE_KEY,
     sampleSource("algorithm", language),
@@ -69,6 +75,7 @@ export function useEditorPage(): EditorPageModel {
   return {
     editor,
     library,
+    exportSettings,
     source,
     setSource,
     rendered,

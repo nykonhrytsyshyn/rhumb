@@ -1,6 +1,6 @@
 ---
 title: "Blocks by name and properties"
-description: "Any block can also be written as A@{ shape: name, label: \"text\" } with the shape names Mermaid uses (`doc`, `sl-rect`, `trap-t`, `fork`, ...); Rhumb adds `seq-store`, `loop-start` and `loop-end`. The same braces ca"
+description: "Writing a block by shape name with A@{ shape: name }, plus the properties a block can carry."
 group: "Reference"
 order: 4
 ---
