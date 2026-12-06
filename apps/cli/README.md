@@ -6,10 +6,7 @@
   =====================
   -->
   <a rel="noopener noreferrer" href="https://github.com/nykonhrytsyshyn/rhumb">
-    <picture>
-      <source media="(prefers-color-scheme: light)" srcset="../../.github/assets/logo/logo-text-light.png" />
-      <img alt="Rhumb" src="../../.github/assets/logo/logo-text-dark.png" />
-    </picture>
+    <img alt="Rhumb" src="../../.github/assets/logo/logo-text-dark.png" />
   </a>
   <br />
   <!--
@@ -20,23 +17,14 @@
   <div>
     <!-- npm Badge -->
     <a rel="noopener noreferrer" href="https://www.npmjs.com/package/@nykon/rhumb-cli">
-      <picture>
-        <source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/npm/v/@nykon/rhumb-cli?style=for-the-badge&color=363636&labelColor=464646&logo=npm&logoColor=fff" />
-        <img alt="npm" src="https://img.shields.io/npm/v/@nykon/rhumb-cli?style=for-the-badge&color=fff&labelColor=eaeaea&logo=npm&logoColor=363636" />
-      </picture>
+      <img alt="npm" src="https://img.shields.io/npm/v/@nykon/rhumb-cli?style=for-the-badge&color=fff&labelColor=eaeaea&logo=npm&logoColor=363636" />
     </a>
     <!-- License Badge -->
     <a rel="noopener noreferrer" href="https://github.com/nykonhrytsyshyn/rhumb/blob/HEAD/LICENSE.md">
-      <picture>
-        <source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/npm/l/@nykon/rhumb-cli?style=for-the-badge&color=363636&labelColor=464646&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiI+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTguOC44VjJoMXEuMyAwIC44LjJsMS4zLjhoMi40YS44LjggMCAwIDEgMCAxLjVoLS41TDE2IDkuMmExIDEgMCAwIDEtLjEuOGwtLjUtLjUuNS41di4xbC0uOC40cS0uNi41LTIgLjVhNSA1IDAgMCAxLTItLjVsLS43LS40YTEgMSAwIDAgMS0uMi0xbDItNC42cS0uNiAwLTEtLjJMMTAgMy41SDguN1YxM2gyLjZhLjguOCAwIDAgMSAwIDEuNUg0LjhhLjguOCAwIDAgMSAwLTEuNWgyLjVWMy41SDZMNSA0LjNsLTEgLjIgMiA0LjdhMSAxIDAgMCAxLS4xLjhsLS41LS41LjUuNXYuMWwtLjguNHEtLjYuNS0yIC41YTUgNSAwIDAgMS0yLS41bC0uNy0uNEExIDEgMCAwIDEgMCA5bDItNC42aC0uNGEuOC44IDAgMCAxIDAtMS41aDIuNGwxLjMtLjguOS0uMmgxVi44YS44LjggMCAwIDEgMS41IDBtMi45IDguNHEuNC4zIDEuMy4zYy45IDAgMS0uMSAxLjMtLjNMMTMgNi4zWm0tMTAgMHEuNC4zIDEuMy4zYy45IDAgMS0uMSAxLjMtLjNMMyA2LjNaIi8+PC9zdmc+" />
-        <img alt="License" src="https://img.shields.io/npm/l/@nykon/rhumb-cli?style=for-the-badge&color=fff&labelColor=eaeaea&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiI+PHBhdGggZmlsbD0iIzM2MzYzNiIgZD0iTTguOC44VjJoMXEuMyAwIC44LjJsMS4zLjhoMi40YS44LjggMCAwIDEgMCAxLjVoLS41TDE2IDkuMmExIDEgMCAwIDEtLjEuOGwtLjUtLjUuNS41di4xbC0uOC40cS0uNi41LTIgLjVhNSA1IDAgMCAxLTItLjVsLS43LS40YTEgMSAwIDAgMS0uMi0xbDItNC42cS0uNiAwLTEtLjJMMTAgMy41SDguN1YxM2gyLjZhLjguOCAwIDAgMSAwIDEuNUg0LjhhLjguOCAwIDAgMSAwLTEuNWgyLjVWMy41SDZMNSA0LjNsLTEgLjIgMiA0LjdhMSAxIDAgMCAxLS4xLjhsLS41LS41LjUuNXYuMWwtLjguNHEtLjYuNS0yIC41YTUgNSAwIDAgMS0yLS41bC0uNy0uNEExIDEgMCAwIDEgMCA5bDItNC42aC0uNGEuOC44IDAgMCAxIDAtMS41aDIuNGwxLjMtLjguOS0uMmgxVi44YS44LjggMCAwIDEgMS41IDBtMi45IDguNHEuNC4zIDEuMy4zYy45IDAgMS0uMSAxLjMtLjNMMTMgNi4zWm0tMTAgMHEuNC4zIDEuMy4zYy45IDAgMS0uMSAxLjMtLjNMMyA2LjNaIi8+PC9zdmc+" />
-      </picture>
+      <img alt="License" src="https://img.shields.io/npm/l/@nykon/rhumb-cli?style=for-the-badge&color=fff&labelColor=eaeaea&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiI+PHBhdGggZmlsbD0iIzM2MzYzNiIgZD0iTTguOC44VjJoMXEuMyAwIC44LjJsMS4zLjhoMi40YS44LjggMCAwIDEgMCAxLjVoLS41TDE2IDkuMmExIDEgMCAwIDEtLjEuOGwtLjUtLjUuNS41di4xbC0uOC40cS0uNi41LTIgLjVhNSA1IDAgMCAxLTItLjVsLS43LS40YTEgMSAwIDAgMS0uMi0xbDItNC42cS0uNiAwLTEtLjJMMTAgMy41SDguN1YxM2gyLjZhLjguOCAwIDAgMSAwIDEuNUg0LjhhLjguOCAwIDAgMSAwLTEuNWgyLjVWMy41SDZMNSA0LjNsLTEgLjIgMiA0LjdhMSAxIDAgMCAxLS4xLjhsLS41LS41LjUuNXYuMWwtLjguNHEtLjYuNS0yIC41YTUgNSAwIDAgMS0yLS41bC0uNy0uNEExIDEgMCAwIDEgMCA5bDItNC42aC0uNGEuOC44IDAgMCAxIDAtMS41aDIuNGwxLjMtLjguOS0uMmgxVi44YS44LjggMCAwIDEgMS41IDBtMi45IDguNHEuNC4zIDEuMy4zYy45IDAgMS0uMSAxLjMtLjNMMTMgNi4zWm0tMTAgMHEuNC4zIDEuMy4zYy45IDAgMS0uMSAxLjMtLjNMMyA2LjNaIi8+PC9zdmc+" />
     </a>
     <!-- Node Badge -->
-    <picture>
-      <source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/node/v/@nykon/rhumb-cli?style=for-the-badge&color=363636&labelColor=464646&logo=nodedotjs&logoColor=fff" />
-      <img alt="Node" src="https://img.shields.io/node/v/@nykon/rhumb-cli?style=for-the-badge&color=fff&labelColor=eaeaea&logo=nodedotjs&logoColor=363636" />
-    </picture>
+    <img alt="Node" src="https://img.shields.io/node/v/@nykon/rhumb-cli?style=for-the-badge&color=fff&labelColor=eaeaea&logo=nodedotjs&logoColor=363636" />
   </div>
   <h1></h1>
   <!--
@@ -72,24 +60,24 @@
 <div align="center">
   <!-- Release Card -->
   <a rel="noopener noreferrer" href="https://rhumb.nykon.me">
-    <picture>
-      <source media="(prefers-color-scheme: light)" srcset="../../.github/assets/interactive/card-release-light.svg" />
-      <img alt="Open Release" src="../../.github/assets/interactive/card-release.svg" width="32.5%" />
-    </picture>
+    <img alt="Open Release" src="../../.github/assets/interactive/card-release.svg" width="32.5%" />
   </a>
   <!-- Release Candidate Card -->
   <a rel="noopener noreferrer" href="https://release-candidate.rhumb.pages.dev">
-    <picture>
-      <source media="(prefers-color-scheme: light)" srcset="../../.github/assets/interactive/card-release-candidate-light.svg" />
-      <img alt="Open Release Candidate" src="../../.github/assets/interactive/card-release-candidate.svg" width="32.5%" />
-    </picture>
+    <img alt="Open Release Candidate" src="../../.github/assets/interactive/card-release-candidate.svg" width="32.5%" />
   </a>
   <!-- Development Card -->
   <a rel="noopener noreferrer" href="https://dev.rhumb.pages.dev">
-    <picture>
-      <source media="(prefers-color-scheme: light)" srcset="../../.github/assets/interactive/card-dev-light.svg" />
-      <img alt="Open Development" src="../../.github/assets/interactive/card-dev.svg" width="32.5%" />
-    </picture>
+    <img alt="Open Development" src="../../.github/assets/interactive/card-dev.svg" width="32.5%" />
+  </a>
+  <br />
+  <!-- SDK Card -->
+  <a rel="noopener noreferrer" href="https://www.npmjs.com/package/@nykon/rhumb">
+    <img alt="SDK" src="../../.github/assets/interactive/card-sdk.svg" width="49%" />
+  </a>
+  <!-- CLI Card -->
+  <a rel="noopener noreferrer" href="https://www.npmjs.com/package/@nykon/rhumb-cli">
+    <img alt="CLI" src="../../.github/assets/interactive/card-cli.svg" width="49%" />
   </a>
 </div>
 
