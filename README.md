@@ -92,12 +92,22 @@
 
 <div align="center">
   <br />
+  <!-- Multidevice Mockup -->
   <a href="https://rhumb.nykon.me">
     <img alt="Rhumb Multidevice Mockup" src="./.github/assets/mockup/multidevice.png" width="95%" />
   </a>
 </div>
 
 <div align="center">
+  <!-- Info Columns -->
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset=".github/assets/interactive/info-columns-light.svg" />
+    <img alt="Info" src=".github/assets/interactive/info-columns.svg" width="100%" />
+  </picture>
+</div>
+
+<div align="center">
+  <br />
   <!-- Release Card -->
   <a href="https://rhumb.nykon.me">
     <picture>
@@ -117,6 +127,21 @@
     <picture>
       <source media="(prefers-color-scheme: light)" srcset=".github/assets/interactive/card-dev-light.svg" />
       <img alt="Open Development" src=".github/assets/interactive/card-dev.svg" width="32.5%" />
+    </picture>
+  </a>
+  <br />
+  <!-- SDK Card -->
+  <a href="https://www.npmjs.com/package/@nykon/rhumb">
+    <picture>
+      <source media="(prefers-color-scheme: light)" srcset=".github/assets/interactive/card-sdk-light.svg" />
+      <img alt="SDK" src=".github/assets/interactive/card-sdk.svg" width="49%" />
+    </picture>
+  </a>
+  <!-- CLI Card -->
+  <a href="https://www.npmjs.com/package/@nykon/rhumb-cli">
+    <picture>
+      <source media="(prefers-color-scheme: light)" srcset=".github/assets/interactive/card-cli-light.svg" />
+      <img alt="CLI" src=".github/assets/interactive/card-cli.svg" width="49%" />
     </picture>
   </a>
 </div>

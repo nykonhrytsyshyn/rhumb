@@ -95,6 +95,21 @@
       <img alt="Open Development" src="../../.github/assets/interactive/card-dev.svg" width="32.5%" />
     </picture>
   </a>
+  <br />
+  <!-- SDK Card -->
+  <a href="https://www.npmjs.com/package/@nykon/rhumb">
+    <picture>
+      <source media="(prefers-color-scheme: light)" srcset="../../.github/assets/interactive/card-sdk-light.svg" />
+      <img alt="SDK" src="../../.github/assets/interactive/card-sdk.svg" width="49%" />
+    </picture>
+  </a>
+  <!-- CLI Card -->
+  <a href="https://www.npmjs.com/package/@nykon/rhumb-cli">
+    <picture>
+      <source media="(prefers-color-scheme: light)" srcset="../../.github/assets/interactive/card-cli-light.svg" />
+      <img alt="CLI" src="../../.github/assets/interactive/card-cli.svg" width="49%" />
+    </picture>
+  </a>
 </div>
 
 <div align="center">
