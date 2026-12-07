@@ -20,6 +20,6 @@
     "@rhumb/layout-elk": "workspace:*",
     "@rhumb/tsconfig": "workspace:*",
     "elkjs": "^0.12.2",
-    "vite": "^8.4.0"
+    "vite": "^8.4.1"
   }
 }
