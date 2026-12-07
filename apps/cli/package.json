@@ -66,6 +66,6 @@
     "@rhumb/agent-kit": "workspace:*",
     "@rhumb/tsconfig": "workspace:*",
     "publint": "^0.3.25",
-    "tsdown": "0.23.7"
+    "tsdown": "0.23.8"
   }
 }
