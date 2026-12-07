@@ -92,4 +92,49 @@ describe("joinMergingLines", () => {
 
     expect(joined.get("b")?.some((point) => point.x === 0)).toBeFalsy();
   });
+  describe("when lines return to an earlier block", () => {
+    const forward = {
+      id: "forward",
+      to: "T",
+      arrow: true,
+      back: false,
+      points: [p(0, 0), p(0, 100)],
+    };
+    // Two loops share one corridor along y = 40 before they reach the block.
+    const first = {
+      id: "first",
+      to: "T",
+      arrow: true,
+      back: true,
+      points: [p(300, 500), p(300, 40), p(0, 40), p(0, 100)],
+    };
+    const second = {
+      id: "second",
+      to: "T",
+      arrow: true,
+      back: true,
+      points: [p(300, 400), p(300, 40), p(0, 40), p(0, 100)],
+    };
+
+    it("keeps the forward line whole and stops the returning ones", () => {
+      const joined = joinMergingLines([first, second, forward], 5);
+
+      expect(joined.has("forward")).toBe(false);
+      expect(joined.get("first")?.at(-1)).toEqual(p(0, 40));
+      expect(joined.get("second")?.at(-1)).toEqual(p(0, 40));
+    });
+
+    it("does not depend on the order the lines come in", () => {
+      const joined = joinMergingLines([forward, second, first], 5);
+
+      expect(joined.has("forward")).toBe(false);
+      expect(joined.get("first")?.at(-1)).toEqual(p(0, 40));
+    });
+
+    it("still lets a returning line run whole when it is the only one", () => {
+      const joined = joinMergingLines([first, { ...second, back: true }], 5);
+
+      expect(joined.size).toBe(1);
+    });
+  });
 });

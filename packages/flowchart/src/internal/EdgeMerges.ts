@@ -5,6 +5,8 @@ export interface MergeCandidate {
   readonly to: NodeId;
   /** Whether the line carries an arrowhead at its end. */
   readonly arrow: boolean;
+  /** Whether the line returns to a block that was entered before it. */
+  readonly back?: boolean;
   readonly points: readonly Point[];
 }
 
@@ -216,8 +218,10 @@ function cutAtContact(path: Path, main: Path): Point[] | undefined {
  * Lines that arrive at the same point of a block share their last stretch.
  * One of them runs on whole; every other one stops where it meets it, so
  * that its own arrowhead shows which way it flows into the line it joins.
- * The whole one is the line that lets the others be cut shortest, and when
- * that is a tie the straighter and then the longer one.
+ * The whole one is a line that moves forward, never one that returns to an
+ * earlier block: the primary flow keeps its own arrowhead. Among those it is
+ * the line that lets the others be cut shortest, and when that is a tie the
+ * straighter and then the longer one.
  *
  * Lines that run a hair apart (within `reach`) are first brought onto the
  * same track. Returns the paths that changed, by line.
@@ -291,6 +295,7 @@ export function joinMergingLines(
       }))
       .sort(
         (a, b) =>
+          Number(a.main.back === true) - Number(b.main.back === true) ||
           b.removed - a.removed ||
           (paths.get(a.main.id)?.length ?? 0) -
             (paths.get(b.main.id)?.length ?? 0) ||

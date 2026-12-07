@@ -19,6 +19,7 @@ import type { Appearance, RenderedDiagram } from "../api/render";
 import { CrossingFinder, type Hop, type RoutedEdge } from "./EdgeCrossings";
 import { joinMergingLines } from "./EdgeMerges";
 import { type EdgeGap, buildEdgePath } from "./EdgePath";
+import { FlowGraph } from "./FlowGraph";
 import { LabelPlacer, type PlacedLabel } from "./LabelPlacer";
 import { type Stretch, openGap } from "./LayoutGaps";
 import type { Metrics } from "./Metrics";
@@ -164,12 +165,24 @@ export class DiagramPainter {
       return layout;
     }
 
+    const graph = new FlowGraph(
+      diagram.edges,
+      diagram.nodes.map((node) => node.id),
+    );
     const lines = diagram.edges.flatMap((edge) => {
       const points = layout.edges.get(edge.id);
 
       return points === undefined
         ? []
-        : [{ id: edge.id, to: edge.to, arrow: edge.arrow, points }];
+        : [
+            {
+              id: edge.id,
+              to: edge.to,
+              arrow: edge.arrow,
+              back: graph.isBack(edge),
+              points,
+            },
+          ];
     });
     const joined = joinMergingLines(
       lines,
