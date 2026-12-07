@@ -92,6 +92,7 @@ describe("joinMergingLines", () => {
 
     expect(joined.get("b")?.some((point) => point.x === 0)).toBeFalsy();
   });
+
   describe("when lines return to an earlier block", () => {
     const forward = {
       id: "forward",
@@ -135,6 +136,138 @@ describe("joinMergingLines", () => {
       const joined = joinMergingLines([first, { ...second, back: true }], 5);
 
       expect(joined.size).toBe(1);
+    });
+  });
+
+  describe("when a line has no arrowhead", () => {
+    const arrowed = {
+      id: "arrowed",
+      to: "T",
+      arrow: true,
+      points: [p(70, 256), p(35, 256), p(35, 15), p(185, 15)],
+    };
+    const plain = {
+      id: "plain",
+      to: "T",
+      arrow: false,
+      points: [
+        p(300, 503),
+        p(18, 503),
+        p(18, 135),
+        p(35, 135),
+        p(35, 15),
+        p(185, 15),
+      ],
+    };
+
+    it("keeps the line with the arrowhead whole and joins the other to it", () => {
+      const joined = joinMergingLines([arrowed, plain], 5, 20);
+
+      expect(joined.has("arrowed")).toBe(false);
+      expect(joined.get("plain")).toEqual([
+        p(300, 503),
+        p(35, 503),
+        p(35, 15),
+        p(185, 15),
+      ]);
+    });
+
+    it("does not depend on the order the lines come in", () => {
+      const joined = joinMergingLines([plain, arrowed], 5, 20);
+
+      expect(joined.has("arrowed")).toBe(false);
+      expect(joined.get("plain")?.[1]).toEqual(p(35, 503));
+    });
+
+    it("prefers the line with the arrowhead even when it returns", () => {
+      const joined = joinMergingLines(
+        [
+          { ...arrowed, back: true },
+          { ...plain, back: false },
+        ],
+        5,
+        20,
+      );
+
+      expect(joined.has("arrowed")).toBe(false);
+    });
+
+    it("still brings lines without arrowheads onto one track", () => {
+      const joined = joinMergingLines(
+        [
+          { ...arrowed, arrow: false },
+          { ...plain, id: "other" },
+        ],
+        5,
+        20,
+      );
+
+      expect(joined.get("other")?.[1]).toEqual(p(35, 503));
+      expect(joined.has("arrowed")).toBe(false);
+    });
+  });
+
+  describe("when a thicker line has no arrowhead", () => {
+    const arrowed = {
+      id: "arrowed",
+      to: "T",
+      arrow: true,
+      points: [p(70, 256), p(35, 256), p(35, 15), p(185, 15)],
+    };
+    const thick = {
+      id: "thick",
+      to: "T",
+      arrow: false,
+      heavy: true,
+      points: [p(300, 503), p(35, 503), p(35, 15), p(185, 15)],
+    };
+
+    it("stops it where it meets the line with the arrowhead", () => {
+      const joined = joinMergingLines([arrowed, thick], 5, 20);
+
+      expect(joined.has("arrowed")).toBe(false);
+      expect(joined.get("thick")).toEqual([
+        p(300, 503),
+        p(35, 503),
+        p(35, 256),
+      ]);
+    });
+
+    it("does not depend on the order the lines come in", () => {
+      const joined = joinMergingLines([thick, arrowed], 5, 20);
+
+      expect(joined.has("arrowed")).toBe(false);
+      expect(joined.get("thick")?.at(-1)).toEqual(p(35, 256));
+    });
+
+    it("leaves it whole beside a line that is just as thick", () => {
+      const joined = joinMergingLines(
+        [{ ...arrowed, heavy: true }, thick],
+        5,
+        20,
+      );
+
+      expect(joined.has("thick")).toBe(false);
+    });
+
+    it("leaves a thin line without an arrowhead whole", () => {
+      const joined = joinMergingLines(
+        [arrowed, { ...thick, heavy: false }],
+        5,
+        20,
+      );
+
+      expect(joined.has("thick")).toBe(false);
+    });
+
+    it("leaves lines alone when none of them has an arrowhead", () => {
+      const joined = joinMergingLines(
+        [{ ...arrowed, arrow: false }, thick],
+        5,
+        20,
+      );
+
+      expect([...joined.values()].some((path) => path.length < 4)).toBe(false);
     });
   });
 });

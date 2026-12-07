@@ -180,6 +180,7 @@ export class DiagramPainter {
               to: edge.to,
               arrow: edge.arrow,
               back: graph.isBack(edge),
+              heavy: edge.line === "thick",
               points,
             },
           ];
