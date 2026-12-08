@@ -706,4 +706,26 @@ describe("FlowchartParser block syntax", () => {
       ).toThrow(/Expected a frame/);
     });
   });
+  describe("the braces of Mermaid", () => {
+    const comment = (shape: string, extra = ""): string | undefined =>
+      parser
+        .parse(
+          `flowchart TD\nA\nN@{ shape: ${shape}, label: "x"${extra} } -.- A`,
+        )
+        .nodes.find((node) => node.id === "N")?.side;
+
+    it("puts the comment on the side its brace faces away from", () => {
+      expect(comment("brace-l")).toBe("right");
+      expect(comment("brace-r")).toBe("left");
+    });
+
+    it("leaves the side open for the other names of a comment", () => {
+      expect(comment("brace")).toBeUndefined();
+      expect(comment("comment")).toBeUndefined();
+    });
+
+    it("lets an explicit side win", () => {
+      expect(comment("brace-l", ", side: top")).toBe("top");
+    });
+  });
 });

@@ -134,4 +134,17 @@ describe("mermaid stream parser", () => {
       ["b", "variableName"],
     ]);
   });
+  it("highlights every property key of @{ ... }", () => {
+    const keys = ["shape", "label", "ident", "desc", "input", "ref", "stack"]
+      .concat(["loop", "side", "legend"])
+      .map((key) => `${key}: 1`)
+      .join(", ");
+    const names = tokenize(`A@{ ${keys} }`)
+      .tokens.filter(([, type]) => type === "propertyName")
+      .map(([text]) => text);
+
+    expect(names).toHaveLength(10);
+    expect(names).toContain("side");
+    expect(names).toContain("legend");
+  });
 });

@@ -360,7 +360,7 @@ for GitHub: `A@{ shape: doc, label: "Report" }`. The braces may run over several
 lines. Besides the names Mermaid defines (`rect`, `stadium`, `fr-rect`, `diam`,
 `hex`, `lean-r`, `circ`, `bow-rect`, `win-pane`, `h-cyl`, `doc`, `docs`, `flag`,
 `sl-rect`, `notch-rect`, `curv-trap`, `trap-t`, `fork`, `notch-pent`, `tri`,
-`bolt`, `brace`, `st-rect`, `div-rect` and their aliases) Rhumb accepts
+`brace`, `st-rect`, `div-rect` and their aliases) Rhumb accepts
 `seq-store`, `loop-start` and `loop-end`. A shape that is not a block of the
 standard is an error. Blocks Rhumb names itself (`seq-store`, `loop-start`,
 `loop-end`) are not known to Mermaid, so GitHub will not draw a source that
@@ -369,7 +369,7 @@ uses them.
 The same braces carry properties, in a short form or on their own:
 
 | Property          | Effect                                                              |
-|-------------------|---------------------------------------------------------------------|
+|-------------------|--------------------------------------------------------------------------------------------------------------------|
 | `shape`, `label`  | The block's shape and text                                          |
 | `ident: "P1"`     | Identifier above the block, on the left (ISO 5807, 4.1.5)           |
 | `desc: "text"`    | Description above the block, on the right (4.1.6, 4.1.7)            |
@@ -377,7 +377,7 @@ The same braces carry properties, in a short form or on their own:
 | `ref: "X84"`      | Stripe with a reference to a detailed sheet (4.1.8)                 |
 | `stack: 3`        | Overlapping copies of the block, 2 to 8 (4.3.2)                     |
 | `loop: "i"`       | Name that joins the two loop limits                                 |
-| `side: left`      | Side of a comment: `right`, `left`, `top` or `bottom`               |
+| `side: left`      | Side of a comment: `right`, `left`, `top` or `bottom`. `shape: brace-l` and `brace-r` set it to `right` and `left` |
 | `legend: "text"`  | What the letter of a transfer of control stands for                 |
 
 `A[Text] @{ ref: "X84" }` and `A@{ ref: "X84" }` on an existing block both work;

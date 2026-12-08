@@ -24,7 +24,8 @@ const SHAPE_BRACKET = new RegExp(
     "[[\\]{}()]",
   ].join("|"),
 );
-const PROPERTY = /(?:shape|label|ident|desc|input|ref|stack|loop)(?=\s*:)/;
+const PROPERTY =
+  /(?:shape|label|ident|desc|input|ref|stack|loop|side|legend)(?=\s*:)/;
 
 /** Reads to the end of quoted text, stepping over an escaped `\"`. */
 function readQuoted(

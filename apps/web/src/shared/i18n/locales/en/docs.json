@@ -70,7 +70,7 @@
     "ref": "Stripe that points to a detailed sheet",
     "stack": "Overlapping copies, 2 to 8",
     "loop": "Name that joins the two loop limits",
-    "side": "Side of a comment: right, left, top or bottom",
+    "side": "Side of a comment: right, left, top or bottom. brace-l sets right and brace-r sets left",
     "legend": "What the letter of a transfer stands for, shown under the diagram"
   },
   "lines": {

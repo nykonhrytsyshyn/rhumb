@@ -79,7 +79,7 @@ Written as `A["text"] @{ key: "value", key: "value" }`, or
 | `ref`    | A stripe that points to a detailed sheet, `ref: "X84"`                  | any except parallel, comment, transfer, connector |
 | `stack`  | Overlapping copies, a whole number from 1 to 8 (2 or more draws copies) | same as `ref`                                     |
 | `loop`   | The name that joins two loop limits                                     | loop limits only                                  |
-| `side`   | `right`, `left`, `top` or `bottom`                                      | comments only                                     |
+| `side`   | `right`, `left`, `top` or `bottom`; `shape: brace-l` means `right` and `brace-r` means `left` | comments only                                     |
 | `legend` | What the letter of a transfer stands for                                | transfers only                                    |
 
 ```rhumb

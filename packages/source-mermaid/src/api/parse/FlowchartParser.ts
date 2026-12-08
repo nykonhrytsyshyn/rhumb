@@ -423,7 +423,9 @@ export class FlowchartParser implements DiagramParser<FlowchartDiagram> {
       props?.ref ?? (named?.striped === true ? "" : undefined) ?? existing?.ref;
     const side = FlowchartParser.sideOf(
       kind,
-      props?.side ?? existing?.side,
+      props?.side ??
+        (written === undefined ? named?.side : undefined) ??
+        existing?.side,
       line,
     );
     const legend = FlowchartParser.legendOf(
