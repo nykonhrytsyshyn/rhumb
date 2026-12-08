@@ -24,10 +24,11 @@
     "header": "Start with flowchart (or graph) and a direction: TD, TB, BT, LR or RL.",
     "statements": "One statement per line, or several on a line separated by ;.",
     "comment": "Everything after %% on a line is a comment.",
-    "identifier": "An identifier is letters, digits and _ with no spaces or hyphens: step_1.",
+    "identifier": "An identifier is letters, digits and _ with no spaces; a hyphen may stand between two of them: step_1, step-1.",
     "define": "Write a block's form once; later mention only its identifier.",
-    "quotes": "Always put the text in double quotes: A[\"text\"]. Without quotes the text ends at the first closing bracket, so a[i] or f(x) would break it. A double quote cannot be used inside the text; use ' or « » instead.",
-    "breaks": "Break a line inside the quotes with <br/>."
+    "quotes": "Always put the text in double quotes: A[\"text\"]. Without quotes the text ends at the first closing bracket, so a[i] or f(x) would break it. To put a double quote inside the text, write it as \\\" or #quot;; ' or « » read easier.",
+    "breaks": "Break a line inside the quotes with <br/>.",
+    "chain": "Several blocks that take the same line are joined with &: A --> B & C is two lines and A & B --> C is two lines too."
   },
   "blocks": {
     "title": "Blocks",
@@ -82,6 +83,10 @@
     "thick": "Thick line",
     "label": "Label on a line",
     "labelSpaced": "The same; spaces around the text",
+    "labelTight": "The same; no spaces at all",
+    "labelQuoted": "Label with a bar in it: put it in quotes",
+    "fanOut": "One line to each of B and C",
+    "fanIn": "One line from each of A and B",
     "skip": "Omission: blocks left out",
     "channel": "Communication link (zigzag)"
   },
@@ -93,9 +98,10 @@
   },
   "frames": {
     "title": "Frames and comments",
-    "frame": "A frame is a dashed outline around blocks: subgraph id [\"Title\"] ... end. The identifier is required, frames nest, a frame holds at least one block, and a block belongs to the frame it is first named in.",
+    "frame": "A frame is a dashed outline around blocks: subgraph id [\"Title\"] ... end. When a frame needs only a title, subgraph \"Title\" is enough, but then it has no identifier and no comment can be tied to it. Frames nest, a frame holds at least one block, and a block belongs to the frame it is first named in.",
     "comment": "A comment is tied to a block or a frame with a dashed link, exactly one per comment, and stands beside it. It takes no label.",
     "frameBlock": "Dashed frame around blocks",
+    "frameTitled": "The same, with no identifier",
     "commentBlock": "Comment on a block",
     "commentFrame": "Comment on a frame"
   },
@@ -109,8 +115,9 @@
     "title": "Common errors",
     "text": "An error message starts with the line to fix. These are the usual ones.",
     "unsupported": "Remove classDef, class, style, linkStyle, click and direction. Rhumb has no styling.",
-    "link": "Something between two blocks is not a line: look for an unquoted bracket in the text, a hyphen in an identifier, or & joining blocks.",
-    "quote": "There is a double quote inside the text. Use ' or « » instead.",
+    "link": "Something between two blocks is not a line: look for an unquoted bracket in the text, a hyphen at the end of an identifier, or a label with a space on one side only.",
+    "quote": "There is a bare double quote inside the text. Write it as \\\" or use ' or « » instead.",
+    "nodeId": "A block is missing: after & or a line there has to be a block.",
     "shape": "Use one of the shape names; see Blocks by name and properties.",
     "end": "Close every subgraph with end.",
     "empty": "Put at least one block in the frame.",

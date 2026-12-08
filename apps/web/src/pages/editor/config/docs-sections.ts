@@ -81,6 +81,7 @@ export const DOCS_SECTIONS: readonly DocsSection[] = [
       { kind: "text", key: "docs.structure.quotes" },
       { kind: "example", id: "quotes" },
       { kind: "text", key: "docs.structure.breaks" },
+      { kind: "text", key: "docs.structure.chain" },
     ],
   },
   {

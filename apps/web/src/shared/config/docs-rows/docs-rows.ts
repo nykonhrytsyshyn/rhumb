@@ -47,12 +47,17 @@ export const DOCS_LINE_ROWS: readonly DocsRow[] = [
   ["A ==> B", "docs.lines.thick"],
   ["A -->|text| B", "docs.lines.label"],
   ["A -- text --> B", "docs.lines.labelSpaced"],
+  ["A--text-->B", "docs.lines.labelTight"],
+  ['A -->|"a | b"| B', "docs.lines.labelQuoted"],
+  ["A --> B & C", "docs.lines.fanOut"],
+  ["A & B --> C", "docs.lines.fanIn"],
   ["A -->|...| B", "docs.lines.skip"],
   ["A -->|~| B", "docs.lines.channel"],
 ];
 
 export const DOCS_FRAME_ROWS: readonly DocsRow[] = [
   ['subgraph S ["Title"] ... end', "docs.frames.frameBlock"],
+  ['subgraph "Title" ... end', "docs.frames.frameTitled"],
   ['N[*"text"*] -.- A', "docs.frames.commentBlock"],
   ['N[*"text"*] -.- S', "docs.frames.commentFrame"],
 ];
@@ -61,6 +66,7 @@ export const DOCS_ERROR_ROWS: readonly DocsRow[] = [
   ['"style" is not supported yet', "docs.errors.unsupported"],
   ["Expected a link such as -->", "docs.errors.link"],
   ['Expected "]" after quoted text', "docs.errors.quote"],
+  ["Expected a node identifier", "docs.errors.nodeId"],
   ['Unknown shape "..."', "docs.errors.shape"],
   ['Missing "end" for the subgraph "..."', "docs.errors.end"],
   ['The frame "..." holds no blocks', "docs.errors.empty"],

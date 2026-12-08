@@ -33,9 +33,12 @@ flowchart TD
 - First statement: `flowchart` or `graph` plus `TD` (default), `BT`, `LR` or
   `RL`. Flowcharts only.
 - One statement per line, or several separated by `;`. `%%` starts a comment.
-- Identifiers: letters, digits, `_` only (`step_1`, not `step-1`).
-- **Quote every text**: `A["text"]`. No `"` inside; break lines with `<br/>`.
-- Chains work: `A --> B --> C`. Define a block once with its form; later use
+- Identifiers: letters, digits, `_`, and hyphens between them (`step_1`,
+  `step-1`; not `step 1`).
+- **Quote every text**: `A["text"]`. A `"` inside is `\"`; break lines with
+  `<br/>`.
+- Chains work: `A --> B --> C`, and `&` joins blocks that take the same line:
+  `A --> B & C`, `A & B --> C`. Define a block once with its form; later use
   only its identifier.
 
 ## Blocks (`A` is an identifier)
@@ -92,8 +95,8 @@ the body first, then the exit.
 
 ## Structures
 
-- Frame: `subgraph id ["Title"]` ... `end`. The identifier is required, frames
-  nest, a frame holds at least one block, a block belongs to the frame it is
+- Frame: `subgraph id ["Title"]` ... `end` (or `subgraph "Title"` when no
+  comment is tied to it). Frames nest, a frame holds at least one block, a block belongs to the frame it is
   first named in. Only a comment can be tied to a frame.
 - Comment: `n[*"text"*] -.- A` (or `A -.- n`), exactly one link, no label,
   optional `@{ side: left }`.
@@ -105,10 +108,10 @@ the body first, then the exit.
 
 ## Errors: do not write
 
-`classDef`, `class`, `style`, `linkStyle`, `click`, `direction`, `:::`, `A & B`,
-`--o`, `--x`, `<-->`, `subgraph "Title"` without an identifier, unquoted text
-with brackets (`b[a[i] = 0]`), a `"` inside text, identifiers with `-` or
-spaces, other diagram types (`sequenceDiagram`, ...). Each of these is rejected
+`classDef`, `class`, `style`, `linkStyle`, `click`, `direction`, `:::`,
+`--o`, `--x`, `<-->`, unquoted text with brackets (`b[a[i] = 0]`), an
+unescaped `"` inside text, identifiers with spaces, other diagram types
+(`sequenceDiagram`, ...). Each of these is rejected
 with a message that starts with `Line N:`; when the user pastes one, fix that
 line only.
 

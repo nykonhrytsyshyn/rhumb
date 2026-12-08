@@ -52,7 +52,8 @@ Fix: `b["a[i] = 0"]`. Quote every text and this never happens.
 
 ## A double quote inside the text
 
-There is no escape for `"`. Replace it with `'` or «».
+A bare `"` ends the text. To keep a quote, write it as `\"` (or `#quot;`), or
+better replace it with `'` or «»:
 
 ```rhumb-invalid
 %% error: Expected "]" after quoted text
@@ -60,33 +61,37 @@ flowchart TD
   a["say "hi""] --> b["End"]
 ```
 
+Fix: `a["say \"hi\""]`, `a["say #quot;hi#quot;"]` or `a["say 'hi'"]`.
+
 ## Identifiers with punctuation
 
-An identifier is letters, digits and `_`. A hyphen ends it, and what follows is
-read as a line token:
+An identifier is letters, digits and `_`; a hyphen is part of it only between
+two of them (`step-1`). A hyphen at the end, or any other punctuation, ends the
+name, and what follows is read as a line token:
 
 ```rhumb-invalid
 %% error: Expected a link such as -->
 flowchart TD
-  step-1["Read"] --> step_2["Write"]
+  step-["Read"] --> step_2["Write"]
 ```
 
-Fix: `step_1`.
+Fix: `step_1` or `step-1`.
 
 ## Joining blocks with `&`
 
-Mermaid's `A --> B & C` is not understood. Write one line per target:
-`A --> B` and `A --> C`.
+`A --> B & C` draws one line to each block, and `A & B --> C` one line from
+each. There has to be a block on both sides of the `&`:
 
 ```rhumb-invalid
-%% error: Expected a link such as -->
+%% error: Expected a node identifier
 flowchart TD
-  a["Start"] --> b["One"] & c["Two"]
+  a["Start"] --> b["One"] &
 ```
 
-## A label without spaces around its text
+## A label with a space on one side only
 
-In `-- text -->` the text needs a space on both sides:
+`-- text -->` and `--text-->` both work, but the spacing has to match on both
+sides of the text:
 
 ```rhumb-invalid
 %% error: Expected a link such as -->
@@ -94,19 +99,22 @@ flowchart TD
   a{"Ok?"} -- Yes--> b["Go"]
 ```
 
-Fix: `a -- Yes --> b`, or `a -->|Yes| b`.
+Fix: `a -- Yes --> b`, `a--Yes-->b` or `a -->|Yes| b`.
 
 ## Frames
+
+A frame needs its brackets closed, or a title with none:
 
 ```rhumb-invalid
 %% error: Expected a frame such as
 flowchart TD
-  subgraph "Only a title"
+  subgraph part ["Only a title"
     a["One"]
   end
 ```
 
-Fix: `subgraph part ["Only a title"]`.
+Fix: `subgraph part ["Only a title"]`, or `subgraph "Only a title"` when no
+comment has to be tied to the frame.
 
 ```rhumb-invalid
 %% error: Missing "end" for the subgraph "part"

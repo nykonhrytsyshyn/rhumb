@@ -76,7 +76,7 @@ export function toStatements(source: string): readonly Statement[] {
       started = true;
     }
 
-    if (char === '"') {
+    if (char === '"' && !(quoted && source.charAt(at - 1) === "\\")) {
       quoted = !quoted;
     }
 

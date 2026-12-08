@@ -103,4 +103,35 @@ describe("mermaid stream parser", () => {
   it("skips unknown characters", () => {
     expect(tokenize("@").tokens).toEqual([]);
   });
+  it("keeps an escaped quote inside the string", () => {
+    const { tokens, state } = tokenize('A["Say \\"Hi\\""] --> B');
+
+    expect(tokens).toContainEqual(['"Say \\"Hi\\""', "string"]);
+    expect(state.quoted).toBe(false);
+  });
+
+  it("reads a link label in quotes, with a pipe in it, as one string", () => {
+    expect(tokenize('A -->|"x | y"| B').tokens).toContainEqual([
+      '|"x | y"|',
+      "string",
+    ]);
+  });
+
+  it("marks & between blocks and reads hyphens in names", () => {
+    expect(tokenize("a-1 & b-2 --> c").tokens).toEqual([
+      ["a-1", "variableName"],
+      ["&", "operator"],
+      ["b-2", "variableName"],
+      ["-->", "operator"],
+      ["c", "variableName"],
+    ]);
+  });
+
+  it("still ends a name where a link begins", () => {
+    expect(tokenize("a-->b").tokens).toEqual([
+      ["a", "variableName"],
+      ["-->", "operator"],
+      ["b", "variableName"],
+    ]);
+  });
 });

@@ -16,6 +16,10 @@ order: 5
 | `A ==> B` | Thick line |
 | `A -->\|text\| B` | Label on a line |
 | `A -- text --> B` | The same; spaces around the text |
+| `A--text-->B` | The same; no spaces at all |
+| `A -->\|"a \| b"\| B` | Label with a bar in it: put it in quotes |
+| `A --> B & C` | One line to each of B and C |
+| `A & B --> C` | One line from each of A and B |
 | `A -->\|...\| B` | Omission: blocks left out |
 | `A -->\|~\| B` | Communication link (zigzag) |
 

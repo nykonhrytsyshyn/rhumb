@@ -28,12 +28,14 @@ flowchart TD
   c --> d
 ```
 
-- `-->|text|` puts the text between bars right after the token. The text
-  cannot contain `|`.
-- `-- text -->` needs a space on both sides of the text. The same works with
-  `== text ==>` and `-. text .->`.
+- `-->|text|` puts the text between bars right after the token. To put a `|`
+  in the text, quote it: `-->|"a | b"|`.
+- `-- text -->` has a space on both sides of the text; `--text-->` has none.
+  The same works with `== text ==>` and `-. text .->`. A space on one side
+  only is an error.
 - A label is one short word or a few words: `Yes`, `No`, `1`, `a < 0`.
-- Quotes are allowed in a label: `-->|"Yes; retry"|`.
+- Quotes are allowed in a label: `-->|"Yes; retry"|`, and a quote inside is
+  `\"`.
 
 ## Branches of a decision
 

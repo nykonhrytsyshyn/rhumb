@@ -495,4 +495,215 @@ describe("FlowchartParser block syntax", () => {
       ),
     ).toThrow(/already stands for "a"/);
   });
+  describe("chains with &", () => {
+    it("links every block on one side to every block on the other", () => {
+      const diagram = parser.parse(
+        "flowchart TD\nfork[=] --> a & b\na & b --> join[=]",
+      );
+
+      expect(diagram.edges.map((edge) => `${edge.from}>${edge.to}`)).toEqual([
+        "fork>a",
+        "fork>b",
+        "a>join",
+        "b>join",
+      ]);
+    });
+
+    it("takes the label and the line of the link for each pair", () => {
+      const diagram = parser.parse("flowchart TD\na & b ==>|go| c & d");
+
+      expect(diagram.edges).toHaveLength(4);
+      expect(
+        diagram.edges.every(
+          (edge) => edge.label === "go" && edge.line === "thick",
+        ),
+      ).toBe(true);
+    });
+
+    it("works inside a longer chain and with shapes", () => {
+      const diagram = parser.parse(
+        'flowchart TD\na["x & y"] & b{z} --> c --> d',
+      );
+
+      expect(diagram.edges.map((edge) => `${edge.from}>${edge.to}`)).toEqual([
+        "a>c",
+        "b>c",
+        "c>d",
+      ]);
+      expect(diagram.nodes[0]?.label).toBe("x & y");
+    });
+
+    it("needs a block after the &", () => {
+      expect(() => parser.parse("flowchart TD\na & --> b")).toThrow(
+        /Expected a node identifier/,
+      );
+    });
+  });
+
+  describe("hyphens in identifiers", () => {
+    it("reads a hyphen between two characters as part of the name", () => {
+      const diagram = parser.parse(
+        'flowchart TD\nstep-1["Read"] --> step-2["Write"]',
+      );
+
+      expect(diagram.nodes.map((node) => node.id)).toEqual([
+        "step-1",
+        "step-2",
+      ]);
+    });
+
+    it("still reads a link that touches the names", () => {
+      const diagram = parser.parse(
+        "flowchart TD\na-->b\nb---c\nc-.->d\nd==>e\ne-->|x|f-g",
+      );
+
+      expect(diagram.nodes.map((node) => node.id)).toEqual([
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f-g",
+      ]);
+      expect(diagram.edges).toHaveLength(5);
+    });
+
+    it("works for frames too", () => {
+      const diagram = parser.parse(
+        "flowchart TD\nsubgraph stage-1 [Stage]\na\nend",
+      );
+
+      expect(diagram.groups[0]?.id).toBe("stage-1");
+    });
+  });
+
+  describe("labels written without spaces", () => {
+    it("reads --Yes--> like -- Yes -->", () => {
+      const spaced = parser.parse("flowchart TD\nA -- Yes --> B");
+      const tight = parser.parse("flowchart TD\nA--Yes-->B");
+
+      expect(tight.edges).toEqual(spaced.edges);
+      expect(tight.edges[0]?.label).toBe("Yes");
+    });
+
+    it("reads the dashed and thick forms and a plain link", () => {
+      const diagram = parser.parse(
+        "flowchart TD\nA-.maybe.->B\nB==done==>C\nC--note---D",
+      );
+
+      expect(diagram.edges.map((edge) => [edge.line, edge.arrow])).toEqual([
+        ["dashed", true],
+        ["thick", true],
+        ["solid", false],
+      ]);
+      expect(diagram.edges.map((edge) => edge.label)).toEqual([
+        "maybe",
+        "done",
+        "note",
+      ]);
+    });
+
+    it("keeps a single hyphen inside the label", () => {
+      const diagram = parser.parse("flowchart TD\nA--x-y-->B");
+
+      expect(diagram.edges[0]?.label).toBe("x-y");
+    });
+
+    it("does not take a link token for a label", () => {
+      const diagram = parser.parse(
+        "flowchart TD\nA-->B\nB--->C\nC-.->D\nD===E",
+      );
+
+      expect(diagram.edges.map((edge) => edge.label)).toEqual([
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+      ]);
+    });
+  });
+
+  describe("quotes inside text", () => {
+    it('reads \\" and #quot; as a quote in a label', () => {
+      const diagram = parser.parse(
+        'flowchart TD\na["Print \\"Hello\\""] --> b["Say #quot;Hi#quot;"]',
+      );
+
+      expect(diagram.nodes[0]?.label).toBe('Print "Hello"');
+      expect(diagram.nodes[1]?.label).toBe('Say "Hi"');
+    });
+
+    it("reads them in the values of @{ ... } too", () => {
+      const diagram = parser.parse(
+        'flowchart TD\na@{ label: "Say \\"Hi\\"", ident: "x" }',
+      );
+
+      expect(diagram.nodes[0]?.label).toBe('Say "Hi"');
+      expect(diagram.nodes[0]?.ident).toBe("x");
+    });
+
+    it("keeps a ; and %% inside a label that holds a quote", () => {
+      const diagram = parser.parse('flowchart TD\na["x \\"; %% y\\""] --> b');
+
+      expect(diagram.nodes[0]?.label).toBe('x "; %% y"');
+      expect(diagram.edges).toHaveLength(1);
+    });
+
+    it("takes a backslash before the closing quote as text", () => {
+      const diagram = parser.parse('flowchart TD\na["C:\\dir\\"] --> b');
+
+      expect(diagram.nodes[0]?.label).toBe("C:\\dir\\");
+      expect(diagram.edges).toHaveLength(1);
+    });
+
+    it("lets a quoted link label hold a pipe", () => {
+      const diagram = parser.parse(
+        'flowchart TD\na -->|"x | y"| b\nb --> |"say \\"hi\\""| c\nc --> |plain| d',
+      );
+
+      expect(diagram.edges.map((edge) => edge.label)).toEqual([
+        "x | y",
+        'say "hi"',
+        "plain",
+      ]);
+    });
+  });
+
+  describe("frames with only a title", () => {
+    it("takes the title from the text and names the frame itself", () => {
+      const diagram = parser.parse(
+        'flowchart TD\nsubgraph "Stage 1"\na --> b\nend',
+      );
+
+      expect(diagram.groups).toEqual([
+        { id: "frame 1", title: "Stage 1", parent: undefined },
+      ]);
+      expect(diagram.nodes.every((node) => node.group === "frame 1")).toBe(
+        true,
+      );
+    });
+
+    it("also takes unquoted words and numbers frames in turn", () => {
+      const diagram = parser.parse(
+        "flowchart TD\nsubgraph First stage\na\nend\nsubgraph Second\nb\nend\nsubgraph Third stage\nc\nend",
+      );
+
+      expect(diagram.groups.map((group) => group.title)).toEqual([
+        "First stage",
+        undefined,
+        "Third stage",
+      ]);
+      expect(diagram.groups.map((group) => group.id)).toEqual([
+        "frame 1",
+        "Second",
+        "frame 3",
+      ]);
+    });
+
+    it("still asks for a name when the brackets do not close", () => {
+      expect(() =>
+        parser.parse("flowchart TD\nsubgraph a [Title\nb\nend"),
+      ).toThrow(/Expected a frame/);
+    });
+  });
 });

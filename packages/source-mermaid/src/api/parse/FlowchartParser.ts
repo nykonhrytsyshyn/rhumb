@@ -21,9 +21,10 @@ import {
 import { toStatements } from "../../internal/statements";
 
 const HEADER = /^(?:flowchart|graph)(?:\s+(TD|TB|BT|RL|LR))?$/;
-const NODE_ID = /[\p{L}\p{N}_]+/u;
-const LINK_LABEL = /\|([^|]*)\|/;
-const SUBGRAPH = /^subgraph\s+([\p{L}\p{N}_]+)(?:\s*\[(.*)\])?$/u;
+const NODE_ID = /[\p{L}\p{N}_]+(?:-[\p{L}\p{N}_]+)*/u;
+const SUBGRAPH =
+  /^subgraph\s+([\p{L}\p{N}_]+(?:-[\p{L}\p{N}_]+)*)(?:\s*\[(.*)\])?$/u;
+const TITLED_SUBGRAPH = /^subgraph\s+([^[\]]+)$/;
 const UNSUPPORTED = /^(classDef|class|style|linkStyle|click|direction)\b/;
 const SKIP_LABELS = new Set(["...", "…"]);
 const CHANNEL_LABEL = "~";
@@ -170,47 +171,71 @@ export class FlowchartParser implements DiagramParser<FlowchartDiagram> {
     }
 
     const scanner = new LineScanner(text, line);
-    let previous = this.parseNode(scanner, line, draft);
+    let previous = this.parseNodes(scanner, line, draft);
 
     while (!scanner.atEnd) {
       const link = FlowchartParser.parseLink(scanner);
-      const next = this.parseNode(scanner, line, draft);
+      const next = this.parseNodes(scanner, line, draft);
       const skip = link.label !== undefined && SKIP_LABELS.has(link.label);
       const channel = link.label === CHANNEL_LABEL;
 
-      draft.edges.push({
-        id: `e${String(draft.edges.length)}`,
-        from: previous.id,
-        to: next.id,
-        label: skip || channel ? undefined : link.label,
-        line: link.line,
-        arrow: link.arrow,
-        skip,
-        channel,
-      });
-      draft.edgeLines.push(line);
+      for (const from of previous) {
+        for (const to of next) {
+          draft.edges.push({
+            id: `e${String(draft.edges.length)}`,
+            from: from.id,
+            to: to.id,
+            label: skip || channel ? undefined : link.label,
+            line: link.line,
+            arrow: link.arrow,
+            skip,
+            channel,
+          });
+          draft.edgeLines.push(line);
+        }
+      }
 
       previous = next;
     }
   }
 
+  private parseNodes(
+    scanner: LineScanner,
+    line: number,
+    draft: Draft,
+  ): readonly NodeRef[] {
+    const nodes = [this.parseNode(scanner, line, draft)];
+
+    scanner.skipSpaces();
+
+    while (scanner.startsWith("&")) {
+      scanner.consume("&");
+      nodes.push(this.parseNode(scanner, line, draft));
+      scanner.skipSpaces();
+    }
+
+    return nodes;
+  }
+
   private openGroup(text: string, line: number, draft: Draft): void {
     const match = SUBGRAPH.exec(text);
+    const titled = match === null ? TITLED_SUBGRAPH.exec(text) : null;
 
-    if (match?.[1] === undefined) {
+    if (match?.[1] === undefined && titled?.[1] === undefined) {
       throw new DiagramSyntaxError(
         'Expected a frame such as: subgraph name ["Title"]',
         line,
       );
     }
 
-    const id = match[1];
+    const id = match?.[1] ?? FlowchartParser.unnamedFrame(draft);
+    const written = match === null ? (titled?.[1] ?? "") : (match[2] ?? "");
 
     if (draft.nodes.has(id) || draft.groupLines.has(id)) {
       throw new DiagramSyntaxError(`"${id}" is already in use`, line);
     }
 
-    const raw = (match[2] ?? "").trim();
+    const raw = written.trim();
     const title = FlowchartParser.normalizeLabel(
       raw.startsWith('"') && raw.endsWith('"') && raw.length >= 2
         ? raw.slice(1, -1)
@@ -224,6 +249,16 @@ export class FlowchartParser implements DiagramParser<FlowchartDiagram> {
     });
     draft.groupLines.set(id, line);
     draft.open.push(id);
+  }
+
+  private static unnamedFrame(draft: Draft): string {
+    let number = draft.groups.length + 1;
+
+    while (draft.groupLines.has(`frame ${String(number)}`)) {
+      number += 1;
+    }
+
+    return `frame ${String(number)}`;
   }
 
   private closeGroup(draft: Draft, line: number): void {
@@ -563,14 +598,12 @@ export class FlowchartParser implements DiagramParser<FlowchartDiagram> {
     }
 
     const described = FlowchartParser.describe(token, token);
-    const label = scanner.match(LINK_LABEL);
+    const label = scanner.matchPipeLabel();
 
     return {
       ...described,
       label:
-        label === undefined
-          ? undefined
-          : FlowchartParser.normalizeLabel(label[1] ?? ""),
+        label === undefined ? undefined : FlowchartParser.normalizeLabel(label),
     };
   }
 

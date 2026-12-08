@@ -83,9 +83,9 @@ diagram.png` draws it (SVG, PNG, JPEG or WebP, by the extension).
 When you cannot run anything, go through this list before you answer:
 
 1. The first statement is `flowchart` or `graph` with a direction.
-2. Every identifier is letters, digits and `_` only.
-3. Every text is in double quotes and holds no double quote.
-4. Every `subgraph` has its `end`, an identifier and at least one block.
+2. Every identifier is letters, digits, `_` and hyphens between them.
+3. Every text is in double quotes and holds no bare double quote.
+4. Every `subgraph` has its `end` and at least one block.
 5. Every loop start has its end with the same name.
 6. Every comment has exactly one `-.-` link.
 7. Nothing from the "not supported" list appears.

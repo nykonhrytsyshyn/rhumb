@@ -345,8 +345,9 @@ Every block has a short form. A short form counts only when it is closed:
 `A[~x]` is a process whose text is `~x`, and putting the text in quotes
 (`A["~x~"]`) always gives a process.
 
-Node identifiers may contain Unicode letters, numbers and underscores. Labels
-support `<br>` and `\n` for line breaks. Statements are separated by newlines or
+Node identifiers may contain Unicode letters, numbers and underscores, and
+hyphens between them (`step-1`). Labels support `<br>` and `\n` for line
+breaks, and a double quote inside quoted text is written `\"` or `#quot;`. Statements are separated by newlines or
 semicolons, and `%%` starts a comment that runs to the end of the line; both are
 ignored inside quotes.
 
@@ -397,7 +398,9 @@ flowchart TD
 ```
 
 - `subgraph name ["Title"]` ... `end` draws a dashed frame around the blocks
-  named inside it. Frames nest. A frame has a title only when you give one. A
+  named inside it. `subgraph "Title"` does the same for a frame that needs
+  only a title, but then no comment can be tied to it. Frames nest. A frame has
+  a title only when you give one. A
   block belongs to the frame it is first named in.
 - A comment is linked to one block or one frame. Its link is always dashed and
   has no arrow; the comment is placed beside the block, on the side that is free.
@@ -419,8 +422,10 @@ flowchart TD
 | `A ==> B`           | Thick, with an arrow  |
 | `A -->\|Yes\| B`    | Inline label          |
 | `A -- retry --> B`  | Labelled link         |
+| `A -->\|"a \| b"\| B` | Label with a bar in it |
 
-Chains work as in Mermaid: `A --> B --> C` is two links. Decision labels such as
+Chains work as in Mermaid: `A --> B --> C` is two links. `&` joins blocks that
+take the same link: `A --> B & C` and `A & B --> C` are two links each. Decision labels such as
 `Yes` and `No` are matched against the profile (case-insensitively) to choose
 consistent branch sides.
 

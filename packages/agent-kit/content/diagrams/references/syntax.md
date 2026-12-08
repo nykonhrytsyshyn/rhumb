@@ -35,9 +35,10 @@ flowchart LR
 
 ## Identifiers
 
-An identifier is made of letters (any alphabet), digits and `_`. It has no
-spaces, hyphens, dots or other punctuation: `step_1` and `крок2` are fine,
-`step-1` and `step 1` are not.
+An identifier is made of letters (any alphabet), digits and `_`, and may have
+hyphens between them. It has no spaces, dots or other punctuation: `step_1`,
+`step-1` and `крок2` are fine, `step 1` and `step.1` are not. `a-->b` is still
+a link: a hyphen counts only when a letter, digit or `_` follows it.
 
 - A block is **defined** where its form is written: `check{"x > 0?"}`. Every
   later mention uses the bare identifier: `check`.
@@ -54,8 +55,8 @@ Put the text in double quotes: `A["text"]`, `A{"text?"}`, `A[/"text"/]`.
   `item[/Input a[i]/]` breaks, while `item[/"Input a[i]"/]` is fine. Quoting is
   also what keeps text that starts like another form (`~`, `*`, `#`) from being
   read as that form.
-- The text cannot contain a double quote, and there is no escape for it. Use `'`
-  or "guillemets" instead.
+- A double quote inside the text is written `\"` or `#quot;`. Prefer `'` or
+  "guillemets": they are easier to read.
 - A line break is `<br/>` or `\n` inside the quotes.
 - The text is literal: no Markdown, no HTML other than `<br/>`, no icons.
 - Keep it short: a few words per line, break long text with `<br/>`.
@@ -68,7 +69,15 @@ flowchart TD
 ## Lines
 
 A line joins two blocks with an arrow token. Chains work: `A --> B --> C`.
+`&` joins several blocks that take the same line: `A --> B & C` is two lines,
+`A & B --> C` is two lines, `A & B --> C & D` is four.
 Labels, line styles and special lines are in [lines](references/lines.md).
+
+```rhumb
+flowchart TD
+  fork[=] --> t1["Task 1"] & t2["Task 2"]
+  t1 & t2 --> join[=]
+```
 
 ## Properties
 
@@ -82,7 +91,6 @@ may span several lines. All keys are explained in [blocks](references/blocks.md)
 
 These are errors, not warnings. Do not write them (see
 [pitfalls](references/pitfalls.md) for the messages and the fixes): `classDef`,
-`class`, `style`, `linkStyle`, `click`, `direction`, `:::` shorthand, `&` to
-join several blocks, `A --o B`, `A --x B`, `<-->`, `~~~`, `subgraph "Title"`
-without an identifier, edge identifiers, icons, Markdown strings,
+`class`, `style`, `linkStyle`, `click`, `direction`, `:::` shorthand,
+`A --o B`, `A --x B`, `<-->`, `~~~`, edge identifiers, icons, Markdown strings,
 `%%{init: ...}%%` directives (they are read as comments and do nothing).
