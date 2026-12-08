@@ -64,6 +64,7 @@ export const DOCS_FRAME_ROWS: readonly DocsRow[] = [
 
 export const DOCS_ERROR_ROWS: readonly DocsRow[] = [
   ['"style" is not supported yet', "docs.errors.unsupported"],
+  ['"direction" is not supported', "docs.errors.direction"],
   ["Expected a link such as -->", "docs.errors.link"],
   ['Expected "]" after quoted text', "docs.errors.quote"],
   ["Expected a node identifier", "docs.errors.nodeId"],

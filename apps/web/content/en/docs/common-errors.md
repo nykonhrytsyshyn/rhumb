@@ -11,7 +11,8 @@ An error message starts with the line to fix. These are the usual ones.
 
 | Message | Meaning |
 | --- | --- |
-| `"style" is not supported yet` | Remove classDef, class, style, linkStyle, click and direction. Rhumb has no styling. |
+| `"style" is not supported yet` | Remove classDef, class, style, linkStyle and click. Rhumb has no styling. |
+| `"direction" is not supported` | A frame follows the direction of the whole diagram. Remove the line, or change the direction in the first line. |
 | `Expected a link such as -->` | Something between two blocks is not a line: look for an unquoted bracket in the text, a hyphen at the end of an identifier, or a label with a space on one side only. |
 | `Expected a node identifier` | A block is missing: after `&` or a line there has to be a block. |
 | `Expected "]" after quoted text` | There is a bare double quote inside the text. Write it as `\"` or use ' or « » instead. |

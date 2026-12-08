@@ -11,7 +11,8 @@ order: 9
 
 | Повідомлення | Що означає |
 | --- | --- |
-| `"style" is not supported yet` | Приберіть classDef, class, style, linkStyle, click і direction. У Rhumb немає стилізації. |
+| `"style" is not supported yet` | Приберіть classDef, class, style, linkStyle і click. У Rhumb немає стилізації. |
+| `"direction" is not supported` | Рамка йде за напрямком усієї діаграми. Приберіть рядок або змініть напрямок у першому рядку. |
 | `Expected a link such as -->` | Між двома блоками стоїть не лінія: шукайте дужку в тексті без лапок, дефіс в кінці ідентифікатора або підпис із пробілом лише з одного боку. |
 | `Expected a node identifier` | Бракує блока: після `&` або лінії має стояти блок. |
 | `Expected "]" after quoted text` | Усередині тексту є подвійна лапка без екранування. Запишіть її як `\"` або замініть на ' чи « ». |

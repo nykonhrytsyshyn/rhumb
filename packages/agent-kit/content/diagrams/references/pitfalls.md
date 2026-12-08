@@ -7,8 +7,8 @@ fails with the message shown in its first line. The message always starts with
 ## Styling and other Mermaid statements
 
 Rhumb draws by the standard, so there is nothing to style.
-`classDef`, `class`, `style`, `linkStyle`, `click` and `direction` are
-rejected. Remove them; do not try to replace them with colors.
+`classDef`, `class`, `style`, `linkStyle` and `click` are rejected. Remove
+them; do not try to replace them with colors.
 
 ```rhumb-invalid
 %% error: "classDef" is not supported yet
@@ -17,8 +17,14 @@ flowchart TD
   classDef hot fill:#f96
 ```
 
+## A direction inside a frame
+
+A frame cannot turn its blocks the other way: the whole diagram, frames
+included, follows the direction in its first line. Remove the `direction` line
+and, if the stage should run sideways, set the direction of the whole diagram.
+
 ```rhumb-invalid
-%% error: "direction" is not supported yet
+%% error: "direction" is not supported
 flowchart TD
   subgraph s ["Part"]
     direction LR

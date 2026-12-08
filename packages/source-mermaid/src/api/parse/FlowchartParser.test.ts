@@ -728,4 +728,15 @@ describe("FlowchartParser block syntax", () => {
       expect(comment("brace-l", ", side: top")).toBe("top");
     });
   });
+  describe("a direction inside a frame", () => {
+    it("says that the whole diagram follows its first line", () => {
+      const source =
+        'flowchart TD\nsubgraph s ["Part"]\ndirection LR\na --> b\nend';
+
+      expect(() => parser.parse(source)).toThrow(
+        /"direction" is not supported: the whole diagram.*"flowchart LR"/,
+      );
+      expect(() => parser.parse(source)).toThrow(/Line 3/);
+    });
+  });
 });

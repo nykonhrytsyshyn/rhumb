@@ -114,7 +114,8 @@
   "errors": {
     "title": "Common errors",
     "text": "An error message starts with the line to fix. These are the usual ones.",
-    "unsupported": "Remove classDef, class, style, linkStyle, click and direction. Rhumb has no styling.",
+    "unsupported": "Remove classDef, class, style, linkStyle and click. Rhumb has no styling.",
+    "direction": "A frame follows the direction of the whole diagram. Remove the line, or change the direction in the first line.",
     "link": "Something between two blocks is not a line: look for an unquoted bracket in the text, a hyphen at the end of an identifier, or a label with a space on one side only.",
     "quote": "There is a bare double quote inside the text. Write it as \\\" or use ' or « » instead.",
     "nodeId": "A block is missing: after & or a line there has to be a block.",

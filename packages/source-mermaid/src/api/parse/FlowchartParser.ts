@@ -25,7 +25,8 @@ const NODE_ID = /[\p{L}\p{N}_]+(?:-[\p{L}\p{N}_]+)*/u;
 const SUBGRAPH =
   /^subgraph\s+([\p{L}\p{N}_]+(?:-[\p{L}\p{N}_]+)*)(?:\s*\[(.*)\])?$/u;
 const TITLED_SUBGRAPH = /^subgraph\s+([^[\]]+)$/;
-const UNSUPPORTED = /^(classDef|class|style|linkStyle|click|direction)\b/;
+const UNSUPPORTED = /^(classDef|class|style|linkStyle|click)\b/;
+const DIRECTION = /^direction\b/;
 const SKIP_LABELS = new Set(["...", "…"]);
 const CHANNEL_LABEL = "~";
 const NOTE_SIDES: ReadonlySet<string> = new Set([
@@ -151,6 +152,14 @@ export class FlowchartParser implements DiagramParser<FlowchartDiagram> {
   }
 
   private parseStatement(text: string, line: number, draft: Draft): void {
+    if (DIRECTION.test(text)) {
+      throw new DiagramSyntaxError(
+        '"direction" is not supported: the whole diagram, frames included, ' +
+          'follows the direction in its first line, such as "flowchart LR"',
+        line,
+      );
+    }
+
     if (UNSUPPORTED.test(text)) {
       throw new DiagramSyntaxError(
         `"${text.split(/\s/)[0] ?? text}" is not supported yet`,
