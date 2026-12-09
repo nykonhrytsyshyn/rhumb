@@ -62,12 +62,42 @@ export function readClosingToken(
       : undefined;
 }
 
-/** End offset of a standalone link token, e.g. `-->`, `==>`, `-.->`. */
+/**
+ * End offset of a token with an arrowhead at its start, anchored at the `<`:
+ * `<-->`, `<==>`, `<-.->` (a head at both ends) or `<--`, `<==`, `<-.-` (at the
+ * start only).
+ */
+function readReverseToken(text: string, index: number): number | undefined {
+  const at = index + 1;
+  const first = text.charAt(at);
+
+  if (first === "-" && text.charAt(at + 1) === ".") {
+    return readDotted(text, at + 1);
+  }
+
+  if (first === "-" || first === "=") {
+    const count = runLength(text, at, first);
+
+    if (count < 2) {
+      return undefined;
+    }
+
+    return text.charAt(at + count) === ">" ? at + count + 1 : at + count;
+  }
+
+  return undefined;
+}
+
+/** End offset of a standalone link token, e.g. `-->`, `==>`, `-.->`, `<-->`. */
 export function readStandaloneToken(
   text: string,
   index: number,
 ): number | undefined {
   const first = text.charAt(index);
+
+  if (first === "<") {
+    return readReverseToken(text, index);
+  }
 
   return first === "="
     ? readRepeated(text, index, first)

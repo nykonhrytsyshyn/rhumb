@@ -10,11 +10,33 @@
 | `-.-`  | Dashed line without an arrow                   |
 | `==>`  | Thick line with an arrow                       |
 | `===`  | Thick line without an arrow                    |
+| `<-->` | Solid line with an arrow at both ends          |
+| `<-.->`| Dashed line with an arrow at both ends         |
+| `<==>` | Thick line with an arrow at both ends          |
+| `<--`  | Solid line with an arrow at the start only     |
+| `<-.-` | Dashed line with an arrow at the start only    |
+| `<==`  | Thick line with an arrow at the start only     |
 
 Longer runs (`--->`, `---->`) are accepted and mean the same. Anything else
-(`--o`, `--x`, `<-->`, `~~~`) is an error. Use `-->` for the flow of control;
+(`--o`, `--x`, `~~~`) is an error. Use `-->` for the flow of control;
 use plain lines (`---`) only where the standard calls for a link without
 direction, for example between a block and a transfer of control.
+
+### Two-way and reverse arrows
+
+`A <--> B` has an arrowhead at both ends: use it where the standard shows an
+exchange in both directions, such as reading from and writing to a storage, or a
+two-way communication link (`A <-->|~| B`). `A <-- B` has a head at the start
+only. It is not `B --> A`: the line still runs from the first block to the
+second, so `A` stands before `B` in the diagram, and the arrow points back into
+`A`. Reach for it rarely; most of the time `B --> A` says the same thing.
+
+```rhumb
+flowchart TD
+  proc["Process"] <--> db[("Database")]
+  proc <-->|~| remote["Remote"]
+  proc <-- log["Log"]
+```
 
 ## Labels
 

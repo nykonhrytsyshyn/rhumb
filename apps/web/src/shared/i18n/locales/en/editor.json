@@ -174,6 +174,7 @@
     "sideways": "Left to right",
     "mermaidNames": "Mermaid shape names",
     "linkShortcuts": "Short ways to write links",
+    "arrowDirections": "Two-way and reverse arrows",
     "tricky": "Tricky text",
     "pipeline": "Big pipeline",
     "noteSides": "Comment sides"

@@ -45,6 +45,8 @@ export const DOCS_LINE_ROWS: readonly DocsRow[] = [
   ["A -.-> B", "docs.lines.dashed"],
   ["A -.- B", "docs.lines.dashedPlain"],
   ["A ==> B", "docs.lines.thick"],
+  ["A <--> B", "docs.lines.twoWay"],
+  ["A <-- B", "docs.lines.reverse"],
   ["A -->|text| B", "docs.lines.label"],
   ["A -- text --> B", "docs.lines.labelSpaced"],
   ["A--text-->B", "docs.lines.labelTight"],

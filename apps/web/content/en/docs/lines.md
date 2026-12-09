@@ -14,6 +14,8 @@ order: 5
 | `A -.-> B` | Dashed line with an arrow |
 | `A -.- B` | Dashed line without an arrow |
 | `A ==> B` | Thick line |
+| `A <--> B` | Arrowhead at both ends (also `<-.->`, `<==>`) |
+| `A <-- B` | Arrowhead at the start only (also `<-.-`, `<==`); the line still runs from A to B |
 | `A -->\|text\| B` | Label on a line |
 | `A -- text --> B` | The same; spaces around the text |
 | `A--text-->B` | The same; no spaces at all |
@@ -23,4 +25,4 @@ order: 5
 | `A -->\|...\| B` | Omission: blocks left out |
 | `A -->\|~\| B` | Communication link (zigzag) |
 
-Longer runs such as `--->` mean the same. Mermaid's `--o`, `--x` and `<-->` are not supported.
+Longer runs such as `--->` mean the same. Mermaid's `--o`, `--x` and `~~~` are not supported.

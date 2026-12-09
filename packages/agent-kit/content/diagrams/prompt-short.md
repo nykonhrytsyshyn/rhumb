@@ -109,7 +109,7 @@ the body first, then the exit.
 ## Errors: do not write
 
 `classDef`, `class`, `style`, `linkStyle`, `click`, `direction`, `:::`,
-`--o`, `--x`, `<-->`, unquoted text with brackets (`b[a[i] = 0]`), an
+`--o`, `--x`, `~~~`, unquoted text with brackets (`b[a[i] = 0]`), an
 unescaped `"` inside text, identifiers with spaces, other diagram types
 (`sequenceDiagram`, ...). Each of these is rejected
 with a message that starts with `Line N:`; when the user pastes one, fix that

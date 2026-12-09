@@ -218,13 +218,16 @@ export class LineScanner {
         readonly closer: string;
       }
     | undefined {
-    const opener = LABELLED_OPENERS.find((token) => this.startsWith(token));
+    const reverse = this.text.charAt(this.position) === "<" ? 1 : 0;
+    const opener = LABELLED_OPENERS.find((token) =>
+      this.text.startsWith(token, this.position + reverse),
+    );
 
     if (opener === undefined) {
       return undefined;
     }
 
-    const afterOpener = this.position + opener.length;
+    const afterOpener = this.position + reverse + opener.length;
 
     if (afterOpener >= this.text.length) {
       return undefined;
@@ -259,9 +262,15 @@ export class LineScanner {
       if (end !== undefined) {
         const label = this.text.slice(labelStart, at).trim();
 
+        const head = reverse === 1 ? "<" : "";
+
         this.position = end;
 
-        return { opener, label, closer: this.text.slice(at, end) };
+        return {
+          opener: head + opener,
+          label,
+          closer: this.text.slice(at, end),
+        };
       }
     }
 

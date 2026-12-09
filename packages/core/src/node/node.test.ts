@@ -132,4 +132,49 @@ describe("fonts", () => {
       createRhumb({ fonts: [woff2] }).renderImage(SOURCE, { profile }),
     ).rejects.toThrow(/TTF or OTF/);
   });
+  describe("arrowheads at the start of a line", () => {
+    const heads = async (source: string) => {
+      const { svg, size } = await render(`flowchart TD\n${source}`);
+      const paths = [...svg.matchAll(/<path[^>]*data-arrow[^>]*>/g)].map(
+        (match) => match[0],
+      );
+
+      return { count: paths.length, paths, height: size.height };
+    };
+
+    it("draws a head at each end of a two-way line", async () => {
+      expect((await heads("a <--> b")).count).toBe(2);
+      expect((await heads("a <==> b")).count).toBe(2);
+      expect((await heads("a <-.-> b")).count).toBe(2);
+    });
+
+    it("draws one head at the start of a reverse line, none at the end", async () => {
+      for (const link of ["<--", "<==", "<-.-"]) {
+        const { count, paths, height } = await heads(`a ${link} b`);
+        const tip = /d="M[^L]*L([\d.]+)[ ,]([\d.]+)/.exec(paths[0] ?? "");
+
+        expect(count).toBe(1);
+        // `a` comes first, so it stands on top and the head points into it.
+        expect(Number(tip?.[2])).toBeLessThan(height / 2);
+      }
+    });
+
+    it("keeps the order the blocks are written in", async () => {
+      const { svg } = await render('flowchart TD\na["Above"] <-- b["Below"]');
+      const y = (text: string) =>
+        Number(new RegExp(`y="([\\d.]+)"[^>]*>${text}<`).exec(svg)?.[1]);
+
+      expect(y("Above")).toBeLessThan(y("Below"));
+    });
+
+    it("reads labels on two-way and reverse lines", async () => {
+      expect((await heads("a <-- ok --> b")).count).toBe(2);
+      expect((await heads("a <-- ok --- b")).count).toBe(1);
+      expect((await heads('a <-->|"x"| b')).count).toBe(2);
+    });
+
+    it("draws no head on a plain line", async () => {
+      expect((await heads("a --- b")).count).toBe(0);
+    });
+  });
 });

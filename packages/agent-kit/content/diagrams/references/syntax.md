@@ -93,5 +93,5 @@ These are errors, not warnings. Do not write them (see
 [pitfalls](references/pitfalls.md) for the messages and the fixes): `classDef`,
 `class`, `style`, `linkStyle`, `click`, `:::` shorthand, `direction` inside a
 `subgraph` (the whole diagram follows its first line),
-`A --o B`, `A --x B`, `<-->`, `~~~`, edge identifiers, icons, Markdown strings,
+`A --o B`, `A --x B`, `~~~`, edge identifiers, icons, Markdown strings,
 `%%{init: ...}%%` directives (they are read as comments and do nothing).

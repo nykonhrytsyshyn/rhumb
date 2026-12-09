@@ -4,7 +4,7 @@ interface MermaidState {
   quoted: boolean;
 }
 
-const ARROW = /-{2,}>|-{3,}|={2,}>|={3,}|-\.+->|-\.+-/;
+const ARROW = /<?(?:-{2,}>|-{3,}|={2,}>|={3,}|-\.+->|-\.+-)|<(?:-{2}|={2})/;
 const SHAPE_BRACKET = new RegExp(
   [
     "@\\{",

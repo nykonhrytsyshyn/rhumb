@@ -147,4 +147,13 @@ describe("mermaid stream parser", () => {
     expect(names).toContain("side");
     expect(names).toContain("legend");
   });
+  it("reads two-way and reverse links as one operator", () => {
+    for (const link of ["<-->", "<-.->", "<==>", "<--", "<-.-", "<=="]) {
+      expect(tokenize(`a ${link} b`).tokens).toEqual([
+        ["a", "variableName"],
+        [link, "operator"],
+        ["b", "variableName"],
+      ]);
+    }
+  });
 });

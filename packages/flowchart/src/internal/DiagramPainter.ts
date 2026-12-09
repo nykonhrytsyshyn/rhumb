@@ -240,9 +240,15 @@ export class DiagramPainter {
       );
 
       const head = edge.arrow ? this.arrowhead(edge, points) : undefined;
+      const lead =
+        edge.arrowStart === true
+          ? this.arrowhead(edge, [...points].reverse())
+          : undefined;
 
-      if (head !== undefined) {
-        heads.push(head);
+      for (const drawn of [head, lead]) {
+        if (drawn !== undefined) {
+          heads.push(drawn);
+        }
       }
     }
 
@@ -297,8 +303,8 @@ export class DiagramPainter {
     };
   }
 
-  private stemTrim(edge: DiagramEdge): number {
-    if (!edge.arrow) {
+  private stemTrim(edge: DiagramEdge, arrow: boolean): number {
+    if (!arrow) {
       return 0;
     }
 
@@ -392,7 +398,19 @@ export class DiagramPainter {
     hops: readonly Hop[],
     gaps: readonly EdgeGap[],
   ): SvgNode {
-    const trimmed = DiagramPainter.trimEnd(points, this.stemTrim(edge));
+    const stem = DiagramPainter.trimEnd(
+      points,
+      this.stemTrim(edge, edge.arrow),
+    );
+    const trimmed =
+      edge.arrowStart === true
+        ? [
+            ...DiagramPainter.trimEnd(
+              [...stem].reverse(),
+              this.stemTrim(edge, true),
+            ),
+          ].reverse()
+        : stem;
     const attrs: Record<string, string | number> = {
       "data-edge": edge.id,
       d: buildEdgePath(trimmed, hops, this.metrics.jumpRadius, gaps),
@@ -940,6 +958,7 @@ export class DiagramPainter {
           points,
           fullPoints: routed.edges.get(edge.id),
           arrow: edge.arrow,
+          arrowStart: edge.arrowStart,
           text: "",
           size: { width: room, height: room },
         };
@@ -978,6 +997,7 @@ export class DiagramPainter {
         points,
         fullPoints: routed.edges.get(edge.id),
         arrow: edge.arrow,
+        arrowStart: edge.arrowStart,
         text: edge.label,
         size: this.measurer.measure(edge.label, this.metrics.textStyle),
       };

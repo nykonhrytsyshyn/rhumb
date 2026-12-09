@@ -57,6 +57,7 @@ interface NodeRef {
 interface LinkToken {
   readonly line: LineStyle;
   readonly arrow: boolean;
+  readonly arrowStart: boolean;
   readonly label: string | undefined;
 }
 
@@ -197,6 +198,7 @@ export class FlowchartParser implements DiagramParser<FlowchartDiagram> {
             label: skip || channel ? undefined : link.label,
             line: link.line,
             arrow: link.arrow,
+            arrowStart: link.arrowStart,
             skip,
             channel,
           });
@@ -621,14 +623,16 @@ export class FlowchartParser implements DiagramParser<FlowchartDiagram> {
   private static describe(
     opener: string,
     closer: string,
-  ): Pick<LinkToken, "arrow" | "line"> {
+  ): Pick<LinkToken, "arrow" | "arrowStart" | "line"> {
     const arrow = closer.endsWith(">");
+    const arrowStart = opener.startsWith("<");
+    const style = arrowStart ? opener.slice(1) : opener;
 
-    return opener.startsWith("==")
-      ? { line: "thick", arrow }
-      : opener.includes(".") || closer.includes(".")
-        ? { line: "dashed", arrow }
-        : { line: "solid", arrow };
+    return style.startsWith("==")
+      ? { line: "thick", arrow, arrowStart }
+      : style.includes(".") || closer.includes(".")
+        ? { line: "dashed", arrow, arrowStart }
+        : { line: "solid", arrow, arrowStart };
   }
 
   private static normalizeLabel(raw: string): string {
@@ -685,7 +689,7 @@ export class FlowchartParser implements DiagramParser<FlowchartDiagram> {
 
       links.set(note, (links.get(note) ?? 0) + 1);
 
-      return { ...edge, line: "dashed", arrow: false };
+      return { ...edge, line: "dashed", arrow: false, arrowStart: false };
     });
 
     for (const node of draft.nodes.values()) {

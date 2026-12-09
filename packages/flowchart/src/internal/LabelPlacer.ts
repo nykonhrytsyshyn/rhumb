@@ -35,6 +35,8 @@ interface LabelLine {
   readonly id: EdgeId;
   readonly points: readonly Point[];
   readonly arrow: boolean;
+  /** An arrowhead at the start of the line, too. */
+  readonly arrowStart?: boolean;
   readonly text: string;
   readonly size: Size;
   /** The line as laid out, before it was stopped at a line it joins. */
@@ -120,8 +122,12 @@ export class LabelPlacer {
         this.spacing.padding / 2;
       // Keep clear of the arrowhead at the end of the line.
       const tail = line.arrow && segment === last ? this.spacing.stub * 2 : 0;
+      const lead =
+        line.arrowStart === true && segment === segments[0]
+          ? this.spacing.stub * 2
+          : 0;
       const middle = segment.length / 2;
-      const low = half;
+      const low = half + lead;
       const high = segment.length - half - tail;
       const step = Math.max(2, half / 2);
       const offsets = new Set<number>([
@@ -318,7 +324,10 @@ export class LabelPlacer {
     const { padding, stub, arrowLength } = this.spacing;
     const needed = inline
       ? extent + padding * 2 + stub * 2
-      : extent + padding * 2 + (line.arrow ? arrowLength : 0);
+      : extent +
+        padding * 2 +
+        (line.arrow ? arrowLength : 0) +
+        (line.arrowStart === true ? arrowLength : 0);
     const extra = Math.ceil(needed - segment.length);
 
     return extra > 0

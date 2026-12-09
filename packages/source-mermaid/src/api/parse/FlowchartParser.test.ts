@@ -739,4 +739,77 @@ describe("FlowchartParser block syntax", () => {
       expect(() => parser.parse(source)).toThrow(/Line 3/);
     });
   });
+  describe("arrowheads at the start of a line", () => {
+    const edge = (link: string) => {
+      const found = parser.parse(`flowchart TD\nA ${link} B`).edges[0];
+
+      return found === undefined
+        ? undefined
+        : [found.line, found.arrowStart, found.arrow, found.label];
+    };
+
+    it("reads the two-way tokens", () => {
+      expect(edge("<-->")).toEqual(["solid", true, true, undefined]);
+      expect(edge("<-.->")).toEqual(["dashed", true, true, undefined]);
+      expect(edge("<==>")).toEqual(["thick", true, true, undefined]);
+      expect(edge("<---->")).toEqual(["solid", true, true, undefined]);
+    });
+
+    it("reads the reverse tokens", () => {
+      expect(edge("<--")).toEqual(["solid", true, false, undefined]);
+      expect(edge("<-.-")).toEqual(["dashed", true, false, undefined]);
+      expect(edge("<==")).toEqual(["thick", true, false, undefined]);
+    });
+
+    it("reads a label between pipes or between the dashes", () => {
+      expect(edge("<-->|x|")).toEqual(["solid", true, true, "x"]);
+      expect(edge("<-- x -->")).toEqual(["solid", true, true, "x"]);
+      expect(edge("<-- x ---")).toEqual(["solid", true, false, "x"]);
+      expect(edge("<--x-->")).toEqual(["solid", true, true, "x"]);
+      expect(edge("<== x ==>")).toEqual(["thick", true, true, "x"]);
+      expect(edge("<-. x .->")).toEqual(["dashed", true, true, "x"]);
+    });
+
+    it("keeps the blocks in the order they are written", () => {
+      const diagram = parser.parse("flowchart TD\nA <-- B");
+
+      expect([diagram.edges[0]?.from, diagram.edges[0]?.to]).toEqual([
+        "A",
+        "B",
+      ]);
+    });
+
+    it("leaves ordinary lines without a head at the start", () => {
+      expect(edge("-->")).toEqual(["solid", false, true, undefined]);
+      expect(edge("---")).toEqual(["solid", false, false, undefined]);
+    });
+
+    it("works with & and chains", () => {
+      const diagram = parser.parse("flowchart TD\nA & B <--> C <-- D");
+
+      expect(diagram.edges.map((e) => [e.arrowStart, e.arrow])).toEqual([
+        [true, true],
+        [true, true],
+        [true, false],
+      ]);
+    });
+
+    it("gives a line of a comment no heads", () => {
+      const diagram = parser.parse(
+        'flowchart TD\nA\nN@{ shape: comment, label: "x" } <--> A',
+      );
+
+      expect(diagram.edges[0]?.arrowStart).toBe(false);
+      expect(diagram.edges[0]?.arrow).toBe(false);
+    });
+
+    it("still asks for a link after a stray <", () => {
+      expect(() => parser.parse("flowchart TD\nA < B")).toThrow(
+        /Expected a link such as -->/,
+      );
+      expect(() => parser.parse("flowchart TD\nA <- B")).toThrow(
+        /Expected a link such as -->/,
+      );
+    });
+  });
 });

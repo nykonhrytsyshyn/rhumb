@@ -70,7 +70,10 @@ export interface DiagramEdge {
   readonly to: NodeId;
   readonly label: string | undefined;
   readonly line: LineStyle;
+  /** An arrowhead at the `to` end. */
   readonly arrow: boolean;
+  /** An arrowhead at the `from` end too, or on its own for a reverse arrow. */
+  readonly arrowStart?: boolean;
   /** The line carries the omission symbol (three dots) instead of a label. */
   readonly skip: boolean;
   /** The line carries the communication-link symbol (a zigzag) in its middle. */
