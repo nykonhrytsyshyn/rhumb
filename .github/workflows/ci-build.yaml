@@ -55,7 +55,7 @@ jobs:
 
   # Build the production bundle
   build:
-    name: "Run"
+    name: "Build"
     needs: "check"
     if: needs.check.outputs.should_skip != 'true'
     runs-on: "ubuntu-latest"

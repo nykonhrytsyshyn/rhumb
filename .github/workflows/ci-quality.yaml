@@ -58,7 +58,7 @@ jobs:
 
   # Perform quality analysis
   quality:
-    name: "Analyze"
+    name: "Quality"
     needs: "check"
     if: needs.check.outputs.should_skip != 'true'
     runs-on: "ubuntu-latest"

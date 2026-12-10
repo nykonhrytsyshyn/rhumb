@@ -56,7 +56,7 @@ jobs:
 
   # Run the test suite
   test:
-    name: "Run"
+    name: "Test"
     needs: "check"
     if: needs.check.outputs.should_skip != 'true'
     runs-on: "ubuntu-latest"
