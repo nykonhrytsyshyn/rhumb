@@ -15,7 +15,7 @@
     "url": "https://github.com/nykonhrytsyshyn/rhumb/issues",
     "email": "contact@nykon.me"
   },
-  "packageManager": "pnpm@12.26.0",
+  "packageManager": "pnpm@12.28.0",
   "engines": {
     "node": ">=22.16.0",
     "pnpm": ">=11.0.0"
@@ -61,7 +61,7 @@
     "@changesets/cli": "^3.1.0",
     "@rhumb/eslint-config": "workspace:*",
     "@rhumb/tsconfig": "workspace:*",
-    "@trivago/prettier-plugin-sort-imports": "^6.0.3",
+    "@trivago/prettier-plugin-sort-imports": "^6.1.0",
     "@types/node": "^26.6.11",
     "@vitest/coverage-v8": "^5.1.2",
     "@vitest/ui": "^5.1.2",
@@ -73,7 +73,7 @@
     "tree-node-cli": "^3.0.0",
     "turbo": "^2.11.14",
     "typescript": "~6.0.3",
-    "vite": "^8.4.1",
+    "vite": "^8.4.2",
     "vitest": "^5.1.2"
   }
 }

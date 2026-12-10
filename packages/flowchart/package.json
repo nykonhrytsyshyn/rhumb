@@ -18,6 +18,6 @@
     "@rhumb/source-mermaid": "workspace:*",
     "@rhumb/tsconfig": "workspace:*",
     "elkjs": "^0.12.2",
-    "vite": "^8.4.1"
+    "vite": "^8.4.2"
   }
 }
