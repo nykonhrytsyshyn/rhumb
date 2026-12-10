@@ -60,8 +60,9 @@ say Rhumb draws flowcharts only and offer Mermaid for that diagram.
 
 1. First statement: `flowchart TD` (or `LR`, `BT`, `RL`). Flowcharts only.
 2. **Quote every text**: `A["text"]`, `A{"x > 0?"}`, `A[/"Input a[i]"/]`. No
-   double quote inside; line break with `<br/>`.
-3. Identifiers are letters, digits and `_` only: `step_1`, not `step-1`.
+   double quote inside (or write it `\"`); line break with `<br/>`.
+3. Identifiers are letters, digits and `_`, with hyphens only between them:
+   `step_1` or `step-1`, not `step 1`.
 4. **Use the right block**, not a rectangle for everything: terminator for start
    and end, parallelogram for input and output, diamond for a decision, hexagon
    for a counted loop, double-sided rectangle for a call, cylinder for a

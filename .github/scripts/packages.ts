@@ -27,9 +27,6 @@
  *      The release-readiness gate. Fails unless every public package has a
  *      valid SemVer; every pending one is newer than its last tag and has a
  *      changelog section; and no changeset is left unconsumed.
- *  - `plan`:
- *      Print the pending packages as a Markdown list (`name old -> new`), or
- *      nothing when there are none.
  *  - `notes <name> [version]`:
  *      Print the changelog section of a package (default: its current version),
  *      for the GitHub Release of that package.
@@ -509,13 +506,6 @@ export function verifyPackages(tags: readonly string[], root = "."): string[] {
   return problems;
 }
 
-export function planRows(pending: readonly Pending[]): string[] {
-  return pending.map(
-    ({ pkg, previous }) =>
-      `- \`${pkg.name}\` ${previous ?? "(new)"} → **${pkg.version}**`,
-  );
-}
-
 function fail(problems: readonly string[]): never {
   throw new Error(problems.join("\n"));
 }
@@ -585,12 +575,6 @@ function run(
       return problems.length > 0 ? fail(problems) : "Packages are ready.";
     }
 
-    case "plan": {
-      return planRows(
-        pendingPackages(publicPackages(readPackages(root)), listTags()),
-      ).join("\n");
-    }
-
     case "notes": {
       const [name, requested] = args;
       const pkg = name === undefined ? undefined : readPackages(root).get(name);
@@ -633,7 +617,7 @@ function main(): void {
 
     if (command === undefined) {
       throw new Error(
-        "Usage: node .github/scripts/packages.ts <list|check|pending|verify|plan|notes> [options]",
+        "Usage: node .github/scripts/packages.ts <list|check|pending|verify|notes> [options]",
       );
     }
 

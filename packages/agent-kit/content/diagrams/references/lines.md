@@ -10,11 +10,46 @@
 | `-.-`  | Dashed line without an arrow                   |
 | `==>`  | Thick line with an arrow                       |
 | `===`  | Thick line without an arrow                    |
+| `<-->` | Solid line with an arrow at both ends          |
+| `<-.->`| Dashed line with an arrow at both ends         |
+| `<==>` | Thick line with an arrow at both ends          |
+| `<--`  | Solid line with an arrow at the start only     |
+| `<-.-` | Dashed line with an arrow at the start only    |
+| `<==`  | Thick line with an arrow at the start only     |
+| `--o`  | Solid line ending in a circle                  |
+| `--x`  | Solid line ending in a cross                   |
+| `o--o` | Solid line with a circle at both ends          |
+| `x--x` | Solid line with a cross at both ends           |
 
-Longer runs (`--->`, `---->`) are accepted and mean the same. Anything else
-(`--o`, `--x`, `<-->`, `~~~`) is an error. Use `-->` for the flow of control;
-use plain lines (`---`) only where the standard calls for a link without
-direction, for example between a block and a transfer of control.
+Dashed and thick lines take the same ends: `-.-o`, `-.-x`, `==o`, `==x`. The
+two ends are independent, so `o-->`, `<--x` and `x--o` are all fine. A circle or
+a cross is Mermaid's way of marking an end; it is not an arrowhead and it does
+not say which way the flow goes, so keep `-->` for the flow of control and use
+the others only when the source already has them.
+
+The `o` or `x` has to be followed by a space (or a `|`): write `A --o B`, not
+`A --oB`. A block called `o` or `x` after a plain line needs the same care:
+`A --- o` is a block named `o`, while `A ---o` is a circle.
+
+Longer runs (`--->`, `---->`) are accepted and mean the same. `~~~` (an
+invisible link) is an error. Use plain lines (`---`) only where a link without
+direction is meant, for example between a block and a transfer of control.
+
+### Two-way and reverse arrows
+
+`A <--> B` has an arrowhead at both ends: use it where the standard shows an
+exchange in both directions, such as reading from and writing to a storage, or a
+two-way communication link (`A <-->|~| B`). `A <-- B` has a head at the start
+only. It is not `B --> A`: the line still runs from the first block to the
+second, so `A` stands before `B` in the diagram, and the arrow points back into
+`A`. Reach for it rarely; most of the time `B --> A` says the same thing.
+
+```rhumb
+flowchart TD
+  proc["Process"] <--> db[("Database")]
+  proc <-->|~| remote["Remote"]
+  proc <-- log["Log"]
+```
 
 ## Labels
 
@@ -28,12 +63,14 @@ flowchart TD
   c --> d
 ```
 
-- `-->|text|` puts the text between bars right after the token. The text
-  cannot contain `|`.
-- `-- text -->` needs a space on both sides of the text. The same works with
-  `== text ==>` and `-. text .->`.
+- `-->|text|` puts the text between bars right after the token. To put a `|`
+  in the text, quote it: `-->|"a | b"|`.
+- `-- text -->` has a space on both sides of the text; `--text-->` has none.
+  The same works with `== text ==>` and `-. text .->`. A space on one side
+  only is an error.
 - A label is one short word or a few words: `Yes`, `No`, `1`, `a < 0`.
-- Quotes are allowed in a label: `-->|"Yes; retry"|`.
+- Quotes are allowed in a label: `-->|"Yes; retry"|`, and a quote inside is
+  `\"`.
 
 ## Branches of a decision
 

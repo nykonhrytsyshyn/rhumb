@@ -22,8 +22,8 @@ flowchart TD
 ```
 
 - `subgraph id ["Title"]` or `subgraph id [Title]`; the title is optional
-  (`subgraph id`). The identifier is required, so `subgraph "Title"` is an
-  error.
+  (`subgraph id`). When the frame needs only a title, `subgraph "Title"` is
+  enough, but then it has no identifier and no comment can be tied to it.
 - Frames nest. The identifier must be unused by any block or other frame.
 - A block belongs to the frame it is **first named** in. Naming it again later,
   anywhere, only adds lines. Naming a block inside a second, unrelated frame is

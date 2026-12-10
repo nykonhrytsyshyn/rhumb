@@ -335,6 +335,35 @@ export const DEV_SAMPLES = [
   note3[*"${w.toPage}"*] -.- stop
 `,
   ),
+  sample(
+    "linkShortcuts",
+    (w) => `flowchart TD
+  start(["${w.start}"]) --> fork[=]
+  fork --> task-1["${w.step} 1"] & task-2["${w.step} 2"]
+  task-1 & task-2 --> join[=]
+  join --> check{"${w.ok}?"}
+  check--${w.yes}-->done(["${w.end}"])
+  check -.${w.no}.-> retry["${w.retry}"]
+  retry -->|"a | b"| fork
+  subgraph "${w.stage} 1"
+    task-1
+    task-2
+  end
+`,
+  ),
+  sample(
+    "arrowDirections",
+    (w) => `flowchart TD
+  work["${w.step} 1"] <--> store[("${w.step} 2")]
+  store <-.-> cache[("${w.step} 3")]
+  cache <==> disk[("${w.step} 4")]
+  work <-- log["${w.step} 5"]
+  log <-.- audit["${w.step} 6"]
+  disk <-->|~| remote["${w.step} 7"]
+  audit <-- ${w.yes} --> check{"${w.ok}?"}
+  check -->|${w.no}| work
+`,
+  ),
 ] as const satisfies readonly DevSample[];
 
 export type DevSampleId = (typeof DEV_SAMPLES)[number]["id"];

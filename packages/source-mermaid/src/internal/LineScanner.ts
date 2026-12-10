@@ -1,8 +1,43 @@
 import { DiagramSyntaxError } from "@rhumb/kernel";
 
-import { readClosingToken, readStandaloneToken } from "./linkTokens";
+import {
+  isMarkEnd,
+  isStartMark,
+  readClosingToken,
+  readStandaloneToken,
+} from "./linkTokens";
 
 const LABELLED_OPENERS = ["--", "==", "-."] as const;
+
+/**
+ * What may not follow an opener for a label to start right after it: these
+ * make the opener part of a link token such as `-->`, `===` or `-..-`.
+ */
+const LINK_CONTINUATIONS = "->=.";
+
+/**
+ * Where the quoted text that starts at `open` ends: at the next `"` that is
+ * not written `\"`. When no such quote follows, a backslash is plain text and
+ * the first `"` ends it, so that a label such as `"C:\dir\"` still reads.
+ */
+export function findQuoteEnd(text: string, open: number): number {
+  for (let at = open + 1; at < text.length; at += 1) {
+    const char = text.charAt(at);
+
+    if (char === "\\" && text.charAt(at + 1) === '"') {
+      at += 1;
+    } else if (char === '"') {
+      return at;
+    }
+  }
+
+  return text.indexOf('"', open + 1);
+}
+
+/** Turns the escapes of quoted text (`\"` and `#quot;`) into quotes. */
+export function unescapeQuotes(raw: string): string {
+  return raw.replaceAll('\\"', '"').replaceAll("#quot;", '"');
+}
 
 /** Cursor over a single statement of the source text. */
 export class LineScanner {
@@ -44,13 +79,13 @@ export class LineScanner {
     this.skipSpaces();
 
     if (this.text.charAt(this.position) === '"') {
-      const end = this.text.indexOf('"', this.position + 1);
+      const end = findQuoteEnd(this.text, this.position);
 
       if (end === -1) {
         this.fail("Unterminated quoted text");
       }
 
-      const quoted = this.text.slice(this.position + 1, end);
+      const quoted = unescapeQuotes(this.text.slice(this.position + 1, end));
 
       this.position = end + 1;
 
@@ -84,7 +119,7 @@ export class LineScanner {
     }
 
     if (this.text.charAt(at) === '"') {
-      const end = this.text.indexOf('"', at + 1);
+      const end = findQuoteEnd(this.text, at);
 
       if (end === -1) {
         return false;
@@ -112,6 +147,15 @@ export class LineScanner {
     return this.text.startsWith(token, this.position);
   }
 
+  /** Whether the regex matches right at the cursor; nothing is consumed. */
+  public lookingAt(pattern: RegExp): boolean {
+    const sticky = new RegExp(pattern.source, `${pattern.flags}y`);
+
+    sticky.lastIndex = this.position;
+
+    return sticky.test(this.text);
+  }
+
   /** Consumes the first regex match anchored at the cursor, if any. */
   public match(pattern: RegExp): RegExpExecArray | undefined {
     const sticky = new RegExp(pattern.source, `${pattern.flags}y`);
@@ -125,6 +169,43 @@ export class LineScanner {
     this.position += result[0].length;
 
     return result;
+  }
+
+  /**
+   * Consumes the label between pipes that follows a link: `|text|`, or
+   * `|"text"|` where the text may hold a pipe or an escaped quote.
+   */
+  public matchPipeLabel(): string | undefined {
+    this.skipSpaces();
+
+    if (this.text.charAt(this.position) !== "|") {
+      return undefined;
+    }
+
+    let at = this.position + 1;
+
+    while (this.text.charAt(at) === " ") {
+      at += 1;
+    }
+
+    if (this.text.charAt(at) === '"') {
+      const end = findQuoteEnd(this.text, at);
+      let close = end + 1;
+
+      while (end !== -1 && this.text.charAt(close) === " ") {
+        close += 1;
+      }
+
+      if (end !== -1 && this.text.charAt(close) === "|") {
+        const quoted = unescapeQuotes(this.text.slice(at + 1, end));
+
+        this.position = close + 1;
+
+        return quoted;
+      }
+    }
+
+    return this.match(/\|([^|]*)\|/)?.[1] ?? undefined;
   }
 
   /** Consumes a standalone link token such as `-->`, `==>` or `-.->`. */
@@ -151,15 +232,30 @@ export class LineScanner {
         readonly closer: string;
       }
     | undefined {
-    const opener = LABELLED_OPENERS.find((token) => this.startsWith(token));
+    const reverse = isStartMark(this.text.charAt(this.position)) ? 1 : 0;
+    const opener = LABELLED_OPENERS.find((token) =>
+      this.text.startsWith(token, this.position + reverse),
+    );
 
     if (opener === undefined) {
       return undefined;
     }
 
-    const afterOpener = this.position + opener.length;
+    const afterOpener = this.position + reverse + opener.length;
 
-    if (!LineScanner.isSpace(this.text, afterOpener)) {
+    if (afterOpener >= this.text.length) {
+      return undefined;
+    }
+
+    // `-- text -->` keeps its spaces; `--text-->` is read the same way, unless
+    // what follows the opener makes it a link token on its own, as in `-->`.
+    const spaced = LineScanner.isSpace(this.text, afterOpener);
+
+    if (
+      !spaced &&
+      (LINK_CONTINUATIONS.includes(this.text.charAt(afterOpener)) ||
+        isMarkEnd(this.text, afterOpener))
+    ) {
       return undefined;
     }
 
@@ -170,10 +266,12 @@ export class LineScanner {
     }
 
     for (let at = labelStart + 1; at < this.text.length; at += 1) {
-      if (
-        !LineScanner.isSpace(this.text, at - 1) ||
-        LineScanner.isSpace(this.text, at)
-      ) {
+      const startsRun = spaced
+        ? LineScanner.isSpace(this.text, at - 1) &&
+          !LineScanner.isSpace(this.text, at)
+        : this.text.charAt(at) !== this.text.charAt(at - 1);
+
+      if (!startsRun) {
         continue;
       }
 
@@ -182,9 +280,15 @@ export class LineScanner {
       if (end !== undefined) {
         const label = this.text.slice(labelStart, at).trim();
 
+        const head = reverse === 1 ? this.text.charAt(this.position) : "";
+
         this.position = end;
 
-        return { opener, label, closer: this.text.slice(at, end) };
+        return {
+          opener: head + opener,
+          label,
+          closer: this.text.slice(at, end),
+        };
       }
     }
 
@@ -212,13 +316,13 @@ export class LineScanner {
     this.skipSpaces();
 
     if (this.text.charAt(this.position) === '"') {
-      const end = this.text.indexOf('"', this.position + 1);
+      const end = findQuoteEnd(this.text, this.position);
 
       if (end === -1) {
         this.fail("Unterminated quoted text");
       }
 
-      const quoted = this.text.slice(this.position + 1, end);
+      const quoted = unescapeQuotes(this.text.slice(this.position + 1, end));
       this.position = end + 1;
 
       this.skipSpaces();

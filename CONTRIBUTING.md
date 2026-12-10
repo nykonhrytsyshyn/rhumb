@@ -74,11 +74,46 @@ flowchart LR
    `pnpm changeset --empty` says that no release is needed. See
    [Changesets](RELEASING.md#changesets)
 5. Run `pnpm check` (typecheck, lint, format, tests and build)
-6. Open a pull request **against `dev`**
+6. Open a pull request **against `dev`**, titled like a
+   [commit message](#commit-messages)
 
 > [!IMPORTANT]
 > `release` is updated only by the automated release pull request. Never open a
 > pull request against it - see [RELEASING.md](RELEASING.md).
+
+## Commit messages
+
+Please follow [Conventional Commits](https://www.conventionalcommits.org/). It
+is a recommendation, not a gate, but release notes are built from these
+messages, so a good subject line is what users end up reading.
+
+```text
+type(scope): short summary in the imperative
+```
+
+| Type                                                  | In the release notes     |
+|-------------------------------------------------------|--------------------------|
+| `feat`                                                | New features             |
+| `fix`                                                 | Bug fixes                |
+| `perf`                                                | Performance              |
+| `revert`                                              | Reverts                  |
+| `docs`                                                | Documentation (folded)   |
+| `refactor`, `style`, `test`, `build`, `ci`, `chore`   | Maintenance (folded)     |
+| any of them with a `deps` or `deps-dev` scope         | Dependencies (folded)    |
+| any of them with `!`, or a `BREAKING CHANGE:` footer  | Breaking changes         |
+
+The scope is optional: a package or area, such as `engine`, `cli`, `web`,
+`profiles` or `docs`. A message that does not follow the format is not lost, it
+is listed under *Other changes*.
+
+```text
+feat(cli): add the --background option
+fix(engine): keep the forward line whole where loops merge
+refactor(core)!: rename render() to renderDiagram()
+```
+
+A commit message does not replace a changeset: the commit describes the change
+to the repository, the changeset describes it to the users of an npm package.
 
 ## Development Guidelines
 

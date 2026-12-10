@@ -92,12 +92,22 @@
 
 <div align="center">
   <br />
+  <!-- Multidevice Mockup -->
   <a href="https://rhumb.nykon.me">
     <img alt="Rhumb Multidevice Mockup" src="./.github/assets/mockup/multidevice.png" width="95%" />
   </a>
 </div>
 
 <div align="center">
+  <!-- Info Columns -->
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset=".github/assets/interactive/info-columns-light.svg" />
+    <img alt="Info" src=".github/assets/interactive/info-columns.svg" width="100%" />
+  </picture>
+</div>
+
+<div align="center">
+  <br />
   <!-- Release Card -->
   <a href="https://rhumb.nykon.me">
     <picture>
@@ -117,6 +127,21 @@
     <picture>
       <source media="(prefers-color-scheme: light)" srcset=".github/assets/interactive/card-dev-light.svg" />
       <img alt="Open Development" src=".github/assets/interactive/card-dev.svg" width="32.5%" />
+    </picture>
+  </a>
+  <br />
+  <!-- SDK Card -->
+  <a href="https://www.npmjs.com/package/@nykon/rhumb">
+    <picture>
+      <source media="(prefers-color-scheme: light)" srcset=".github/assets/interactive/card-sdk-light.svg" />
+      <img alt="SDK" src=".github/assets/interactive/card-sdk.svg" width="49%" />
+    </picture>
+  </a>
+  <!-- CLI Card -->
+  <a href="https://www.npmjs.com/package/@nykon/rhumb-cli">
+    <picture>
+      <source media="(prefers-color-scheme: light)" srcset=".github/assets/interactive/card-cli-light.svg" />
+      <img alt="CLI" src=".github/assets/interactive/card-cli.svg" width="49%" />
     </picture>
   </a>
 </div>
@@ -320,8 +345,9 @@ Every block has a short form. A short form counts only when it is closed:
 `A[~x]` is a process whose text is `~x`, and putting the text in quotes
 (`A["~x~"]`) always gives a process.
 
-Node identifiers may contain Unicode letters, numbers and underscores. Labels
-support `<br>` and `\n` for line breaks. Statements are separated by newlines or
+Node identifiers may contain Unicode letters, numbers and underscores, and
+hyphens between them (`step-1`). Labels support `<br>` and `\n` for line
+breaks, and a double quote inside quoted text is written `\"` or `#quot;`. Statements are separated by newlines or
 semicolons, and `%%` starts a comment that runs to the end of the line; both are
 ignored inside quotes.
 
@@ -334,7 +360,7 @@ for GitHub: `A@{ shape: doc, label: "Report" }`. The braces may run over several
 lines. Besides the names Mermaid defines (`rect`, `stadium`, `fr-rect`, `diam`,
 `hex`, `lean-r`, `circ`, `bow-rect`, `win-pane`, `h-cyl`, `doc`, `docs`, `flag`,
 `sl-rect`, `notch-rect`, `curv-trap`, `trap-t`, `fork`, `notch-pent`, `tri`,
-`bolt`, `brace`, `st-rect`, `div-rect` and their aliases) Rhumb accepts
+`brace`, `st-rect`, `div-rect` and their aliases) Rhumb accepts
 `seq-store`, `loop-start` and `loop-end`. A shape that is not a block of the
 standard is an error. Blocks Rhumb names itself (`seq-store`, `loop-start`,
 `loop-end`) are not known to Mermaid, so GitHub will not draw a source that
@@ -343,7 +369,7 @@ uses them.
 The same braces carry properties, in a short form or on their own:
 
 | Property          | Effect                                                              |
-|-------------------|---------------------------------------------------------------------|
+|-------------------|--------------------------------------------------------------------------------------------------------------------|
 | `shape`, `label`  | The block's shape and text                                          |
 | `ident: "P1"`     | Identifier above the block, on the left (ISO 5807, 4.1.5)           |
 | `desc: "text"`    | Description above the block, on the right (4.1.6, 4.1.7)            |
@@ -351,7 +377,7 @@ The same braces carry properties, in a short form or on their own:
 | `ref: "X84"`      | Stripe with a reference to a detailed sheet (4.1.8)                 |
 | `stack: 3`        | Overlapping copies of the block, 2 to 8 (4.3.2)                     |
 | `loop: "i"`       | Name that joins the two loop limits                                 |
-| `side: left`      | Side of a comment: `right`, `left`, `top` or `bottom`               |
+| `side: left`      | Side of a comment: `right`, `left`, `top` or `bottom`. `shape: brace-l` and `brace-r` set it to `right` and `left` |
 | `legend: "text"`  | What the letter of a transfer of control stands for                 |
 
 `A[Text] @{ ref: "X84" }` and `A@{ ref: "X84" }` on an existing block both work;
@@ -372,7 +398,9 @@ flowchart TD
 ```
 
 - `subgraph name ["Title"]` ... `end` draws a dashed frame around the blocks
-  named inside it. Frames nest. A frame has a title only when you give one. A
+  named inside it. `subgraph "Title"` does the same for a frame that needs
+  only a title, but then no comment can be tied to it. Frames nest. A frame has
+  a title only when you give one. A
   block belongs to the frame it is first named in.
 - A comment is linked to one block or one frame. Its link is always dashed and
   has no arrow; the comment is placed beside the block, on the side that is free.
@@ -394,8 +422,13 @@ flowchart TD
 | `A ==> B`           | Thick, with an arrow  |
 | `A -->\|Yes\| B`    | Inline label          |
 | `A -- retry --> B`  | Labelled link         |
+| `A <--> B`          | Arrowhead at both ends (`<-.->`, `<==>` too) |
+| `A <-- B`           | Arrowhead at the start only (`<-.-`, `<==`); the link still runs from A to B |
+| `A --o B`, `A --x B` | Link ending in a circle or a cross (`-.-o`, `==x`, `o--o`, `x--x` too) |
+| `A -->\|"a \| b"\| B` | Label with a bar in it |
 
-Chains work as in Mermaid: `A --> B --> C` is two links. Decision labels such as
+Chains work as in Mermaid: `A --> B --> C` is two links. `&` joins blocks that
+take the same link: `A --> B & C` and `A & B --> C` are two links each. Decision labels such as
 `Yes` and `No` are matched against the profile (case-insensitively) to choose
 consistent branch sides.
 

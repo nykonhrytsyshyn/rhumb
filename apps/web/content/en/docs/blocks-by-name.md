@@ -24,7 +24,7 @@ flowchart TD
 | `ref: "X84"` | Stripe that points to a detailed sheet |
 | `stack: 3` | Overlapping copies, 2 to 8 |
 | `loop: "i"` | Name that joins the two loop limits |
-| `side: left` | Side of a comment: right, left, top or bottom |
+| `side: left` | Side of a comment: right, left, top or bottom. `brace-l` sets right and `brace-r` sets left |
 | `legend: "text"` | What the letter of a transfer stands for, shown under the diagram |
 
 > **Warning.** Give the shape once: either in brackets or in `shape:`, never both.

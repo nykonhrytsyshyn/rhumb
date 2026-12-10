@@ -164,48 +164,10 @@ jobs:
           VERSION: ${{ steps.candidate.outputs.version }}
           PREVIOUS: ${{ steps.candidate.outputs.previous }}
         run: |
-          TOTAL=$(git rev-list --count --no-merges origin/release..origin/dev)
-          PACKAGES=$(node .github/scripts/packages.ts plan --base origin/release)
-          {
-            echo "## Release v$VERSION"
-            echo
-            echo "Maintained automatically by the **Releasing: Release PR** workflow and rebuilt on every push to \`dev\` and once a day. Do not push to \`$CANDIDATE\`."
-            echo
-            echo "| | |"
-            echo "|---|---|"
-            echo "| Version | \`$VERSION\` |"
-            if [ -n "$PREVIOUS" ]; then
-              echo "| Previous release | \`$PREVIOUS\` |"
-            else
-              echo "| Previous release | none |"
-            fi
-            echo "| Commits | $TOTAL |"
-            echo
-            echo "### Changes"
-            echo
-            git log --no-merges --max-count=100 --format='- %s (`%h`)' origin/release..origin/dev
-            if [ "$TOTAL" -gt 100 ]; then
-              echo "- _... and $((TOTAL - 100)) more_"
-            fi
-            echo
-            echo "### npm packages"
-            echo
-            if [ -n "$PACKAGES" ]; then
-              echo "$PACKAGES"
-              echo
-              echo "Published to npm when the draft GitHub Release is published."
-            else
-              echo "None - no changesets are pending, so npm is not touched."
-            fi
-            echo
-            echo "### Before merging"
-            echo
-            echo "- [ ] CI, CodeQL and **Releasing: Readiness** are green"
-            echo "- [ ] Mark the PR **Ready for review**"
-            echo "- [ ] Merge with a **merge commit** (not squash / rebase)"
-            echo
-            echo "Merging tags \`v$VERSION\`, opens a draft GitHub Release and syncs \`release\` back into \`dev\`. See [RELEASING.md]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/dev/RELEASING.md)."
-          } > /tmp/release-pr-body.md
+          node .github/scripts/notes.ts pr \
+            --version "$VERSION" \
+            --previous "$PREVIOUS" \
+            --range origin/release..origin/dev > /tmp/release-pr-body.md
 
       - name: "Run: Create or update release PR"
         if: steps.state.outputs.pending == 'true'

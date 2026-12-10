@@ -152,9 +152,9 @@ flowchart TD
 1. Land changes. PRs merge to `dev` as usual. A change that reaches a public
    package carries a [changeset](#changesets); `CI: Changeset` enforces it.
 2. `release-pr.yaml` keeps one draft **Release vYY.M.N** PR against `release`.
-   Its body lists the commits since the last release and the **npm packages**
-   the release will publish. If `dev` and `release` have identical trees, there
-   is nothing to release and the PR is closed.
+   Its body is a preview of the release notes (see
+   [Release notes](#release-notes)). If `dev` and `release` have identical trees,
+   there is nothing to release and the PR is closed.
 3. Review it. Look at the `package.json` and `CHANGELOG.md` diffs of the public
    packages: that is exactly what will go to npm. Any later change to the
    candidate (new commit on `dev`, new version) moves the PR **back to draft**
@@ -164,20 +164,33 @@ flowchart TD
 5. `release-post.yaml` fires on the push to `release`, in two parallel jobs:
    - `tag-release` reads the product version (failing if manifests disagree),
      skips if the tag already exists, otherwise pushes annotated tag
-     `vYY.M.N` and opens a **draft** GitHub Release - generated notes grouped by
-     PR label (see [`.github/release.yaml`](.github/release.yaml)), the list of
-     npm packages and a "Known limitations" stub. Every step is idempotent:
-     re-run the job if it failed halfway.
+     `vYY.M.N` and opens a **draft** GitHub Release with the
+     [release notes](#release-notes). Every step is idempotent: re-run the job
+     if it failed halfway.
    - `sync-dev` merges `release` into `dev`. Normally this is a fast-forward,
      so `dev` and `release` become identical and the cycle starts over.
 6. Run the [post-release checks](#post-release-checks) against production.
-7. Edit the draft's notes, fill in or delete *Known limitations*, and click
-   **Publish**. This starts `release-npm.yaml` ([details](#the-npm-packages)).
+7. Read the draft's notes, edit them if you like, and click **Publish**. This
+   starts `release-npm.yaml` ([details](#the-npm-packages)).
 
 > [!IMPORTANT]
 > `release` must only ever move through the release PR. `release-pr.yaml` stops
 > with an error if `release` holds commits that `dev` lacks (e.g. a failed
 > `sync-dev`), because merging the candidate would silently drop them.
+
+<div align="center">
+  <h2 id="release-notes">Release notes</h2>
+</div>
+
+[`notes.ts`](.github/scripts/notes.ts) writes both the release PR body and the
+draft GitHub Release, so what you review is what you publish:
+
+1. **One version table** - the site and every public package, previous and new.
+2. **What's new in the packages** - the changeset texts, each listed once with
+   the packages it ships in. Absent when no package changes.
+3. **Changes** - every commit since the previous release, grouped by
+   [Conventional Commits](CONTRIBUTING.md#commit-messages). Documentation,
+   maintenance and dependency updates are folded.
 
 <div align="center">
   <h2 id="changesets">Changesets</h2>
@@ -299,8 +312,22 @@ Before publishing the draft, verify the deployed editor manually:
 - load and download a profile;
 - save and reopen a diagram.
 
-Keep the release notes honest: list known limitations, and do not describe draft
-profile values as formal standards certification.
+<div align="center">
+  <h2 id="dependency-updates">Dependency updates</h2>
+</div>
+
+Dependabot runs **once a month** ([`dependabot.yaml`](.github/dependabot.yaml)).
+
+| Pull request                                 | Merged by                         |
+|----------------------------------------------|-----------------------------------|
+| `dev-tooling`: patch / minor devDependencies | itself, once the checks are green |
+| `production`: patch / minor dependencies     | you                               |
+| a major, one per family                      | you                               |
+| `actions`: all GitHub Actions                | you                               |
+| a security fix (any day)                     | you                               |
+
+Dependency updates need no changeset and ship with the next release. Add one by
+hand when a fix in a package dependency must reach npm users.
 
 <div align="center">
   <h2>Commands</h2>
@@ -319,9 +346,9 @@ Everything runs from the repository root.
 | `node .github/scripts/packages.ts list`                   | The public packages (JSON)                                                                                            |
 | `node .github/scripts/packages.ts check [--base <ref>]`   | The pull request changeset check, locally                                                                             |
 | `node .github/scripts/packages.ts pending`                | Public packages whose current version has no tag yet (JSON)                                                           |
-| `node .github/scripts/packages.ts plan`                   | The same as a Markdown list                                                                                           |
 | `node .github/scripts/packages.ts verify`                 | The package part of the Readiness Gate, locally                                                                       |
 | `node .github/scripts/packages.ts notes <name> [version]` | The changelog section used for a package's GitHub Release                                                             |
+| `node .github/scripts/notes.ts pr --version <v> --range <a..b>` | Preview the release notes                                                                                        |
 | `pnpm run check`                                          | Full local verification: typecheck, lint, format, tests, build                                                        |
 
 To refresh the release PR on demand: **Actions -> Releasing: Release PR -> Run
@@ -342,6 +369,7 @@ workflow** on `dev`.
 | `release-readiness.yaml` | PR to `release`                       | Readiness Gate: product version and package versions            |
 | `release-post.yaml`      | push to `release`, manual             | Tag, draft GitHub Release, sync `release` into `dev`            |
 | `release-npm.yaml`       | release published, manual             | Pack, publish to npm (trusted publishing), tag packages         |
+| `dependabot-automerge.yaml` | Dependabot PR to `dev`             | Auto-merges the `dev-tooling` group                             |
 
 CI workflows can be skipped with tags anywhere in the commit message or PR
 title: `[ci-skip]` (all), `[quality-skip]`, `[test-skip]`, `[build-skip]`,

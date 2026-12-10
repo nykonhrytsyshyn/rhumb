@@ -5,9 +5,9 @@
 #                                                                              #
 # Two independent jobs:                                                        #
 #  - tag-release: if the version on release has no tag yet, cuts the annotated #
-#    tag "vYY.M.N" on the pushed commit and opens a DRAFT GitHub Release with  #
-#    generated notes. The notes list the npm packages that this release will  #
-#    publish (the tags of the packages are made later, by release-npm.yaml).   #
+#    tag "vYY.M.N" on the pushed commit and opens a DRAFT GitHub Release. Its  #
+#    notes (versions, package changesets, commits) come from notes.ts; the     #
+#    tags of the packages are made later, by release-npm.yaml.                 #
 #  - sync-dev: merges release back into dev so the merge commit and the        #
 #    version-bump commit never have to be reconciled by hand. Requires dev's   #
 #    branch protection to allow this workflow's token to push directly.        #
@@ -99,34 +99,11 @@ jobs:
           fi
 
           PREVIOUS=$(node .github/scripts/release.ts previous "$VERSION")
-          ARGS=(-f "tag_name=$TAG")
-          if [ -n "$PREVIOUS" ]; then
-            ARGS+=(-f "previous_tag_name=$PREVIOUS")
-          fi
 
-          if ! gh api --method POST "repos/$GITHUB_REPOSITORY/releases/generate-notes" "${ARGS[@]}" --jq '.body' > /tmp/generated.md; then
-            echo "_Release notes could not be generated - write them by hand._" > /tmp/generated.md
-          fi
-
-          PACKAGES=$(node .github/scripts/packages.ts plan)
-
-          {
-            echo "Rhumb **$TAG** - live at <https://rhumb.nykon.me>."
-            echo
-            if [ -n "$PACKAGES" ]; then
-              echo "### npm packages"
-              echo
-              echo "$PACKAGES"
-              echo
-              echo "Published to npm, and tagged \`<name>@<version>\`, when this release is published."
-              echo
-            fi
-            echo "### Known limitations"
-            echo
-            echo "_Fill in before publishing, or delete this section._"
-            echo
-            cat /tmp/generated.md
-          } > /tmp/release-notes.md
+          node .github/scripts/notes.ts release \
+            --version "$VERSION" \
+            --previous "$PREVIOUS" \
+            --range "${PREVIOUS:+$PREVIOUS..}$GITHUB_SHA" > /tmp/release-notes.md
 
           gh release create "$TAG" --draft --verify-tag \
             --title "Rhumb $TAG" \

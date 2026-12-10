@@ -5,6 +5,7 @@ import {
   type DiagramParser,
   DiagramSyntaxError,
   type Direction,
+  type EndMark,
   type FlowchartDiagram,
   type LineStyle,
   type NodeKind,
@@ -21,10 +22,16 @@ import {
 import { toStatements } from "../../internal/statements";
 
 const HEADER = /^(?:flowchart|graph)(?:\s+(TD|TB|BT|RL|LR))?$/;
-const NODE_ID = /[\p{L}\p{N}_]+/u;
-const LINK_LABEL = /\|([^|]*)\|/;
-const SUBGRAPH = /^subgraph\s+([\p{L}\p{N}_]+)(?:\s*\[(.*)\])?$/u;
-const UNSUPPORTED = /^(classDef|class|style|linkStyle|click|direction)\b/;
+/** Letters, digits and `_`; a `-` joins two of them, so `a-->b` is a link. */
+const NODE_ID = /[\p{L}\p{N}_]+(?:-[\p{L}\p{N}_]+)*/u;
+const SUBGRAPH =
+  /^subgraph\s+([\p{L}\p{N}_]+(?:-[\p{L}\p{N}_]+)*)(?:\s*\[(.*)\])?$/u;
+/** A frame that is only given a title, such as `subgraph "Stage 1"`. */
+const TITLED_SUBGRAPH = /^subgraph\s+([^[\]]+)$/;
+const UNSUPPORTED = /^(classDef|class|style|linkStyle|click)\b/;
+const DIRECTION = /^direction\b/;
+/** `e1@-->`: the name Mermaid lets a link carry. */
+const EDGE_ID = /[\p{L}\p{N}_-]{1,64}@(?=[-=.<ox])/u;
 const SKIP_LABELS = new Set(["...", "…"]);
 const CHANNEL_LABEL = "~";
 const NOTE_SIDES: ReadonlySet<string> = new Set([
@@ -55,6 +62,9 @@ interface NodeRef {
 interface LinkToken {
   readonly line: LineStyle;
   readonly arrow: boolean;
+  readonly arrowStart: boolean;
+  readonly endMark?: EndMark;
+  readonly startMark?: EndMark;
   readonly label: string | undefined;
 }
 
@@ -150,6 +160,14 @@ export class FlowchartParser implements DiagramParser<FlowchartDiagram> {
   }
 
   private parseStatement(text: string, line: number, draft: Draft): void {
+    if (DIRECTION.test(text)) {
+      throw new DiagramSyntaxError(
+        '"direction" is not supported: the whole diagram, frames included, ' +
+          'follows the direction in its first line, such as "flowchart LR"',
+        line,
+      );
+    }
+
     if (UNSUPPORTED.test(text)) {
       throw new DiagramSyntaxError(
         `"${text.split(/\s/)[0] ?? text}" is not supported yet`,
@@ -170,47 +188,75 @@ export class FlowchartParser implements DiagramParser<FlowchartDiagram> {
     }
 
     const scanner = new LineScanner(text, line);
-    let previous = this.parseNode(scanner, line, draft);
+    let previous = this.parseNodes(scanner, line, draft);
 
     while (!scanner.atEnd) {
       const link = FlowchartParser.parseLink(scanner);
-      const next = this.parseNode(scanner, line, draft);
+      const next = this.parseNodes(scanner, line, draft);
       const skip = link.label !== undefined && SKIP_LABELS.has(link.label);
       const channel = link.label === CHANNEL_LABEL;
 
-      draft.edges.push({
-        id: `e${String(draft.edges.length)}`,
-        from: previous.id,
-        to: next.id,
-        label: skip || channel ? undefined : link.label,
-        line: link.line,
-        arrow: link.arrow,
-        skip,
-        channel,
-      });
-      draft.edgeLines.push(line);
+      for (const from of previous) {
+        for (const to of next) {
+          draft.edges.push({
+            id: `e${String(draft.edges.length)}`,
+            from: from.id,
+            to: to.id,
+            label: skip || channel ? undefined : link.label,
+            line: link.line,
+            arrow: link.arrow,
+            arrowStart: link.arrowStart,
+            endMark: link.endMark,
+            startMark: link.startMark,
+            skip,
+            channel,
+          });
+          draft.edgeLines.push(line);
+        }
+      }
 
       previous = next;
     }
   }
 
+  /** One block, or several joined by `&` that take the same links. */
+  private parseNodes(
+    scanner: LineScanner,
+    line: number,
+    draft: Draft,
+  ): readonly NodeRef[] {
+    const nodes = [this.parseNode(scanner, line, draft)];
+
+    scanner.skipSpaces();
+
+    while (scanner.startsWith("&")) {
+      scanner.consume("&");
+      nodes.push(this.parseNode(scanner, line, draft));
+      scanner.skipSpaces();
+    }
+
+    return nodes;
+  }
+
   private openGroup(text: string, line: number, draft: Draft): void {
     const match = SUBGRAPH.exec(text);
+    const titled = match === null ? TITLED_SUBGRAPH.exec(text) : null;
 
-    if (match?.[1] === undefined) {
+    if (match?.[1] === undefined && titled?.[1] === undefined) {
       throw new DiagramSyntaxError(
         'Expected a frame such as: subgraph name ["Title"]',
         line,
       );
     }
 
-    const id = match[1];
+    const id = match?.[1] ?? FlowchartParser.unnamedFrame(draft);
+    const written = match === null ? (titled?.[1] ?? "") : (match[2] ?? "");
 
     if (draft.nodes.has(id) || draft.groupLines.has(id)) {
       throw new DiagramSyntaxError(`"${id}" is already in use`, line);
     }
 
-    const raw = (match[2] ?? "").trim();
+    const raw = written.trim();
     const title = FlowchartParser.normalizeLabel(
       raw.startsWith('"') && raw.endsWith('"') && raw.length >= 2
         ? raw.slice(1, -1)
@@ -224,6 +270,17 @@ export class FlowchartParser implements DiagramParser<FlowchartDiagram> {
     });
     draft.groupLines.set(id, line);
     draft.open.push(id);
+  }
+
+  /** A name for a frame that has only a title; no block can be named so. */
+  private static unnamedFrame(draft: Draft): string {
+    let number = draft.groups.length + 1;
+
+    while (draft.groupLines.has(`frame ${String(number)}`)) {
+      number += 1;
+    }
+
+    return `frame ${String(number)}`;
   }
 
   private closeGroup(draft: Draft, line: number): void {
@@ -388,7 +445,9 @@ export class FlowchartParser implements DiagramParser<FlowchartDiagram> {
       props?.ref ?? (named?.striped === true ? "" : undefined) ?? existing?.ref;
     const side = FlowchartParser.sideOf(
       kind,
-      props?.side ?? existing?.side,
+      props?.side ??
+        (written === undefined ? named?.side : undefined) ??
+        existing?.side,
       line,
     );
     const legend = FlowchartParser.legendOf(
@@ -559,32 +618,57 @@ export class FlowchartParser implements DiagramParser<FlowchartDiagram> {
     const token = scanner.matchLink();
 
     if (token === undefined) {
+      if (scanner.startsWith("~~~")) {
+        scanner.fail(
+          'An invisible link ("~~~") is not supported: every link is drawn',
+        );
+      }
+
+      if (scanner.lookingAt(EDGE_ID)) {
+        scanner.fail(
+          'Edge identifiers such as "e1@-->" are not supported: write the link without one',
+        );
+      }
+
       scanner.fail("Expected a link such as -->");
     }
 
     const described = FlowchartParser.describe(token, token);
-    const label = scanner.match(LINK_LABEL);
+    const label = scanner.matchPipeLabel();
 
     return {
       ...described,
       label:
-        label === undefined
-          ? undefined
-          : FlowchartParser.normalizeLabel(label[1] ?? ""),
+        label === undefined ? undefined : FlowchartParser.normalizeLabel(label),
     };
   }
 
   private static describe(
     opener: string,
     closer: string,
-  ): Pick<LinkToken, "arrow" | "line"> {
-    const arrow = closer.endsWith(">");
+  ): Pick<
+    LinkToken,
+    "arrow" | "arrowStart" | "endMark" | "line" | "startMark"
+  > {
+    const last = closer.charAt(closer.length - 1);
+    const first = opener.charAt(0);
+    const arrow = last === ">" || last === "o" || last === "x";
+    const arrowStart = first === "<" || first === "o" || first === "x";
+    const style = arrowStart ? opener.slice(1) : opener;
+    const marks = {
+      arrow,
+      arrowStart,
+      ...(last === "o" ? { endMark: "circle" as const } : {}),
+      ...(last === "x" ? { endMark: "cross" as const } : {}),
+      ...(first === "o" ? { startMark: "circle" as const } : {}),
+      ...(first === "x" ? { startMark: "cross" as const } : {}),
+    };
 
-    return opener.startsWith("==")
-      ? { line: "thick", arrow }
-      : opener.includes(".") || closer.includes(".")
-        ? { line: "dashed", arrow }
-        : { line: "solid", arrow };
+    return style.startsWith("==")
+      ? { line: "thick", ...marks }
+      : style.includes(".") || closer.includes(".")
+        ? { line: "dashed", ...marks }
+        : { line: "solid", ...marks };
   }
 
   private static normalizeLabel(raw: string): string {
@@ -641,7 +725,14 @@ export class FlowchartParser implements DiagramParser<FlowchartDiagram> {
 
       links.set(note, (links.get(note) ?? 0) + 1);
 
-      return { ...edge, line: "dashed", arrow: false };
+      return {
+        ...edge,
+        line: "dashed",
+        arrow: false,
+        arrowStart: false,
+        endMark: undefined,
+        startMark: undefined,
+      };
     });
 
     for (const node of draft.nodes.values()) {

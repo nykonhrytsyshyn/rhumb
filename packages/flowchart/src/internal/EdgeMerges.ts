@@ -5,6 +5,10 @@ export interface MergeCandidate {
   readonly to: NodeId;
   /** Whether the line carries an arrowhead at its end. */
   readonly arrow: boolean;
+  /** Whether the line returns to a block that was entered before it. */
+  readonly back?: boolean;
+  /** Whether the line is drawn thicker than an ordinary one. */
+  readonly heavy?: boolean;
   readonly points: readonly Point[];
 }
 
@@ -216,11 +220,19 @@ function cutAtContact(path: Path, main: Path): Point[] | undefined {
  * Lines that arrive at the same point of a block share their last stretch.
  * One of them runs on whole; every other one stops where it meets it, so
  * that its own arrowhead shows which way it flows into the line it joins.
- * The whole one is the line that lets the others be cut shortest, and when
- * that is a tie the straighter and then the longer one.
+ * The whole one is a line with an arrowhead, so that the block is still
+ * entered by an arrow; among those a line that moves forward, never one that
+ * returns to an earlier block, so that the primary flow keeps its own
+ * arrowhead. Among those it is the line that lets the others be cut
+ * shortest, and when that is a tie the straighter and then the longer one.
+ *
+ * A line without an arrowhead is left whole too, except when it is thicker
+ * than the main one: then it stops where it meets it, with no arrowhead, so
+ * that the shared stretch is drawn once and by the main line.
  *
  * Lines that run a hair apart (within `reach`) are first brought onto the
- * same track. Returns the paths that changed, by line.
+ * same track, with or without an arrowhead. Returns the paths that changed,
+ * by line.
  */
 export function joinMergingLines(
   lines: readonly MergeCandidate[],
@@ -253,7 +265,7 @@ export function joinMergingLines(
     const paths = new Map<EdgeId, Path>(
       group.map((line) => [
         line.id,
-        line.arrow && line !== reference && reference !== undefined
+        line !== reference && reference !== undefined
           ? straighten(line.points, reference.points, reach)
           : line.points,
       ]),
@@ -262,7 +274,9 @@ export function joinMergingLines(
     const cut = (line: MergeCandidate, main: MergeCandidate) => {
       const path = paths.get(line.id) ?? line.points;
       const mainPath = paths.get(main.id) ?? main.points;
-      const cutPath = line.arrow ? cutAtContact(path, mainPath) : undefined;
+      const buries = line.heavy === true && main.heavy !== true && main.arrow;
+      const cutPath =
+        line.arrow || buries ? cutAtContact(path, mainPath) : undefined;
       const last = cutPath?.at(-1);
       const before = cutPath?.at(-2);
 
@@ -291,6 +305,8 @@ export function joinMergingLines(
       }))
       .sort(
         (a, b) =>
+          Number(!a.main.arrow) - Number(!b.main.arrow) ||
+          Number(a.main.back === true) - Number(b.main.back === true) ||
           b.removed - a.removed ||
           (paths.get(a.main.id)?.length ?? 0) -
             (paths.get(b.main.id)?.length ?? 0) ||

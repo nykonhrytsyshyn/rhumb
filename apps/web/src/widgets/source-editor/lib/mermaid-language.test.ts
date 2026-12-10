@@ -103,4 +103,75 @@ describe("mermaid stream parser", () => {
   it("skips unknown characters", () => {
     expect(tokenize("@").tokens).toEqual([]);
   });
+  it("keeps an escaped quote inside the string", () => {
+    const { tokens, state } = tokenize('A["Say \\"Hi\\""] --> B');
+
+    expect(tokens).toContainEqual(['"Say \\"Hi\\""', "string"]);
+    expect(state.quoted).toBe(false);
+  });
+
+  it("reads a link label in quotes, with a pipe in it, as one string", () => {
+    expect(tokenize('A -->|"x | y"| B').tokens).toContainEqual([
+      '|"x | y"|',
+      "string",
+    ]);
+  });
+
+  it("marks & between blocks and reads hyphens in names", () => {
+    expect(tokenize("a-1 & b-2 --> c").tokens).toEqual([
+      ["a-1", "variableName"],
+      ["&", "operator"],
+      ["b-2", "variableName"],
+      ["-->", "operator"],
+      ["c", "variableName"],
+    ]);
+  });
+
+  it("still ends a name where a link begins", () => {
+    expect(tokenize("a-->b").tokens).toEqual([
+      ["a", "variableName"],
+      ["-->", "operator"],
+      ["b", "variableName"],
+    ]);
+  });
+  it("highlights every property key of @{ ... }", () => {
+    const keys = ["shape", "label", "ident", "desc", "input", "ref", "stack"]
+      .concat(["loop", "side", "legend"])
+      .map((key) => `${key}: 1`)
+      .join(", ");
+    const names = tokenize(`A@{ ${keys} }`)
+      .tokens.filter(([, type]) => type === "propertyName")
+      .map(([text]) => text);
+
+    expect(names).toHaveLength(10);
+    expect(names).toContain("side");
+    expect(names).toContain("legend");
+  });
+  it("reads two-way and reverse links as one operator", () => {
+    for (const link of ["<-->", "<-.->", "<==>", "<--", "<-.-", "<=="]) {
+      expect(tokenize(`a ${link} b`).tokens).toEqual([
+        ["a", "variableName"],
+        [link, "operator"],
+        ["b", "variableName"],
+      ]);
+    }
+  });
+  it("reads circle and cross ends and starts as one operator", () => {
+    for (const link of ["--o", "--x", "o--o", "x--x", "-.-o", "==x", "o-->"]) {
+      expect(tokenize(`a ${link} b`).tokens).toEqual([
+        ["a", "variableName"],
+        [link, "operator"],
+        ["b", "variableName"],
+      ]);
+    }
+  });
+
+  it("does not take a name that starts with o or x for a mark", () => {
+    expect(tokenize("a --> other").tokens).toEqual([
+      ["a", "variableName"],
+      ["-->", "operator"],
+      ["other", "variableName"],
+    ]);
+    expect(tokenize("x-->y").tokens[0]).toEqual(["x", "variableName"]);
+  });
 });

@@ -7,6 +7,7 @@ import type { Resvg as ResvgClass } from "@resvg/resvg-js";
 import type { RasterOptions, Rasterizer } from "@rhumb/export";
 
 import type { ResolvedFont } from "../fonts";
+import { centreText } from "./centreText";
 import { loadOptional } from "./loadOptional";
 
 interface ResvgModule {
@@ -103,7 +104,7 @@ export class NodeRasterizer implements Rasterizer {
       "Drawing images",
     );
     const png = withFontFiles(this.fonts, (fontFiles) =>
-      new Resvg(svg, {
+      new Resvg(centreText(svg), {
         fitTo: { mode: "width", value: width },
         font: {
           loadSystemFonts: true,

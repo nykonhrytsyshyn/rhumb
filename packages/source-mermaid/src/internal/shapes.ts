@@ -1,4 +1,4 @@
-import type { NodeKind } from "@rhumb/kernel";
+import type { NodeKind, NoteSide } from "@rhumb/kernel";
 
 export interface ShapeDelimiters {
   readonly open: string;
@@ -49,6 +49,8 @@ export interface ShapeName {
   readonly stack?: number;
   /** A stripe is drawn, with no reference in it yet (`div-rect`). */
   readonly striped?: boolean;
+  /** The side a comment stands on, when the name tells it (`brace-l`). */
+  readonly side?: NoteSide;
 }
 
 function names(
@@ -148,7 +150,9 @@ export const SHAPE_NAMES: ReadonlyMap<string, ShapeName> = new Map([
   ),
   ...names({ kind: "loopEnd" }, "loop-end"),
   ...names({ kind: "transfer" }, "tri", "extract", "triangle", "transfer"),
-  ...names({ kind: "comment" }, "brace", "brace-l", "brace-r", "comment"),
+  ...names({ kind: "comment" }, "brace", "comment"),
+  ...names({ kind: "comment", side: "right" }, "brace-l"),
+  ...names({ kind: "comment", side: "left" }, "brace-r"),
   ...names(
     { kind: "process", stack: 3 },
     "st-rect",

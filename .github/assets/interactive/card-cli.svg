@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300.967 60.679">
+  <style>
+    :root {
+      --color-bg: #39363f1e;
+      --color-border: #3d444d78;
+      --color-text: #fff;
+      --color-icon: #8b949e;
+    }
+
+    .card {
+      fill: var(--color-bg);
+      stroke: var(--color-border);
+      stroke-width: 0.75;
+    }
+
+    .icon {
+      stroke: var(--color-icon);
+    }
+
+    .icon-arrow {
+      fill: var(--color-icon);
+    }
+
+    .label {
+      fill: var(--color-text);
+    }
+
+    .icon, .icon-arrow, .label {
+      animation: fadeIn 1.2s ease-in-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+  </style>
+
+  <rect class="card" x=".375" y=".375" width="300.217" height="59.929" rx="10" ry="10" stroke-miterlimit="10" stroke-width=".75"/>
+  <g class="icon">
+    <path d="M24.624,26.495l3.844,3.844-3.844,3.844" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <path d="M31.031,34.184h3.844" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <path d="M18.216,22.651c0-1.415,1.147-2.563,2.563-2.563h17.94c1.415,0,2.563,1.147,2.563,2.563v15.377c0,1.415-1.147,2.563-2.563,2.563h-17.94c-1.415,0-2.563-1.147-2.563-2.563v-15.377" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+  </g>
+  <g class="label">
+    <path d="M142.682,35.106c-2.286,0-3.428-1.264-3.428-3.79,0-1.198.288-2.126.865-2.783.577-.658,1.39-.987,2.439-.987.507,0,.949.081,1.326.241.376.16.65.39.823.687l-.766.761c-.156-.234-.353-.416-.593-.544-.24-.127-.5-.191-.779-.191-.666,0-1.2.24-1.603.72s-.603,1.162-.603,2.046c0,1.926.832,2.889,2.496,2.889.5,0,.994-.104,1.481-.311l.238.911c-.601.235-1.232.353-1.895.353Z" />
+    <path d="M148.205,35.003v-7.354h1.077v7.354h-1.077ZM148.205,35.003v-.983h4.868v.983h-4.868Z" />
+    <path d="M156.814,28.633v-.984h4.474v.984h-4.474ZM156.814,35.003v-.983h4.474v.983h-4.474ZM158.507,35.003v-7.354h1.077v7.354h-1.077Z" />
+  </g>
+  <path class="icon-arrow" d="M278.81,23.484c.428,0,.774.347.774.774v10.84h-1.549v-8.971l-11.067,11.067-1.095-1.095,11.067-11.067h-8.971v-1.549h10.84Z" />
+</svg>
