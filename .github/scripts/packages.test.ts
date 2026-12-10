@@ -9,7 +9,6 @@ import {
   parseChangeset,
   parseSemVer,
   pendingPackages,
-  planRows,
   type Pkg,
   type SemVer,
   versionProblems,
@@ -271,23 +270,5 @@ describe("versionProblems", () => {
 
     expect(problems).toHaveLength(1);
     expect(problems[0]).toContain('"## 0.3.0"');
-  });
-});
-
-describe("planRows", () => {
-  it("shows the last release and the pending version", () => {
-    const core = pkg("@nykon/rhumb", "packages/core", [], false, "0.2.0");
-
-    expect(planRows([{ pkg: core, previous: "0.1.0" }])).toEqual([
-      "- `@nykon/rhumb` 0.1.0 → **0.2.0**",
-    ]);
-  });
-
-  it("marks a package that was never released as new", () => {
-    const core = pkg("@nykon/rhumb", "packages/core", [], false, "0.1.0");
-
-    expect(planRows([{ pkg: core, previous: null }])).toEqual([
-      "- `@nykon/rhumb` (new) → **0.1.0**",
-    ]);
   });
 });

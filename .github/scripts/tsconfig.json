@@ -2,7 +2,8 @@
   "extends": "../../packages/tsconfig/base.json",
   "compilerOptions": {
     "types": ["node"],
-    "erasableSyntaxOnly": true
+    "erasableSyntaxOnly": true,
+    "allowImportingTsExtensions": true
   },
   "include": ["*.ts"]
 }
