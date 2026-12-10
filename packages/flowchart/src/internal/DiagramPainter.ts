@@ -2,6 +2,7 @@ import {
   type DiagramEdge,
   type DiagramNode,
   type EdgeId,
+  type EndMark,
   type FlowchartDiagram,
   type LayoutResult,
   type NodeId,
@@ -239,10 +240,12 @@ export class DiagramPainter {
         ),
       );
 
-      const head = edge.arrow ? this.arrowhead(edge, points) : undefined;
+      const head = edge.arrow
+        ? this.arrowhead(edge, points, edge.endMark)
+        : undefined;
       const lead =
         edge.arrowStart === true
-          ? this.arrowhead(edge, [...points].reverse())
+          ? this.arrowhead(edge, [...points].reverse(), edge.startMark)
           : undefined;
 
       for (const drawn of [head, lead]) {
@@ -303,12 +306,20 @@ export class DiagramPainter {
     };
   }
 
-  private stemTrim(edge: DiagramEdge, arrow: boolean): number {
+  private stemTrim(
+    edge: DiagramEdge,
+    arrow: boolean,
+    mark: EndMark | undefined,
+  ): number {
     if (!arrow) {
       return 0;
     }
 
     const { length, strokeWidth } = this.arrowMetrics(edge.line);
+
+    if (mark !== undefined) {
+      return mark === "circle" ? length : length / 2;
+    }
 
     return this.metrics.arrowStyle === "filled"
       ? length * 0.9
@@ -360,6 +371,7 @@ export class DiagramPainter {
   private arrowhead(
     edge: DiagramEdge,
     points: readonly Point[],
+    mark: EndMark | undefined,
   ): SvgNode | undefined {
     const tip = points[points.length - 1];
     const previous = points
@@ -375,6 +387,18 @@ export class DiagramPainter {
     const run = Math.hypot(tip.x - previous.x, tip.y - previous.y);
     const ux = (tip.x - previous.x) / run;
     const uy = (tip.y - previous.y) / run;
+
+    if (mark !== undefined) {
+      return this.endMark(
+        edge,
+        mark,
+        tip,
+        { x: ux, y: uy },
+        length,
+        strokeWidth,
+      );
+    }
+
     const baseX = tip.x - ux * length;
     const baseY = tip.y - uy * length;
     const left = { x: baseX - (uy * width) / 2, y: baseY + (ux * width) / 2 };
@@ -392,6 +416,48 @@ export class DiagramPainter {
     });
   }
 
+  private endMark(
+    edge: DiagramEdge,
+    mark: EndMark,
+    tip: Point,
+    unit: Point,
+    length: number,
+    strokeWidth: number,
+  ): SvgNode {
+    const half = length / 2;
+    const centre = { x: tip.x - unit.x * half, y: tip.y - unit.y * half };
+    const common = {
+      "data-arrow": edge.id,
+      "data-mark": mark,
+      stroke: this.appearance.ink,
+      "stroke-width": strokeWidth,
+    };
+
+    if (mark === "circle") {
+      return svgNode("circle", {
+        ...common,
+        cx: roundTo(centre.x),
+        cy: roundTo(centre.y),
+        r: roundTo(half * 0.9),
+        fill: "none",
+      });
+    }
+
+    const reach = half * 0.8;
+    const corner = (sx: number, sy: number): string =>
+      pointText({
+        x: centre.x + ((unit.x * sx - unit.y * sy) * reach) / 1,
+        y: centre.y + ((unit.y * sx + unit.x * sy) * reach) / 1,
+      });
+
+    return svgNode("path", {
+      ...common,
+      d: `M${corner(-1, -1)} L${corner(1, 1)} M${corner(-1, 1)} L${corner(1, -1)}`,
+      fill: "none",
+      "stroke-linecap": "round",
+    });
+  }
+
   private edgeLine(
     edge: DiagramEdge,
     points: readonly Point[],
@@ -400,14 +466,14 @@ export class DiagramPainter {
   ): SvgNode {
     const stem = DiagramPainter.trimEnd(
       points,
-      this.stemTrim(edge, edge.arrow),
+      this.stemTrim(edge, edge.arrow, edge.endMark),
     );
     const trimmed =
       edge.arrowStart === true
         ? [
             ...DiagramPainter.trimEnd(
               [...stem].reverse(),
-              this.stemTrim(edge, true),
+              this.stemTrim(edge, true, edge.startMark),
             ),
           ].reverse()
         : stem;

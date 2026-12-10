@@ -1,6 +1,11 @@
 import { DiagramSyntaxError } from "@rhumb/kernel";
 
-import { readClosingToken, readStandaloneToken } from "./linkTokens";
+import {
+  isMarkEnd,
+  isStartMark,
+  readClosingToken,
+  readStandaloneToken,
+} from "./linkTokens";
 
 const LABELLED_OPENERS = ["--", "==", "-."] as const;
 
@@ -142,6 +147,15 @@ export class LineScanner {
     return this.text.startsWith(token, this.position);
   }
 
+  /** Whether the regex matches right at the cursor; nothing is consumed. */
+  public lookingAt(pattern: RegExp): boolean {
+    const sticky = new RegExp(pattern.source, `${pattern.flags}y`);
+
+    sticky.lastIndex = this.position;
+
+    return sticky.test(this.text);
+  }
+
   /** Consumes the first regex match anchored at the cursor, if any. */
   public match(pattern: RegExp): RegExpExecArray | undefined {
     const sticky = new RegExp(pattern.source, `${pattern.flags}y`);
@@ -218,7 +232,7 @@ export class LineScanner {
         readonly closer: string;
       }
     | undefined {
-    const reverse = this.text.charAt(this.position) === "<" ? 1 : 0;
+    const reverse = isStartMark(this.text.charAt(this.position)) ? 1 : 0;
     const opener = LABELLED_OPENERS.find((token) =>
       this.text.startsWith(token, this.position + reverse),
     );
@@ -237,7 +251,11 @@ export class LineScanner {
     // what follows the opener makes it a link token on its own, as in `-->`.
     const spaced = LineScanner.isSpace(this.text, afterOpener);
 
-    if (!spaced && LINK_CONTINUATIONS.includes(this.text.charAt(afterOpener))) {
+    if (
+      !spaced &&
+      (LINK_CONTINUATIONS.includes(this.text.charAt(afterOpener)) ||
+        isMarkEnd(this.text, afterOpener))
+    ) {
       return undefined;
     }
 
@@ -262,7 +280,7 @@ export class LineScanner {
       if (end !== undefined) {
         const label = this.text.slice(labelStart, at).trim();
 
-        const head = reverse === 1 ? "<" : "";
+        const head = reverse === 1 ? this.text.charAt(this.position) : "";
 
         this.position = end;
 

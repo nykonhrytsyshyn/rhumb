@@ -5,6 +5,7 @@ import {
   type DiagramParser,
   DiagramSyntaxError,
   type Direction,
+  type EndMark,
   type FlowchartDiagram,
   type LineStyle,
   type NodeKind,
@@ -21,12 +22,16 @@ import {
 import { toStatements } from "../../internal/statements";
 
 const HEADER = /^(?:flowchart|graph)(?:\s+(TD|TB|BT|RL|LR))?$/;
+/** Letters, digits and `_`; a `-` joins two of them, so `a-->b` is a link. */
 const NODE_ID = /[\p{L}\p{N}_]+(?:-[\p{L}\p{N}_]+)*/u;
 const SUBGRAPH =
   /^subgraph\s+([\p{L}\p{N}_]+(?:-[\p{L}\p{N}_]+)*)(?:\s*\[(.*)\])?$/u;
+/** A frame that is only given a title, such as `subgraph "Stage 1"`. */
 const TITLED_SUBGRAPH = /^subgraph\s+([^[\]]+)$/;
 const UNSUPPORTED = /^(classDef|class|style|linkStyle|click)\b/;
 const DIRECTION = /^direction\b/;
+/** `e1@-->`: the name Mermaid lets a link carry. */
+const EDGE_ID = /[\p{L}\p{N}_-]+@(?=[-=.<ox])/u;
 const SKIP_LABELS = new Set(["...", "…"]);
 const CHANNEL_LABEL = "~";
 const NOTE_SIDES: ReadonlySet<string> = new Set([
@@ -58,6 +63,8 @@ interface LinkToken {
   readonly line: LineStyle;
   readonly arrow: boolean;
   readonly arrowStart: boolean;
+  readonly endMark?: EndMark;
+  readonly startMark?: EndMark;
   readonly label: string | undefined;
 }
 
@@ -199,6 +206,8 @@ export class FlowchartParser implements DiagramParser<FlowchartDiagram> {
             line: link.line,
             arrow: link.arrow,
             arrowStart: link.arrowStart,
+            endMark: link.endMark,
+            startMark: link.startMark,
             skip,
             channel,
           });
@@ -210,6 +219,7 @@ export class FlowchartParser implements DiagramParser<FlowchartDiagram> {
     }
   }
 
+  /** One block, or several joined by `&` that take the same links. */
   private parseNodes(
     scanner: LineScanner,
     line: number,
@@ -262,6 +272,7 @@ export class FlowchartParser implements DiagramParser<FlowchartDiagram> {
     draft.open.push(id);
   }
 
+  /** A name for a frame that has only a title; no block can be named so. */
   private static unnamedFrame(draft: Draft): string {
     let number = draft.groups.length + 1;
 
@@ -607,6 +618,18 @@ export class FlowchartParser implements DiagramParser<FlowchartDiagram> {
     const token = scanner.matchLink();
 
     if (token === undefined) {
+      if (scanner.startsWith("~~~")) {
+        scanner.fail(
+          'An invisible link ("~~~") is not supported: every link is drawn',
+        );
+      }
+
+      if (scanner.lookingAt(EDGE_ID)) {
+        scanner.fail(
+          'Edge identifiers such as "e1@-->" are not supported: write the link without one',
+        );
+      }
+
       scanner.fail("Expected a link such as -->");
     }
 
@@ -623,16 +646,29 @@ export class FlowchartParser implements DiagramParser<FlowchartDiagram> {
   private static describe(
     opener: string,
     closer: string,
-  ): Pick<LinkToken, "arrow" | "arrowStart" | "line"> {
-    const arrow = closer.endsWith(">");
-    const arrowStart = opener.startsWith("<");
+  ): Pick<
+    LinkToken,
+    "arrow" | "arrowStart" | "endMark" | "line" | "startMark"
+  > {
+    const last = closer.charAt(closer.length - 1);
+    const first = opener.charAt(0);
+    const arrow = last === ">" || last === "o" || last === "x";
+    const arrowStart = first === "<" || first === "o" || first === "x";
     const style = arrowStart ? opener.slice(1) : opener;
+    const marks = {
+      arrow,
+      arrowStart,
+      ...(last === "o" ? { endMark: "circle" as const } : {}),
+      ...(last === "x" ? { endMark: "cross" as const } : {}),
+      ...(first === "o" ? { startMark: "circle" as const } : {}),
+      ...(first === "x" ? { startMark: "cross" as const } : {}),
+    };
 
     return style.startsWith("==")
-      ? { line: "thick", arrow, arrowStart }
+      ? { line: "thick", ...marks }
       : style.includes(".") || closer.includes(".")
-        ? { line: "dashed", arrow, arrowStart }
-        : { line: "solid", arrow, arrowStart };
+        ? { line: "dashed", ...marks }
+        : { line: "solid", ...marks };
   }
 
   private static normalizeLabel(raw: string): string {
@@ -689,7 +725,14 @@ export class FlowchartParser implements DiagramParser<FlowchartDiagram> {
 
       links.set(note, (links.get(note) ?? 0) + 1);
 
-      return { ...edge, line: "dashed", arrow: false, arrowStart: false };
+      return {
+        ...edge,
+        line: "dashed",
+        arrow: false,
+        arrowStart: false,
+        endMark: undefined,
+        startMark: undefined,
+      };
     });
 
     for (const node of draft.nodes.values()) {

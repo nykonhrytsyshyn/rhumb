@@ -424,6 +424,7 @@ flowchart TD
 | `A -- retry --> B`  | Labelled link         |
 | `A <--> B`          | Arrowhead at both ends (`<-.->`, `<==>` too) |
 | `A <-- B`           | Arrowhead at the start only (`<-.-`, `<==`); the link still runs from A to B |
+| `A --o B`, `A --x B` | Link ending in a circle or a cross (`-.-o`, `==x`, `o--o`, `x--x` too) |
 | `A -->\|"a \| b"\| B` | Label with a bar in it |
 
 Chains work as in Mermaid: `A --> B --> C` is two links. `&` joins blocks that

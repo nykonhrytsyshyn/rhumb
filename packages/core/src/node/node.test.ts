@@ -177,4 +177,30 @@ describe("fonts", () => {
       expect((await heads("a --- b")).count).toBe(0);
     });
   });
+  describe("circle and cross ends", () => {
+    const marks = async (source: string) => {
+      const { svg } = await render(`flowchart TD\n${source}`);
+
+      return [...svg.matchAll(/data-mark="(circle|cross)"/g)].map(
+        (match) => match[1],
+      );
+    };
+
+    it("draws a circle or a cross instead of an arrowhead", async () => {
+      expect(await marks("a --o b")).toEqual(["circle"]);
+      expect(await marks("a --x b")).toEqual(["cross"]);
+    });
+
+    it("draws one at each end", async () => {
+      expect(await marks("a o--x b")).toEqual(["cross", "circle"]);
+      expect(await marks("a x--x b")).toEqual(["cross", "cross"]);
+    });
+
+    it("draws an arrowhead on the other end", async () => {
+      const { svg } = await render("flowchart TD\na o--> b");
+
+      expect(await marks("a o--> b")).toEqual(["circle"]);
+      expect([...svg.matchAll(/data-arrow/g)]).toHaveLength(2);
+    });
+  });
 });

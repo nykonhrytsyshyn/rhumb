@@ -37,6 +37,9 @@ export type NoteSide = "right" | "left" | "top" | "bottom";
 
 export type LineStyle = "solid" | "dashed" | "thick";
 
+/** What a line ends in when it is not an arrowhead (`--o`, `--x`). */
+export type EndMark = "circle" | "cross";
+
 export type Direction = "TB" | "BT" | "LR" | "RL";
 
 export interface DiagramNode {
@@ -74,6 +77,10 @@ export interface DiagramEdge {
   readonly arrow: boolean;
   /** An arrowhead at the `from` end too, or on its own for a reverse arrow. */
   readonly arrowStart?: boolean;
+  /** The `to` end carries a circle or a cross; `arrow` is then set as well. */
+  readonly endMark?: EndMark;
+  /** The `from` end carries a circle or a cross; `arrowStart` is then set. */
+  readonly startMark?: EndMark;
   /** The line carries the omission symbol (three dots) instead of a label. */
   readonly skip: boolean;
   /** The line carries the communication-link symbol (a zigzag) in its middle. */

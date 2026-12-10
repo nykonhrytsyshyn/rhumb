@@ -4,7 +4,13 @@ interface MermaidState {
   quoted: boolean;
 }
 
-const ARROW = /<?(?:-{2,}>|-{3,}|={2,}>|={3,}|-\.+->|-\.+-)|<(?:-{2}|={2})/;
+const MARK_END = "(?:>|[ox](?=\\s|\\||$))?";
+const ARROW = new RegExp(
+  `<?(?:-{2,}${MARK_END}|={2,}${MARK_END}|-\\.+-${MARK_END})|<(?:-{2}|={2})|-{3,}|={3,}`,
+);
+const MARKED_START = new RegExp(
+  `[ox](?:-{2,}${MARK_END}|={2,}${MARK_END}|-\\.+-${MARK_END})`,
+);
 const SHAPE_BRACKET = new RegExp(
   [
     "@\\{",
@@ -82,6 +88,14 @@ export const mermaidStreamParser: StreamParser<MermaidState> = {
     }
 
     if (stream.match(ARROW)) {
+      return "operator";
+    }
+
+    if (
+      /[ox]/.test(stream.peek() ?? "") &&
+      /\s/.test(stream.string.charAt(stream.pos - 1)) &&
+      stream.match(MARKED_START)
+    ) {
       return "operator";
     }
 

@@ -16,11 +16,24 @@
 | `<--`  | Solid line with an arrow at the start only     |
 | `<-.-` | Dashed line with an arrow at the start only    |
 | `<==`  | Thick line with an arrow at the start only     |
+| `--o`  | Solid line ending in a circle                  |
+| `--x`  | Solid line ending in a cross                   |
+| `o--o` | Solid line with a circle at both ends          |
+| `x--x` | Solid line with a cross at both ends           |
 
-Longer runs (`--->`, `---->`) are accepted and mean the same. Anything else
-(`--o`, `--x`, `~~~`) is an error. Use `-->` for the flow of control;
-use plain lines (`---`) only where the standard calls for a link without
-direction, for example between a block and a transfer of control.
+Dashed and thick lines take the same ends: `-.-o`, `-.-x`, `==o`, `==x`. The
+two ends are independent, so `o-->`, `<--x` and `x--o` are all fine. A circle or
+a cross is Mermaid's way of marking an end; it is not an arrowhead and it does
+not say which way the flow goes, so keep `-->` for the flow of control and use
+the others only when the source already has them.
+
+The `o` or `x` has to be followed by a space (or a `|`): write `A --o B`, not
+`A --oB`. A block called `o` or `x` after a plain line needs the same care:
+`A --- o` is a block named `o`, while `A ---o` is a circle.
+
+Longer runs (`--->`, `---->`) are accepted and mean the same. `~~~` (an
+invisible link) is an error. Use plain lines (`---`) only where a link without
+direction is meant, for example between a block and a transfer of control.
 
 ### Two-way and reverse arrows
 

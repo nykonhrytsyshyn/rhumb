@@ -812,4 +812,204 @@ describe("FlowchartParser block syntax", () => {
       );
     });
   });
+  describe("circle and cross ends", () => {
+    const edge = (link: string) => {
+      const found = parser.parse(`flowchart TD\nA ${link} B`).edges[0];
+
+      return found === undefined
+        ? undefined
+        : [
+            found.line,
+            found.arrow,
+            found.endMark,
+            found.arrowStart,
+            found.startMark,
+            found.label,
+          ];
+    };
+
+    it("reads a circle or a cross at the end", () => {
+      expect(edge("--o")).toEqual([
+        "solid",
+        true,
+        "circle",
+        false,
+        undefined,
+        undefined,
+      ]);
+      expect(edge("--x")).toEqual([
+        "solid",
+        true,
+        "cross",
+        false,
+        undefined,
+        undefined,
+      ]);
+      expect(edge("-.-o")).toEqual([
+        "dashed",
+        true,
+        "circle",
+        false,
+        undefined,
+        undefined,
+      ]);
+      expect(edge("==x")).toEqual([
+        "thick",
+        true,
+        "cross",
+        false,
+        undefined,
+        undefined,
+      ]);
+    });
+
+    it("reads a mark at the start, with any end", () => {
+      expect(edge("o--o")).toEqual([
+        "solid",
+        true,
+        "circle",
+        true,
+        "circle",
+        undefined,
+      ]);
+      expect(edge("x--x")).toEqual([
+        "solid",
+        true,
+        "cross",
+        true,
+        "cross",
+        undefined,
+      ]);
+      expect(edge("o-->")).toEqual([
+        "solid",
+        true,
+        undefined,
+        true,
+        "circle",
+        undefined,
+      ]);
+      expect(edge("<--x")).toEqual([
+        "solid",
+        true,
+        "cross",
+        true,
+        undefined,
+        undefined,
+      ]);
+      expect(edge("x--")).toEqual([
+        "solid",
+        false,
+        undefined,
+        true,
+        "cross",
+        undefined,
+      ]);
+    });
+
+    it("reads labels in every form", () => {
+      expect(edge("--o|t|")).toEqual([
+        "solid",
+        true,
+        "circle",
+        false,
+        undefined,
+        "t",
+      ]);
+      expect(edge("-- t --x")).toEqual([
+        "solid",
+        true,
+        "cross",
+        false,
+        undefined,
+        "t",
+      ]);
+      expect(edge("--t--o")).toEqual([
+        "solid",
+        true,
+        "circle",
+        false,
+        undefined,
+        "t",
+      ]);
+      expect(edge("o-- t --x")).toEqual([
+        "solid",
+        true,
+        "cross",
+        true,
+        "circle",
+        "t",
+      ]);
+    });
+
+    it("takes a letter that starts a word for a name, not for an end", () => {
+      const diagram = parser.parse("flowchart TD\nA --- other\nA --> xray");
+
+      expect(diagram.nodes.map((node) => node.id)).toEqual([
+        "A",
+        "other",
+        "xray",
+      ]);
+      expect(diagram.edges.map((e) => e.endMark)).toEqual([
+        undefined,
+        undefined,
+      ]);
+    });
+
+    it("asks for a block when the mark is the last thing", () => {
+      expect(() => parser.parse("flowchart TD\nA --o")).toThrow(
+        /Expected a node identifier/,
+      );
+    });
+
+    it("works with & and a chain", () => {
+      const diagram = parser.parse("flowchart TD\nA & B --o C --x D");
+
+      expect(diagram.edges.map((e) => e.endMark)).toEqual([
+        "circle",
+        "circle",
+        "cross",
+      ]);
+    });
+
+    it("gives the line of a comment no marks", () => {
+      const diagram = parser.parse(
+        'flowchart TD\nA\nN@{ shape: comment, label: "x" } o--o A',
+      );
+
+      expect(diagram.edges[0]?.endMark).toBeUndefined();
+      expect(diagram.edges[0]?.startMark).toBeUndefined();
+      expect(diagram.edges[0]?.arrow).toBe(false);
+    });
+  });
+
+  describe("what is not supported", () => {
+    it("says so for an invisible link", () => {
+      expect(() => parser.parse("flowchart TD\nA ~~~ B")).toThrow(
+        /Line 2: An invisible link \("~~~"\) is not supported/,
+      );
+    });
+
+    it("says so for the name of a link", () => {
+      expect(() => parser.parse("flowchart TD\nA e1@--> B")).toThrow(
+        /Edge identifiers such as "e1@-->" are not supported/,
+      );
+      expect(() => parser.parse("flowchart TD\nA e-1@--o B")).toThrow(
+        /Edge identifiers/,
+      );
+    });
+
+    it("keeps the plain message for anything else", () => {
+      expect(() => parser.parse("flowchart TD\nA @ B")).toThrow(
+        /Expected a link such as -->/,
+      );
+    });
+
+    it("does not take node properties for a link name", () => {
+      const diagram = parser.parse(
+        'flowchart TD\nA@{ shape: rect, label: "x" } --> B',
+      );
+
+      expect(diagram.edges).toHaveLength(1);
+    });
+  });
 });

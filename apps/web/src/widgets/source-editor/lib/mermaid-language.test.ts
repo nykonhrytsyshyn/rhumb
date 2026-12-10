@@ -156,4 +156,22 @@ describe("mermaid stream parser", () => {
       ]);
     }
   });
+  it("reads circle and cross ends and starts as one operator", () => {
+    for (const link of ["--o", "--x", "o--o", "x--x", "-.-o", "==x", "o-->"]) {
+      expect(tokenize(`a ${link} b`).tokens).toEqual([
+        ["a", "variableName"],
+        [link, "operator"],
+        ["b", "variableName"],
+      ]);
+    }
+  });
+
+  it("does not take a name that starts with o or x for a mark", () => {
+    expect(tokenize("a --> other").tokens).toEqual([
+      ["a", "variableName"],
+      ["-->", "operator"],
+      ["other", "variableName"],
+    ]);
+    expect(tokenize("x-->y").tokens[0]).toEqual(["x", "variableName"]);
+  });
 });

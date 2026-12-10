@@ -94,6 +94,40 @@ flowchart TD
   a["Start"] --> b["One"] &
 ```
 
+## An invisible link
+
+`~~~` only helps Mermaid place blocks, and Rhumb draws every link:
+
+```rhumb-invalid
+%% error: An invisible link ("~~~") is not supported
+flowchart TD
+  a["One"] ~~~ b["Two"]
+```
+
+Fix: remove the line, or draw it with `---` if the link is meant.
+
+## A name for a link
+
+```rhumb-invalid
+%% error: Edge identifiers such as "e1@-->" are not supported
+flowchart TD
+  a["One"] e1@--> b["Two"]
+```
+
+Fix: write the link without the name: `a --> b`.
+
+## A circle or a cross stuck to the next word
+
+The `o` or `x` of `--o` and `--x` has to be followed by a space:
+
+```rhumb-invalid
+%% error: Expected a link such as -->
+flowchart TD
+  a["One"] --ob["Two"]
+```
+
+Fix: `a --o b`.
+
 ## A label with a space on one side only
 
 `-- text -->` and `--text-->` both work, but the spacing has to match on both
