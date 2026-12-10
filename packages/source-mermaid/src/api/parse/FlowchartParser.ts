@@ -31,7 +31,7 @@ const TITLED_SUBGRAPH = /^subgraph\s+([^[\]]+)$/;
 const UNSUPPORTED = /^(classDef|class|style|linkStyle|click)\b/;
 const DIRECTION = /^direction\b/;
 /** `e1@-->`: the name Mermaid lets a link carry. */
-const EDGE_ID = /[\p{L}\p{N}_-]+@(?=[-=.<ox])/u;
+const EDGE_ID = /[\p{L}\p{N}_-]{1,64}@(?=[-=.<ox])/u;
 const SKIP_LABELS = new Set(["...", "…"]);
 const CHANNEL_LABEL = "~";
 const NOTE_SIDES: ReadonlySet<string> = new Set([
