@@ -313,6 +313,23 @@ Before publishing the draft, verify the deployed editor manually:
 - save and reopen a diagram.
 
 <div align="center">
+  <h2 id="dependency-updates">Dependency updates</h2>
+</div>
+
+Dependabot runs **once a month** ([`dependabot.yaml`](.github/dependabot.yaml)).
+
+| Pull request                                 | Merged by                         |
+|----------------------------------------------|-----------------------------------|
+| `dev-tooling`: patch / minor devDependencies | itself, once the checks are green |
+| `production`: patch / minor dependencies     | you                               |
+| a major, one per family                      | you                               |
+| `actions`: all GitHub Actions                | you                               |
+| a security fix (any day)                     | you                               |
+
+Dependency updates need no changeset and ship with the next release. Add one by
+hand when a fix in a package dependency must reach npm users.
+
+<div align="center">
   <h2>Commands</h2>
 </div>
 
@@ -352,6 +369,7 @@ workflow** on `dev`.
 | `release-readiness.yaml` | PR to `release`                       | Readiness Gate: product version and package versions            |
 | `release-post.yaml`      | push to `release`, manual             | Tag, draft GitHub Release, sync `release` into `dev`            |
 | `release-npm.yaml`       | release published, manual             | Pack, publish to npm (trusted publishing), tag packages         |
+| `dependabot-automerge.yaml` | Dependabot PR to `dev`             | Auto-merges the `dev-tooling` group                             |
 
 CI workflows can be skipped with tags anywhere in the commit message or PR
 title: `[ci-skip]` (all), `[quality-skip]`, `[test-skip]`, `[build-skip]`,

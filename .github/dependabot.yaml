@@ -3,25 +3,41 @@
 # ============================================================================ #
 # This file defines the Dependabot configuration for this project. It keeps    #
 # both pnpm dependencies and GitHub Actions up to date by opening pull         #
-# requests on a weekly schedule.                                               #
+# requests on a schedule.                                                      #
 #                                                                              #
+# The update strategy is to group dependencies by type and by family, and to   #
+# let Dependabot open pull requests for each group. The groups are:            #
+#  - dev-tooling: patch/minor of devDependencies. Merges itself once the       #
+#                 required checks pass (dependabot-automerge.yaml).            #
+#  - production:  patch/minor of what ships to users. Reviewed by hand.        #
+#  - majors:      one pull request per family, reviewed by hand.               #
+#  - actions:     all GitHub Actions in one, reviewed by hand (they run next   #
+#                 to the release secrets).                                     #
+#                                                                              #
+# Security updates ignore the schedule and the cooldown: they open as soon as  #
+# an advisory appears.                                                         #
+#                                                                              #
+# See: RELEASING.md - Dependency updates                                       #
 # See: https://dependabot.com                                                  #
 # ============================================================================ #
 
 version: 2
 
 updates:
-  # Keep pnpm workspace dependencies up to date
+  # pnpm workspace dependencies
   - package-ecosystem: "npm"
     directory: "/"
     target-branch: "dev"
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 4
 
-    # Runs every Monday at 6:00 AM UTC
+    # Runs every first day of the month at 6:00 AM UTC
     schedule:
-      interval: "weekly"
-      day: "monday"
+      interval: "monthly"
       time: "06:00"
+
+    cooldown:
+      default-days: 7
+      semver-major-days: 30
 
     labels:
       - "Dependencies"
@@ -31,43 +47,28 @@ updates:
       include: "scope"
 
     groups:
-      # TypeScript language + its ESLint integration
-      typescript:
-        patterns:
-          - "typescript"
-          - "typescript-native"
-          - "typescript-eslint"
+      dev-tooling:
+        dependency-type: "development"
+        update-types: ["minor", "patch"]
 
-      # ESLint ecosystem
-      eslint:
-        patterns:
-          - "eslint"
-          - "eslint-*"
-          - "@eslint/*"
+      production:
+        dependency-type: "production"
+        update-types: ["minor", "patch"]
 
-      # Prettier ecosystem
-      prettier:
-        patterns:
-          - "prettier"
-          - "prettier-*"
-          - "@trivago/prettier-*"
+      # Majors of packages that only work when they move together
+      eslint-major:
+        patterns: ["eslint", "eslint-*", "@eslint/*", "typescript-eslint"]
+        update-types: ["major"]
 
-      # Vite/Vitest test toolchain
-      testing:
-        patterns:
-          - "vitest"
-          - "@vitest/*"
-          - "vite"
-          - "vite-*"
-          - "@vitejs/*"
+      vite-major:
+        patterns: ["vite", "vite-*", "@vitejs/*", "vitest", "@vitest/*"]
+        update-types: ["major"]
 
-      # @types/* packages
-      types:
-        patterns:
-          - "@types/*"
+      react-major:
+        patterns: ["react", "react-dom", "@types/react", "@types/react-dom"]
+        update-types: ["major"]
 
-    # Ignore major version updates for critical dependencies to prevent breaking
-    # changes without manual review
+    # Majors that need a migration of their own - do them by hand
     ignore:
       - dependency-name: "typescript"
         update-types: ["version-update:semver-major"]
@@ -75,17 +76,19 @@ updates:
       - dependency-name: "zod"
         update-types: ["version-update:semver-major"]
 
-  # Keep GitHub Actions up to date
+  # GitHub Actions
   - package-ecosystem: "github-actions"
     directory: "/"
     target-branch: "dev"
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 2
 
-    # Runs every Monday at 6:00 AM UTC
+    # Runs every first day of the month at 6:00 AM UTC
     schedule:
-      interval: "weekly"
-      day: "monday"
+      interval: "monthly"
       time: "06:00"
+
+    cooldown:
+      default-days: 7
 
     labels:
       - "Dependencies"
@@ -95,6 +98,5 @@ updates:
       include: "scope"
 
     groups:
-      github-actions:
-        patterns:
-          - "*"
+      actions:
+        patterns: ["*"]
