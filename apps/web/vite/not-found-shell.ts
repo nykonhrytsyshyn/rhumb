@@ -3,7 +3,7 @@ import path from "node:path";
 
 import { type Plugin, type ResolvedConfig } from "vite";
 
-import { swapBlock } from "./seo/markers";
+import { swapBlock } from "./seo/markers.ts";
 
 const NOT_FOUND_HEAD = `<title>404 · Rhumb</title>
     <meta name="robots" content="noindex" />`;

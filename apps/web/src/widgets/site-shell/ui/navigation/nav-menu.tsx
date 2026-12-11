@@ -46,12 +46,12 @@ export function NavMenu({
 
           <div className="flex flex-1 flex-col pt-4 max-sm:pb-24 sm:pt-20">
             {/* Header */}
-            <p className="px-5 pb-4 font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
+            <p className="px-5 pb-4 text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
               {t("site.menu.title")}
             </p>
 
             {/* Menu cards */}
-            <div className="relative grid grid-cols-2 divide-x divide-y border-y xl:grid-cols-3">
+            <div className="relative grid grid-cols-2 divide-x divide-y border-y 2xl:grid-cols-3">
               {MENU_CARDS.map((card, index) => (
                 <NavMenuCard
                   key={card.id}

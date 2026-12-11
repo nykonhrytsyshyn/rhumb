@@ -2,18 +2,18 @@ import { execSync } from "node:child_process";
 
 import { Marked } from "marked";
 
-import { SEO_COPY, SEO_LANGUAGES, type SeoLanguage } from "./content";
-import { type DocSource, docUrlPath } from "./docs";
-import { type PageSpec, applicationData } from "./head";
+import { SEO_COPY, SEO_LANGUAGES, type SeoLanguage } from "./content.ts";
+import { type DocSource, docUrlPath } from "./docs.ts";
+import { type PageSpec, applicationData } from "./head.ts";
 import {
   absoluteLinks,
   docMarkdown,
   docMarkdownPath,
   markdownPath,
   overviewMarkdown,
-} from "./markdown";
-import { escapeHtml } from "./markers";
-import type { SiteInfo } from "./site";
+} from "./markdown.ts";
+import { escapeHtml } from "./markers.ts";
+import type { SiteInfo } from "./site.ts";
 
 export interface SitePage {
   readonly spec: PageSpec;

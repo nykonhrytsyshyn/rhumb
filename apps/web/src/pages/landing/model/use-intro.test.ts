@@ -1,72 +1,56 @@
 // @vitest-environment jsdom
+import { createMemoryHistory } from "@tanstack/react-router";
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-function setupEnv({
-  pathname = "/about/",
-  hash = "",
-  navigationPathname = "/about/",
-  reducedMotion = false,
-} = {}) {
-  window.history.replaceState(null, "", `${pathname}${hash}`);
-
+async function freshModules() {
+  vi.resetModules();
   vi.stubGlobal(
     "matchMedia",
-    vi.fn(() => ({ matches: reducedMotion })),
+    vi.fn(() => ({ matches: false })),
   );
-  vi.spyOn(performance, "getEntriesByType").mockReturnValue([
-    { name: `https://rhumb.nykon.me${navigationPathname}` } as PerformanceEntry,
-  ]);
-}
 
-async function freshUseIntro() {
-  vi.resetModules();
+  const { useIntro } = await import("./use-intro");
+  const { trackNavigation } = await import("@shared/lib/last-navigation");
 
-  return (await import("./use-intro")).useIntro;
+  return { useIntro, trackNavigation };
 }
 
 afterEach(() => {
-  vi.restoreAllMocks();
   vi.unstubAllGlobals();
-  window.history.replaceState(null, "", "/");
 });
 
 describe("useIntro", () => {
-  it("plays on first load of the landing page, including with a section hash", async () => {
-    setupEnv({ hash: "#standards" });
-    const useIntro = await freshUseIntro();
-
+  it("plays on first load and stops after finish", async () => {
+    const { useIntro } = await freshModules();
     const { result } = renderHook(() => useIntro());
 
-    expect(result.current.playing).toBe(true);
-  });
-
-  it("stops after finish and does not replay on remount", async () => {
-    setupEnv();
-    const useIntro = await freshUseIntro();
-
-    const first = renderHook(() => useIntro());
+    expect(result.current.kind).toBe("full");
 
     act(() => {
-      first.result.current.finish();
+      result.current.finish();
     });
 
-    expect(first.result.current.playing).toBe(false);
-
-    const second = renderHook(() => useIntro());
-
-    expect(second.result.current.playing).toBe(false);
+    expect(result.current.kind).toBe("none");
   });
 
-  it("stays off when reduced motion is preferred or after client-side navigation", async () => {
-    setupEnv({ reducedMotion: true });
-    let useIntro = await freshUseIntro();
+  it("replays from the editor and stays brief on the way back", async () => {
+    const { useIntro, trackNavigation } = await freshModules();
+    const history = createMemoryHistory({ initialEntries: ["/"] });
 
-    expect(renderHook(() => useIntro()).result.current.playing).toBe(false);
+    trackNavigation(history);
 
-    setupEnv({ pathname: "/about/", navigationPathname: "/" });
-    useIntro = await freshUseIntro();
+    for (let visit = 0; visit < 2; visit += 1) {
+      history.push("/about");
+      expect(renderHook(() => useIntro()).result.current.kind).toBe("full");
+      history.push("/");
+    }
 
-    expect(renderHook(() => useIntro()).result.current.playing).toBe(false);
+    history.back();
+    await vi.waitFor(() => {
+      expect(history.location.pathname).toBe("/about");
+    });
+
+    expect(renderHook(() => useIntro()).result.current.kind).toBe("brief");
   });
 });

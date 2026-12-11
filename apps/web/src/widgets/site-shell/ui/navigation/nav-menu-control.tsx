@@ -17,7 +17,7 @@ export function NavMenuControl({
     <div
       className={cn("flex items-center justify-between gap-4 p-5", className)}
     >
-      <span className="font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
+      <span className="text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
         {label}
       </span>
 

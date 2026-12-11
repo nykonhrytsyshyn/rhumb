@@ -2,6 +2,7 @@
 @import "tw-animate-css";
 
 @custom-variant dark (&:where(.dark, .dark *));
+@custom-variant moz (@supports (-moz-appearance: none));
 
 @theme inline {
   --color-background: var(--background);

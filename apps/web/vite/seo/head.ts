@@ -1,6 +1,6 @@
-import { SEO_COPY, SEO_LANGUAGES, type SeoLanguage } from "./content";
-import { escapeHtml, jsonForScript } from "./markers";
-import type { SiteInfo } from "./site";
+import { SEO_COPY, SEO_LANGUAGES, type SeoLanguage } from "./content.ts";
+import { escapeHtml, jsonForScript } from "./markers.ts";
+import type { SiteInfo } from "./site.ts";
 
 const OG_IMAGE = "/assets/og-image.png";
 

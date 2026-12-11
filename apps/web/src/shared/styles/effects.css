@@ -140,18 +140,23 @@
   }
 }
 
-@keyframes curtain-out {
-  to {
+/*
+ * First-load intro. The wheel and the iris over the gradient are drawn by the
+ * hero canvas; these are the entrances of what sits above it.
+ */
+@keyframes intro-logo {
+  from {
     opacity: 0;
+    scale: 0.96;
   }
 }
 
-.intro-curtain {
-  animation: curtain-out 0.8s ease 0.7s forwards;
+.intro-logo {
+  animation: intro-logo 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
 }
 
-.intro-logo {
-  animation: fade-in 0.25s ease 1.45s both;
+.intro-chrome {
+  animation: fade-in 0.5s ease 1.5s both;
 }
 
 @media (prefers-reduced-motion: reduce) {

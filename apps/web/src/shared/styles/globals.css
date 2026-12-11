@@ -50,3 +50,13 @@
     }
   }
 }
+
+.nav-safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@supports (-moz-appearance: none) {
+  .nav-safe-bottom {
+    padding-bottom: 0;
+  }
+}

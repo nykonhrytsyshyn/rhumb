@@ -3,11 +3,11 @@ import path from "node:path";
 
 import type { Plugin } from "vite";
 
-import { loadKit } from "../agent-kit";
-import { SEO_LANGUAGES, SITE_TEXT, type SeoLanguage } from "./content";
-import { type DocSource, readDocs } from "./docs";
-import { renderHead } from "./head";
-import { swapBlock, wrap } from "./markers";
+import { loadKit } from "../agent-kit.ts";
+import { SEO_LANGUAGES, SITE_TEXT, type SeoLanguage } from "./content.ts";
+import { type DocSource, readDocs } from "./docs.ts";
+import { renderHead } from "./head.ts";
+import { swapBlock, wrap } from "./markers.ts";
 import {
   type SitePage,
   docPage,
@@ -17,8 +17,8 @@ import {
   renderLlmsFull,
   renderLlmsTxt,
   renderSitemap,
-} from "./pages";
-import { readSite } from "./site";
+} from "./pages.ts";
+import { readSite } from "./site.ts";
 
 const HEAD_PLACEHOLDER = "<!--seo:head-->";
 const ROOT_PLACEHOLDER = "<!--seo:root-->";

@@ -1,6 +1,6 @@
-import { SEO_COPY, SITE_TEXT, type SeoLanguage } from "./content";
-import { docUrlPath } from "./docs";
-import type { SiteInfo } from "./site";
+import { SEO_COPY, SITE_TEXT, type SeoLanguage } from "./content.ts";
+import { docUrlPath } from "./docs.ts";
+import type { SiteInfo } from "./site.ts";
 
 const FILE_LINK =
   /\]\((\/(?:llms(?:-full)?\.txt|agents\/[^)\s]*|\.well-known\/[^)\s]*))\)/g;

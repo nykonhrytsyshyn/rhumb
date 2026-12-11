@@ -1,11 +1,13 @@
 import { type RouterHistory, createRouter } from "@tanstack/react-router";
 
+import { trackNavigation } from "@shared/lib/last-navigation";
+
 import { withTrailingSlash, withoutTrailingSlash } from "./normalize-path";
 import { RouteNotFound } from "./route-not-found";
 import { routeTree } from "./route-tree";
 
 export function createAppRouter(history?: RouterHistory) {
-  return createRouter({
+  const router = createRouter({
     routeTree,
     ...(history === undefined ? {} : { history }),
     trailingSlash: "always",
@@ -25,4 +27,8 @@ export function createAppRouter(history?: RouterHistory) {
     scrollRestoration: true,
     defaultNotFoundComponent: RouteNotFound,
   });
+
+  trackNavigation(router.history);
+
+  return router;
 }

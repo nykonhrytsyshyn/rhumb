@@ -45,7 +45,7 @@ export function EditorSection(): JSX.Element {
             >
               <div className="flex flex-1 items-center">
                 <img
-                  src={`/assets/screenshots/desktop-${tab}-tab.png`}
+                  src={`/assets/screenshots/desktop-${tab}-tab.webp`}
                   alt={t(`site.editor.alt.${tab}`)}
                   width={1920}
                   height={1080}
