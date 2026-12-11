@@ -33,13 +33,13 @@ export function NavMenuCard({
       style={{ animationDelay: `${String(120 + index * 55)}ms` }}
       className={cn(
         "group relative flex animate-in flex-col justify-between overflow-hidden bg-background p-5 transition-colors duration-300 fade-in-0 fill-mode-both slide-in-from-bottom-3 hover:bg-muted",
-        card.wide === true ? "col-span-2 aspect-[2/1]" : "aspect-square",
+        card.wide === true ? "col-span-2 aspect-2/1" : "aspect-square",
         card.primary === true &&
           "bg-foreground text-background hover:bg-foreground/90",
       )}
     >
       <div className="relative z-20 flex items-start justify-between gap-3">
-        <span className="font-mono text-[10px] tracking-[0.14em] uppercase opacity-60">
+        <span className="text-[10px] tracking-[0.14em] uppercase opacity-60">
           {active && t("site.menu.here")}
         </span>
 
@@ -63,12 +63,12 @@ export function NavMenuCard({
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-2/5 [mask-image:linear-gradient(to_bottom,transparent_0%,black_65%)] backdrop-blur-sm"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-2/5 mask-[linear-gradient(to_bottom,transparent_0%,black_65%)] backdrop-blur-sm"
       />
       <div
         aria-hidden="true"
         className={cn(
-          "pointer-events-none absolute inset-x-0 bottom-0 z-10 h-1/2 [mask-image:linear-gradient(to_bottom,transparent_0%,black_75%)] backdrop-blur-xl transition-colors duration-300",
+          "pointer-events-none absolute inset-x-0 bottom-0 z-10 h-1/2 mask-[linear-gradient(to_bottom,transparent_0%,black_75%)] backdrop-blur-xl transition-colors duration-300",
           card.primary === true
             ? "bg-foreground/30 group-hover:bg-foreground/35"
             : "bg-background/30 group-hover:bg-muted/35",

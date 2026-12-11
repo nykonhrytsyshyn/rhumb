@@ -9,7 +9,6 @@ import { Button } from "@shared/ui/button";
 import { useLocalizedPath } from "../../model/use-localized-path";
 
 export interface NavBackButtonProps {
-  /** Where to go when there is nothing in the history to go back to. */
   readonly fallback: string;
 }
 

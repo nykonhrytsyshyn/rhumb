@@ -21,14 +21,18 @@ export function DocsTab(): JSX.Element {
   return (
     <div ref={ref} className="flex flex-col gap-5 p-4 text-sm">
       <img
-        src="/assets/logo/logo-text-light.png"
+        src="/assets/logo/logo-text-light.webp"
         alt={t("common.app.name")}
+        width={1881}
+        height={346}
         className="block h-auto w-full object-contain dark:hidden"
       />
 
       <img
-        src="/assets/logo/logo-text-dark.png"
+        src="/assets/logo/logo-text-dark.webp"
         alt={t("common.app.name")}
+        width={1881}
+        height={346}
         className="hidden h-auto w-full object-contain dark:block"
       />
 

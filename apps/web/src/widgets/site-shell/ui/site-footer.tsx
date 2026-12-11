@@ -11,8 +11,7 @@ import { useLocalizedPath } from "../model/use-localized-path";
 
 const LINK =
   "text-sm text-foreground/80 transition-colors hover:text-foreground";
-const LABEL =
-  "font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase";
+const LABEL = "text-[11px] tracking-[0.14em] text-muted-foreground uppercase";
 const CELL =
   "flex flex-col gap-3 border-t p-6 md:border-t-0 md:border-l md:p-8";
 
@@ -27,13 +26,17 @@ export function SiteFooter(): JSX.Element {
         {/* Logo and tagline */}
         <div className="flex flex-col gap-4 p-6 md:col-span-2 md:p-8">
           <img
-            src="/assets/logo/text-light.png"
+            src="/assets/logo/text-light.webp"
             alt={SITE.name}
+            width={2211}
+            height={364}
             className="h-8 w-auto self-start dark:hidden"
           />
           <img
-            src="/assets/logo/text-dark.png"
-            alt=""
+            src="/assets/logo/text-dark.webp"
+            alt={SITE.name}
+            width={2211}
+            height={364}
             className="hidden h-8 w-auto self-start dark:block"
           />
 
