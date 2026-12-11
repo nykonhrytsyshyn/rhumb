@@ -1,6 +1,6 @@
-export { agentKit } from "./agent-kit";
-export { markdownNegotiation } from "./markdown-negotiation";
-export { notFoundShell } from "./not-found-shell";
-export { default as rehypeToc } from "./rehype-toc";
-export { seo } from "./seo";
-export { pagesWorker } from "./pages-worker";
+export { agentKit } from "./agent-kit.ts";
+export { markdownNegotiation } from "./markdown-negotiation.ts";
+export { notFoundShell } from "./not-found-shell.ts";
+export { default as rehypeToc } from "./rehype-toc.ts";
+export { seo } from "./seo/index.ts";
+export { pagesWorker } from "./pages-worker.ts";

@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 
-import type { SeoLanguage } from "./content";
+import type { SeoLanguage } from "./content.ts";
 
 export interface DocSource {
   readonly language: SeoLanguage;

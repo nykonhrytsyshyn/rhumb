@@ -15,7 +15,7 @@ import {
   pagesWorker,
   rehypeToc,
   seo,
-} from "./vite";
+} from "./vite/index.ts";
 
 /**
  * Vite configuration.
@@ -91,74 +91,74 @@ export default defineConfig({
         screenshots: [
           //<editor-fold desc="Desktop (wide)" defaultstate="collapsed">
           {
-            src: "/assets/screenshots/desktop-banner.png",
+            src: "/assets/screenshots/desktop-banner.webp",
             sizes: "1920x1080",
-            type: "image/png",
+            type: "image/webp",
             form_factor: "wide",
             label: "Rhumb banner",
           },
           {
-            src: "/assets/screenshots/desktop-code-tab.png",
+            src: "/assets/screenshots/desktop-code-tab.webp",
             sizes: "1920x1080",
-            type: "image/png",
+            type: "image/webp",
             form_factor: "wide",
             label: "Editor tab with code input and diagram output",
           },
           {
-            src: "/assets/screenshots/desktop-library-tab.png",
+            src: "/assets/screenshots/desktop-library-tab.webp",
             sizes: "1920x1080",
-            type: "image/png",
+            type: "image/webp",
             form_factor: "wide",
             label: "Library tab with saved diagrams and search input",
           },
           {
-            src: "/assets/screenshots/desktop-docs-tab.png",
+            src: "/assets/screenshots/desktop-docs-tab.webp",
             sizes: "1920x1080",
-            type: "image/png",
+            type: "image/webp",
             form_factor: "wide",
             label: "Documentation tab with Markdown content",
           },
           {
-            src: "/assets/screenshots/desktop-config-tab.png",
+            src: "/assets/screenshots/desktop-config-tab.webp",
             sizes: "1920x1080",
-            type: "image/png",
+            type: "image/webp",
             form_factor: "wide",
             label: "Configuration tab with settings",
           },
           //</editor-fold>
           //<editor-fold desc="Mobile (narrow)" defaultstate="collapsed">
           {
-            src: "/assets/screenshots/mobile-banner.png",
+            src: "/assets/screenshots/mobile-banner.webp",
             sizes: "1179x2556",
-            type: "image/png",
+            type: "image/webp",
             form_factor: "narrow",
             label: "Rhumb banner",
           },
           {
-            src: "/assets/screenshots/mobile-code-tab.png",
+            src: "/assets/screenshots/mobile-code-tab.webp",
             sizes: "1179x2556",
-            type: "image/png",
+            type: "image/webp",
             form_factor: "narrow",
             label: "Editor tab with code input and diagram output",
           },
           {
-            src: "/assets/screenshots/mobile-library-tab.png",
+            src: "/assets/screenshots/mobile-library-tab.webp",
             sizes: "1179x2556",
-            type: "image/png",
+            type: "image/webp",
             form_factor: "narrow",
             label: "Library tab with saved diagrams and search input",
           },
           {
-            src: "/assets/screenshots/mobile-docs-tab.png",
+            src: "/assets/screenshots/mobile-docs-tab.webp",
             sizes: "1179x2556",
-            type: "image/png",
+            type: "image/webp",
             form_factor: "narrow",
             label: "Documentation tab with Markdown content",
           },
           {
-            src: "/assets/screenshots/mobile-config-tab.png",
+            src: "/assets/screenshots/mobile-config-tab.webp",
             sizes: "1179x2556",
-            type: "image/png",
+            type: "image/webp",
             form_factor: "narrow",
             label: "Configuration tab with settings",
           },
@@ -166,7 +166,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ["**/*.{js,css,html,ico,png,svg,woff2}"],
+        globPatterns: ["**/*.{js,css,html,ico,png,webp,svg,woff2}"],
         globIgnores: ["404.html", "_worker.js"],
         navigateFallbackDenylist: [
           /\/[^/]+\.[a-z0-9]+$/i,

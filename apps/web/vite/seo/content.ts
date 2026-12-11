@@ -1,5 +1,5 @@
-import en from "../../src/shared/i18n/locales/en/site.json";
-import uk from "../../src/shared/i18n/locales/uk/site.json";
+import en from "../../src/shared/i18n/locales/en/site.json" with { type: "json" };
+import uk from "../../src/shared/i18n/locales/uk/site.json" with { type: "json" };
 
 export type SeoLanguage = "en" | "uk";
 

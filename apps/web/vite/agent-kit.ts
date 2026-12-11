@@ -10,7 +10,7 @@ import type {
   AgentKitInput,
 } from "@rhumb/agent-kit";
 
-import { readZip } from "./zip-reader";
+import { readZip } from "./zip-reader.ts";
 
 interface ServedFile {
   readonly fileName: string;

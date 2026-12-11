@@ -3,7 +3,7 @@ import path from "node:path";
 
 import type { Connect, Plugin, PreviewServer } from "vite";
 
-import { markdownPathFor, wantsMarkdown } from "../edge/negotiate";
+import { markdownPathFor, wantsMarkdown } from "../edge/negotiate.ts";
 
 export function markdownNegotiation(): Plugin {
   let outDir = "";
