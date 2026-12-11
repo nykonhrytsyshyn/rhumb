@@ -15,7 +15,7 @@ export function EditorPanelHandle(): JSX.Element {
       tabIndex={0}
       aria-label={t("common.panel.handle")}
       aria-expanded={open}
-      className="flex h-[calc(2.5rem+env(safe-area-inset-bottom))] shrink-0 touch-none flex-col items-center justify-center px-4 pb-[env(safe-area-inset-bottom)] md:hidden"
+      className="flex h-[calc(2.5rem+env(safe-area-inset-bottom))] shrink-0 touch-none flex-col items-center justify-center px-4 pb-[env(safe-area-inset-bottom)] md:hidden moz:h-10 moz:pb-0"
       onKeyDown={(event) => {
         if (event.key === "Enter" || event.key === " ") {
           onOpenChange(!open);

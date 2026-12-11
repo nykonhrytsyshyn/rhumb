@@ -38,6 +38,7 @@ export function EditorPanelShell({
           // Mobile: fixed height, reveal the panel by translating it.
           "absolute inset-x-0 bottom-0 h-[72%] border-t",
           "translate-y-[calc(100%-2.5rem-env(safe-area-inset-bottom))]",
+          "max-md:moz:translate-y-[calc(100%-2.5rem)]",
           "transition-transform duration-300 ease-out",
           "data-[open=true]:translate-y-0",
           "motion-reduce:transition-none",
