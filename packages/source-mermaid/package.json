@@ -1,6 +1,6 @@
 {
   "name": "@rhumb/source-mermaid",
-  "version": "26.12.4",
+  "version": "26.12.5",
   "private": true,
   "type": "module",
   "exports": {
