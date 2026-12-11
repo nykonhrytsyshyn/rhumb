@@ -141,45 +141,14 @@
 }
 
 /*
- * First-load intro, played inside the hero itself: the wheel spins in, the
- * logo settles where it stays, and a hole opens in the veil over the gradient.
+ * First-load intro. The wheel and the iris over the gradient are drawn by the
+ * hero canvas; these are the entrances of what sits above it.
  */
-@property --intro-iris {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: -30%;
-}
-
-@keyframes intro-iris {
-  to {
-    --intro-iris: 100%;
-  }
-}
-
-@keyframes intro-spin {
-  from {
-    transform: rotate(var(--intro-turn));
-  }
-}
-
 @keyframes intro-logo {
   from {
     opacity: 0;
     scale: 0.96;
   }
-}
-
-.intro-veil {
-  mask-image: radial-gradient(
-    circle farthest-corner at center,
-    transparent var(--intro-iris),
-    black calc(var(--intro-iris) + 30%)
-  );
-  animation: intro-iris 1.3s cubic-bezier(0.65, 0, 0.35, 1) 0.7s forwards;
-}
-
-.intro-wheel {
-  animation: intro-spin 2s cubic-bezier(0.33, 1, 0.68, 1) both;
 }
 
 .intro-logo {
