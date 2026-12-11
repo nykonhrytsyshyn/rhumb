@@ -32,10 +32,9 @@ export function SiteNavigation({
   useCloseOnNavigate(close);
 
   return (
-    <>
+    <div className={introPlaying ? "intro-chrome relative z-90" : "contents"}>
       <NavCornerLogo
         visible={logoVisible}
-        introPlaying={introPlaying}
         className={back ? "max-sm:hidden" : undefined}
       />
 
@@ -51,6 +50,6 @@ export function SiteNavigation({
 
         <NavMenu open={open} onOpenChange={setOpen} host={host} />
       </NavBar>
-    </>
+    </div>
   );
 }

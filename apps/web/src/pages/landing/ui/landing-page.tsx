@@ -9,7 +9,6 @@ import { useIntro } from "../model/use-intro";
 import { AgentsSection } from "./agents-section";
 import { BlocksSection } from "./blocks-section";
 import { EditorSection } from "./editor-section";
-import { HeroIntro } from "./hero-intro";
 import { HeroSection } from "./hero-section";
 import { PrinciplesSection } from "./principles-section";
 import { SectionRail } from "./section-rail";
@@ -29,10 +28,9 @@ export function LandingPage(): JSX.Element {
   });
 
   return (
-    <SiteShell logoAfter="overview" introPlaying={intro.playing}>
-      {intro.playing ? <HeroIntro onDone={intro.finish} /> : null}
+    <SiteShell logoAfter="overview" introPlaying={intro.kind === "full"}>
+      <HeroSection intro={intro.kind} onIntroDone={intro.finish} />
       <SectionRail />
-      <HeroSection introPlaying={intro.playing} />
       <EditorSection />
       <StandardsSection />
       <PrinciplesSection />

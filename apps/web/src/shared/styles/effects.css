@@ -140,18 +140,54 @@
   }
 }
 
-@keyframes curtain-out {
+/*
+ * First-load intro, played inside the hero itself: the wheel spins in, the
+ * logo settles where it stays, and a hole opens in the veil over the gradient.
+ */
+@property --intro-iris {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: -30%;
+}
+
+@keyframes intro-iris {
   to {
-    opacity: 0;
+    --intro-iris: 100%;
   }
 }
 
-.intro-curtain {
-  animation: curtain-out 0.8s ease 0.7s forwards;
+@keyframes intro-spin {
+  from {
+    transform: rotate(var(--intro-turn));
+  }
+}
+
+@keyframes intro-logo {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+.intro-veil {
+  mask-image: radial-gradient(
+    circle farthest-corner at center,
+    transparent var(--intro-iris),
+    black calc(var(--intro-iris) + 30%)
+  );
+  animation: intro-iris 1.3s cubic-bezier(0.65, 0, 0.35, 1) 0.7s forwards;
+}
+
+.intro-wheel {
+  animation: intro-spin 2s cubic-bezier(0.33, 1, 0.68, 1) both;
 }
 
 .intro-logo {
-  animation: fade-in 0.25s ease 1.45s both;
+  animation: intro-logo 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+.intro-chrome {
+  animation: fade-in 0.5s ease 1.5s both;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -9,13 +9,11 @@ import { useLocalizedPath } from "../../model/use-localized-path";
 
 export interface NavCornerLogoProps {
   readonly visible: boolean;
-  readonly introPlaying?: boolean | undefined;
   readonly className?: string | undefined;
 }
 
 export function NavCornerLogo({
   visible,
-  introPlaying = false,
   className,
 }: NavCornerLogoProps): JSX.Element {
   const t = useT();
@@ -33,10 +31,7 @@ export function NavCornerLogo({
       )}
       style={{ marginTop: "env(safe-area-inset-top)" }}
     >
-      <span
-        id="corner-logo"
-        className={cn("block h-9 shrink-0", introPlaying && "intro-logo")}
-      >
+      <span className="block h-9 shrink-0">
         <span
           className={cn(
             "block h-full transition-all duration-500 ease-out",
