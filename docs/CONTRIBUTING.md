@@ -3,7 +3,7 @@
 
 <div align="center">
   <h6>
-    <a rel="noopener noreferrer" href="README.md">Readme</a>
+    <a rel="noopener noreferrer" href="../README.md">Readme</a>
     ·
     <a rel="noopener noreferrer" href="CODE_OF_CONDUCT.md">Code of Conduct</a>
     ·
@@ -11,9 +11,11 @@
     ·
     <a rel="noopener noreferrer" href="SUPPORT.md">Support</a>
     ·
+    <a rel="noopener noreferrer" href="ACCESSIBILITY.md">Accessibility</a>
+    ·
     <a rel="noopener noreferrer" href="RELEASING.md">Releasing</a>
     ·
-    <a rel="noopener noreferrer" href="LICENSE.md">License</a>
+    <a rel="noopener noreferrer" href="../LICENSE.md">License</a>
   </h6>
 </div>
 
@@ -118,7 +120,7 @@ to the repository, the changeset describes it to the users of an npm package.
 ## Development Guidelines
 
 - Use the existing TypeScript, React, pnpm and design patterns
-- Keep shared rendering logic out of `apps/web`
+- Keep shared rendering logic out of `../apps/web`
 - Import other packages through their public entry point, never from their
   internal paths
 - Prefer typed guards and existing domain types over type assertions
@@ -152,7 +154,7 @@ Every pull request runs these checks, and all of them must pass:
 ## Licensing
 
 By contributing, you agree that your contributions are licensed under the
-[MIT License](LICENSE.md).
+[MIT License](../LICENSE.md).
 
 #
 
