@@ -3,7 +3,7 @@
 
 <div align="center">
   <h6>
-    <a rel="noopener noreferrer" href="README.md">Readme</a>
+    <a rel="noopener noreferrer" href="../README.md">Readme</a>
     ·
     <a rel="noopener noreferrer" href="CODE_OF_CONDUCT.md">Code of Conduct</a>
     ·
@@ -11,9 +11,11 @@
     ·
     <a rel="noopener noreferrer" href="SUPPORT.md">Support</a>
     ·
+    <a rel="noopener noreferrer" href="ACCESSIBILITY.md">Accessibility</a>
+    ·
     <a rel="noopener noreferrer" href="RELEASING.md">Releasing</a>
     ·
-    <a rel="noopener noreferrer" href="LICENSE.md">License</a>
+    <a rel="noopener noreferrer" href="../LICENSE.md">License</a>
   </h6>
 </div>
 

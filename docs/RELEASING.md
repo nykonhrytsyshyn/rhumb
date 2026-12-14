@@ -3,7 +3,7 @@
 
 <div align="center">
   <h6>
-    <a rel="noopener noreferrer" href="README.md">Readme</a>
+    <a rel="noopener noreferrer" href="../README.md">Readme</a>
     ·
     <a rel="noopener noreferrer" href="CODE_OF_CONDUCT.md">Code of Conduct</a>
     ·
@@ -13,7 +13,9 @@
     ·
     <a rel="noopener noreferrer" href="SUPPORT.md">Support</a>
     ·
-    <a rel="noopener noreferrer" href="LICENSE.md">License</a>
+    <a rel="noopener noreferrer" href="ACCESSIBILITY.md">Accessibility</a>
+    ·
+    <a rel="noopener noreferrer" href="../LICENSE.md">License</a>
   </h6>
 </div>
 
@@ -34,9 +36,9 @@ The repository ships two different things, and they are versioned differently:
 
 | Concept                  | Description                                                                                                                                                                                                                                                       |
 |--------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Product version**      | Calendar version `YY.M.N`, e.g. `26.10.5`. Carried by the root and every **private** `package.json`; the git tag is the same string with a `v` prefix - see [Versioning](#versioning)                                                                             |
+| **Product version**      | Calendar version `YY.M.N`, e.g. `26.10.5`. Carried by the root and every **private** `../package.json`; the git tag is the same string with a `v` prefix - see [Versioning](#versioning)                                                                             |
 | **Package version**      | SemVer (`0.1.0`, `1.4.2`), one per public package, written by changesets. Tagged `<name>@<version>`, e.g. `@nykon/rhumb@0.1.0`, **after** it is on npm                                                                                                            |
-| **Changeset**            | A small file in `.changeset/` that names the public packages a change affects, the bump and one line of text - see [Changesets](#changesets). No changeset, no package release                                                                                    |
+| **Changeset**            | A small file in `../.changeset` that names the public packages a change affects, the bump and one line of text - see [Changesets](#changesets). No changeset, no package release                                                                                    |
 | **Release PR**           | A **draft** PR `release-candidate` -> `release`, labeled `Release` and `Automated`, maintained by `release-pr.yaml`. It is `dev`'s current HEAD plus one commit that sets the product version and consumes the pending changesets                                 |
 | **Readiness Gate**       | `release-readiness.yaml` fails the PR unless the product version is exactly the one that would be issued right now, and every package version is valid, forward-moving and has a changelog entry. CI, tests, build and CodeQL run against the PR as usual         |
 | **Confirmation**         | Marking the PR **Ready for review** and merging it (merge commit). This is the human decision to ship                                                                                                                                                             |
@@ -51,7 +53,7 @@ The repository ships two different things, and they are versioned differently:
 |----------------|---------------------------------------------|--------------------------------------------------|
 | Scheme         | CalVer `YY.M.N`                             | SemVer, per package                              |
 | Written by     | `release.ts bump` in the release PR         | `changeset version` in the release PR            |
-| Lives in       | root and **private** `package.json` files   | each public `package.json` + its `CHANGELOG.md`  |
+| Lives in       | root and **private** `../package.json` files   | each public `../package.json` + its `CHANGELOG.md`  |
 | Git tag        | `v26.11.4`, made when the release PR merges | `@nykon/rhumb@0.1.0`, made after the npm publish |
 | GitHub Release | `Rhumb v26.11.4`, **Latest**                | `@nykon/rhumb 0.1.0`, **not** Latest             |
 | Moves when     | every release                               | only when a changeset names the package          |
@@ -78,7 +80,7 @@ YY.M.N
 
 - The month and year are always taken in **UTC**.
 - The **latest known** version is the highest of: every `vYY.M.N` tag, and the
-  version in `package.json` on `release`. Tags and branch together mean a
+  version in `../package.json` on `release`. Tags and branch together mean a
   half-failed release (tag without merge, merge without tag) never gets its
   number reused. Tags that don't parse as `YY.M.N` are ignored - which is why
   the package tags (`@nykon/rhumb@0.1.0`) cannot disturb it.
@@ -155,7 +157,7 @@ flowchart TD
    Its body is a preview of the release notes (see
    [Release notes](#release-notes)). If `dev` and `release` have identical trees,
    there is nothing to release and the PR is closed.
-3. Review it. Look at the `package.json` and `CHANGELOG.md` diffs of the public
+3. Review it. Look at the `../package.json` and `CHANGELOG.md` diffs of the public
    packages: that is exactly what will go to npm. Any later change to the
    candidate (new commit on `dev`, new version) moves the PR **back to draft**
    and comments - so *Ready for review* always refers to what you looked at.
@@ -182,7 +184,7 @@ flowchart TD
   <h2 id="release-notes">Release notes</h2>
 </div>
 
-[`notes.ts`](.github/scripts/notes.ts) writes both the release PR body and the
+[`notes.ts`](../.github/scripts/notes.ts) writes both the release PR body and the
 draft GitHub Release, so what you review is what you publish:
 
 1. **One version table** - the site and every public package, previous and new.
@@ -197,7 +199,7 @@ draft GitHub Release, so what you review is what you publish:
 </div>
 
 A changeset says **which public package a change affects, by how much, and what
-to tell its users**. It is a Markdown file in [`.changeset/`](.changeset), made
+to tell its users**. It is a Markdown file in [`../.changeset`](../.changeset), made
 with [`@changesets/cli`](https://github.com/changesets/changesets) and committed
 together with the change:
 
@@ -218,7 +220,7 @@ Add the `gost` profile. The CLI picks it up through the bundled library.
 The release PR consumes the files: each named package gets its new version and a
 `CHANGELOG.md` entry, and the files are deleted. Changesets only ever touch the
 two public packages - the site and the private packages keep the calendar
-version and are excluded in [`.changeset/config.json`](.changeset/config.json).
+version and are excluded in [`../.changeset/config.json`](../.changeset/config.json).
 
 | Bump    | When                                                                                    |
 |---------|-----------------------------------------------------------------------------------------|
@@ -244,8 +246,8 @@ without touching the script).
 | The pull request changes...                          | Needed                                           |
 |------------------------------------------------------|--------------------------------------------------|
 | only docs, tests, the website, toolchain packages    | nothing                                          |
-| `packages/engine` (bundled into library **and** CLI) | a changeset naming **both** packages             |
-| `apps/cli` only                                      | a changeset naming `@nykon/rhumb-cli`            |
+| `../packages/engine` (bundled into library **and** CLI) | a changeset naming **both** packages             |
+| `../apps/cli` only                                      | a changeset naming `@nykon/rhumb-cli`            |
 | anything above, but no release is wanted             | `pnpm changeset --empty`                         |
 
 Dependabot is exempt: its updates ship with the next release. Add a changeset by
@@ -265,8 +267,8 @@ bundled into them at build time.
 
 | Package            | Where                            | What                                            |
 |--------------------|----------------------------------|-------------------------------------------------|
-| `@nykon/rhumb`     | [`packages/core`](packages/core) | The library: SVG and images from diagram source |
-| `@nykon/rhumb-cli` | [`apps/cli`](apps/cli)           | The `rhumb` command; bundles the library        |
+| `@nykon/rhumb`     | [`../packages/core`](../packages/core) | The library: SVG and images from diagram source |
+| `@nykon/rhumb-cli` | [`../apps/cli`](../apps/cli)           | The `rhumb` command; bundles the library        |
 
 `release-npm.yaml` runs when a GitHub Release is **published** (or by hand) and
 has three jobs, each with only the permissions it needs:
@@ -292,7 +294,7 @@ npm untouched (the run's summary says so).
 > [!NOTE]
 > The tarball is made by `pnpm pack`, not `npm pack`: only pnpm applies
 > `publishConfig` (here the `exports` that point at `dist`) to the packed
-> `package.json`. Publishing from the package directory with `npm publish`
+> `../package.json`. Publishing from the package directory with `npm publish`
 > would ship `exports` that point at `src/*.ts`.
 
 **Rehearsal.** *Actions -> Releasing: npm Publish -> Run workflow*, `tag` =
@@ -316,7 +318,7 @@ Before publishing the draft, verify the deployed editor manually:
   <h2 id="dependency-updates">Dependency updates</h2>
 </div>
 
-Dependabot runs **once a month** ([`dependabot.yaml`](.github/dependabot.yaml)).
+Dependabot runs **once a month** ([`dependabot.yaml`](../.github/dependabot.yaml)).
 
 | Pull request                                 | Merged by                         |
 |----------------------------------------------|-----------------------------------|
