@@ -9,12 +9,12 @@ import {
   IconWifiOff,
 } from "@tabler/icons-react";
 
+import { LandingSection } from "@widgets/landing-section";
+
 import { useT } from "@shared/i18n";
 import { Reveal } from "@shared/ui/reveal";
 
-import { SectionFrame } from "../section-frame";
-import { SectionHeader } from "../section-header";
-import { SectionTitle } from "../section-title";
+import { sectionNumber } from "../../config/sections";
 
 const ITEMS = [
   { id: "open", icon: IconBrandOpenSource },
@@ -29,13 +29,13 @@ export function PrinciplesSection(): JSX.Element {
   const t = useT();
 
   return (
-    <SectionFrame id="principles">
-      <SectionHeader
-        id="principles"
+    <LandingSection id="principles">
+      <LandingSection.Header
+        number={sectionNumber("principles")}
         label={t("site.principles.label")}
         meta={t("site.principles.meta")}
       />
-      <SectionTitle
+      <LandingSection.Title
         title={t("site.principles.title")}
         accent={t("site.principles.accent")}
         text={t("site.principles.text")}
@@ -71,6 +71,6 @@ export function PrinciplesSection(): JSX.Element {
           </Reveal>
         ))}
       </ul>
-    </SectionFrame>
+    </LandingSection>
   );
 }

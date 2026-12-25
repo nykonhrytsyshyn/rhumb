@@ -6,10 +6,10 @@ import { useRouterState } from "@tanstack/react-router";
 import { stripLanguagePrefix, useT } from "@shared/i18n";
 
 import { MENU_CARDS } from "../../../config/menu-cards";
-import { NavMenuBackdrop } from "./nav-menu-backdrop";
-import { NavMenuCard } from "./nav-menu-card";
-import { NavMenuControls } from "./nav-menu-controls";
-import { NavMenuSourceCard } from "./nav-menu-source-card";
+import { NavMenuBackdrop } from "./backdrop";
+import { NavMenuCard } from "./card";
+import { NavMenuControls } from "./controls";
+import { NavMenuSourceCard } from "./source-card";
 
 export interface NavMenuProps {
   readonly open: boolean;

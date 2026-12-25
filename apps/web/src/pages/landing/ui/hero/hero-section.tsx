@@ -2,6 +2,7 @@ import type { JSX } from "react";
 
 import { useT } from "@shared/i18n";
 import { cn } from "@shared/lib/cn";
+import { ThemedImage } from "@shared/ui/themed-image";
 
 import type { IntroKind } from "../../lib/intro";
 import { HeroActions } from "./hero-actions";
@@ -53,19 +54,13 @@ export function HeroSection({
               brief && "rise [--d:80ms]",
             )}
           >
-            <img
-              src="/assets/logo/logo-text-light.webp"
+            <ThemedImage
+              light="/assets/logo/logo-text-light.webp"
+              dark="/assets/logo/logo-text-dark.webp"
               alt={t("common.app.name")}
               width={1881}
               height={346}
-              className="h-auto w-full dark:hidden"
-            />
-            <img
-              src="/assets/logo/logo-text-dark.webp"
-              alt=""
-              width={1881}
-              height={346}
-              className="hidden h-auto w-full dark:block"
+              className="h-auto w-full"
             />
           </div>
         </div>

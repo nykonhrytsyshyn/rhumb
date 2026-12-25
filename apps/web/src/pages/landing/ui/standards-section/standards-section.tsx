@@ -1,17 +1,14 @@
 import type { JSX } from "react";
 
-import { IconArrowRight } from "@tabler/icons-react";
-import { Link } from "@tanstack/react-router";
-
 import { ProfileRegistry } from "@rhumb/profiles";
+
+import { LandingSection } from "@widgets/landing-section";
 
 import { useLocalizedPath, useT } from "@shared/i18n";
 import { Badge } from "@shared/ui/badge";
 import { Reveal } from "@shared/ui/reveal";
 
-import { SectionFrame } from "../section-frame";
-import { SectionHeader } from "../section-header";
-import { SectionTitle } from "../section-title";
+import { sectionNumber } from "../../config/sections";
 import { IsoBlueprint } from "./iso-blueprint";
 
 const ISO = ProfileRegistry.withBuiltins()
@@ -39,31 +36,24 @@ export function StandardsSection(): JSX.Element {
         ];
 
   return (
-    <SectionFrame id="standards">
-      <SectionHeader
-        id="standards"
+    <LandingSection id="standards">
+      <LandingSection.Header
+        number={sectionNumber("standards")}
         label={t("site.standards.label")}
         meta={t("site.standards.meta")}
       />
 
       <div className="grid lg:grid-cols-[1fr_1.1fr]">
         <div className="flex flex-col justify-between">
-          <SectionTitle
+          <LandingSection.Title
             title={t("site.standards.title")}
             accent={t("site.standards.accent")}
             text={t("site.standards.text")}
           />
 
-          <div className="px-6 py-5 md:px-10">
-            <Link
-              to={localize("/docs/standards/")}
-              className="inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.14em] uppercase hover:underline"
-            >
-              {t("site.standards.link")}
-
-              <IconArrowRight className="size-4" />
-            </Link>
-          </div>
+          <LandingSection.Link to={localize("/docs/standards/")}>
+            {t("site.standards.link")}
+          </LandingSection.Link>
         </div>
 
         {ISO === undefined ? null : (
@@ -110,6 +100,6 @@ export function StandardsSection(): JSX.Element {
           </Reveal>
         )}
       </div>
-    </SectionFrame>
+    </LandingSection>
   );
 }

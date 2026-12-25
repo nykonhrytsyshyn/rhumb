@@ -2,21 +2,20 @@ import type { JSX } from "react";
 
 import { IconArrowRight } from "@tabler/icons-react";
 
+import { LandingSection } from "@widgets/landing-section";
+
 import { useLocalizedPath, useT } from "@shared/i18n";
 import { FlowLines } from "@shared/ui/flow-lines";
 import { Reveal } from "@shared/ui/reveal";
 
-import { CtaLink } from "../cta-link";
-import { SectionFrame } from "../section-frame";
-import { SectionHeader } from "../section-header";
-import { SectionTitle } from "../section-title";
+import { sectionNumber } from "../../config/sections";
 
 export function StartSection(): JSX.Element {
   const t = useT();
   const localize = useLocalizedPath();
 
   return (
-    <SectionFrame id="start" last>
+    <LandingSection id="start" last>
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden"
@@ -24,14 +23,14 @@ export function StartSection(): JSX.Element {
         <FlowLines className="opacity-80" />
       </div>
 
-      <SectionHeader
-        id="start"
+      <LandingSection.Header
+        number={sectionNumber("start")}
         label={t("site.start.label")}
         meta={t("site.start.meta")}
       />
 
       <div className="relative">
-        <SectionTitle
+        <LandingSection.Title
           title={t("site.start.title")}
           accent={t("site.start.accent")}
           text={t("site.start.text")}
@@ -41,14 +40,16 @@ export function StartSection(): JSX.Element {
           delay={150}
           className="flex flex-wrap gap-3 px-6 pb-20 md:px-10"
         >
-          <CtaLink to={localize("/")} primary>
+          <LandingSection.Cta to={localize("/")} primary>
             {t("site.start.open")}
             <IconArrowRight className="size-4" />
-          </CtaLink>
+          </LandingSection.Cta>
 
-          <CtaLink to={localize("/docs/")}>{t("site.start.docs")}</CtaLink>
+          <LandingSection.Cta to={localize("/docs/")}>
+            {t("site.start.docs")}
+          </LandingSection.Cta>
         </Reveal>
       </div>
-    </SectionFrame>
+    </LandingSection>
   );
 }

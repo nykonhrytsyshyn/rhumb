@@ -1,11 +1,11 @@
 import type { JSX } from "react";
 
+import { LandingSection } from "@widgets/landing-section";
+
 import { useT } from "@shared/i18n";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@shared/ui/tabs";
 
-import { SectionFrame } from "../section-frame";
-import { SectionHeader } from "../section-header";
-import { SectionTitle } from "../section-title";
+import { sectionNumber } from "../../config/sections";
 
 const TABS = ["code", "config", "library", "docs"] as const;
 
@@ -13,9 +13,9 @@ export function EditorSection(): JSX.Element {
   const t = useT();
 
   return (
-    <SectionFrame id="editor">
-      <SectionHeader
-        id="editor"
+    <LandingSection id="editor">
+      <LandingSection.Header
+        number={sectionNumber("editor")}
         label={t("site.editor.label")}
         meta={t("site.editor.meta")}
       />
@@ -61,13 +61,13 @@ export function EditorSection(): JSX.Element {
         </Tabs>
 
         <div className="order-1 flex items-center lg:order-2">
-          <SectionTitle
+          <LandingSection.Title
             title={t("site.editor.title")}
             accent={t("site.editor.accent")}
             text={t("site.editor.text")}
           />
         </div>
       </div>
-    </SectionFrame>
+    </LandingSection>
   );
 }

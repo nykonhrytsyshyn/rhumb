@@ -1,15 +1,12 @@
 import type { JSX } from "react";
 
-import { IconArrowRight } from "@tabler/icons-react";
-import { Link } from "@tanstack/react-router";
+import { LandingSection } from "@widgets/landing-section";
 
 import { BLOCK_PREVIEWS, DOCS_BLOCK_ROWS } from "@shared/config/docs-rows";
 import { useLocalizedPath, useT } from "@shared/i18n";
 import { Reveal } from "@shared/ui/reveal";
 
-import { SectionFrame } from "../section-frame";
-import { SectionHeader } from "../section-header";
-import { SectionTitle } from "../section-title";
+import { sectionNumber } from "../../config/sections";
 import { BlockPreviewFigure } from "./block-preview-figure";
 
 export function BlocksSection(): JSX.Element {
@@ -17,13 +14,13 @@ export function BlocksSection(): JSX.Element {
   const localize = useLocalizedPath();
 
   return (
-    <SectionFrame id="blocks">
-      <SectionHeader
-        id="blocks"
+    <LandingSection id="blocks">
+      <LandingSection.Header
+        number={sectionNumber("blocks")}
         label={t("site.blocks.label")}
         meta={t("site.blocks.meta", { count: DOCS_BLOCK_ROWS.length })}
       />
-      <SectionTitle
+      <LandingSection.Title
         title={t("site.blocks.title")}
         accent={t("site.blocks.accent")}
         text={t("site.blocks.text")}
@@ -62,15 +59,9 @@ export function BlocksSection(): JSX.Element {
         })}
       </ul>
 
-      <div className="px-6 py-5 md:px-10">
-        <Link
-          to={localize("/docs/blocks/")}
-          className="inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.14em] uppercase hover:underline"
-        >
-          {t("site.blocks.link")}
-          <IconArrowRight className="size-4" />
-        </Link>
-      </div>
-    </SectionFrame>
+      <LandingSection.Link to={localize("/docs/blocks/")}>
+        {t("site.blocks.link")}
+      </LandingSection.Link>
+    </LandingSection>
   );
 }
