@@ -46,9 +46,7 @@ export function usePreviewFit(
       const height = element.clientHeight;
 
       setViewport((previous) =>
-        previous !== null &&
-        previous.width === width &&
-        previous.height === height
+        previous?.width === width && previous.height === height
           ? previous
           : { width, height },
       );

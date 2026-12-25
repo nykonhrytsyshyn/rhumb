@@ -1,7 +1,8 @@
+import interUrl from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
+import jetBrainsMonoUrl from "@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url";
+
 import type { EmbeddedFontFormat } from "@rhumb/export";
 
-import interUrl from "../../assets/fonts/Inter-Variable.woff2?url";
-import jetBrainsMonoUrl from "../../assets/fonts/JetBrains-Mono-Variable.woff2?url";
 import openGostAUrl from "../../assets/fonts/OpenGost-Type-A.woff2?url";
 import openGostBUrl from "../../assets/fonts/OpenGost-Type-B.woff2?url";
 

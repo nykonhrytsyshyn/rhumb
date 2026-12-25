@@ -21,3 +21,6 @@ overrides:
 
 allowBuilds:
   esbuild: true
+
+minimumReleaseAgeExclude:
+  - "@octalmesh/octal-titan@0.1.1"

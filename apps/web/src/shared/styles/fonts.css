@@ -1,30 +1,6 @@
 @import "tailwindcss";
 
 @font-face {
-  font-family: "Inter Variable";
-  src: url("../assets/fonts/Inter-Variable.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "JetBrains Mono Variable";
-  src: url("../assets/fonts/JetBrains-Mono-Variable.woff2") format("woff2");
-  font-weight: 100 800;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "OctalFont Titan Variable";
-  src: url("../assets/fonts/OctalFont-Titan-Variable.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
   font-family: "OpenGost Type A";
   src: url("../assets/fonts/OpenGost-Type-A.woff2") format("woff2");
   font-weight: 400;
@@ -47,6 +23,5 @@
   --font-mono:
     "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-brand:
-    "OctalFont Titan Variable", ui-monospace, SFMono-Regular, Consolas,
-    monospace;
+    "Octal Titan", ui-monospace, SFMono-Regular, Consolas, monospace;
 }
