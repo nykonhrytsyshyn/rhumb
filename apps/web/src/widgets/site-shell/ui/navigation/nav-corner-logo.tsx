@@ -2,10 +2,8 @@ import type { JSX } from "react";
 
 import { Link } from "@tanstack/react-router";
 
-import { useT } from "@shared/i18n";
+import { useLocalizedPath, useT } from "@shared/i18n";
 import { cn } from "@shared/lib/cn";
-
-import { useLocalizedPath } from "../../model/use-localized-path";
 
 export interface NavCornerLogoProps {
   readonly visible: boolean;

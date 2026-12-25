@@ -2,7 +2,7 @@ import type { ComponentProps, JSX } from "react";
 
 import { Link } from "@tanstack/react-router";
 
-import { useLocalizedPath } from "@widgets/site-shell";
+import { useLocalizedPath } from "@shared/i18n";
 
 const FILE = /\.[a-z0-9]+$/i;
 

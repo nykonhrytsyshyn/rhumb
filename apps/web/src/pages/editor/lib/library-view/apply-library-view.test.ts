@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { SavedDiagram } from "../../model/diagram/is-saved-diagram";
+import type { SavedDiagram } from "../../model/diagram/store";
 import {
   applyLibraryView,
   filterDiagrams,

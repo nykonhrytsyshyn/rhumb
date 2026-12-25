@@ -1,4 +1,4 @@
-import type { SavedDiagram } from "../../model/diagram/is-saved-diagram";
+import type { SavedDiagram } from "../../model/diagram/store";
 import { fromDayKey } from "./day-key";
 import type { LibraryView } from "./library-view";
 

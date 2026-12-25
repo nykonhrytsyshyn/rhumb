@@ -2,8 +2,7 @@ import type { JSX } from "react";
 
 import { Link } from "@tanstack/react-router";
 
-import { useLocalizedPath } from "@widgets/site-shell";
-
+import { useLocalizedPath } from "@shared/i18n";
 import { cn } from "@shared/lib/cn";
 
 import type { DocGroup } from "../lib/doc-entry";

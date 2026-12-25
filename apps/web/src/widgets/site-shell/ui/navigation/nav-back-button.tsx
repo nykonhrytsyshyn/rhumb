@@ -3,10 +3,8 @@ import type { JSX } from "react";
 import { IconArrowLeft } from "@tabler/icons-react";
 import { useCanGoBack, useRouter } from "@tanstack/react-router";
 
-import { useT } from "@shared/i18n";
+import { useLocalizedPath, useT } from "@shared/i18n";
 import { Button } from "@shared/ui/button";
-
-import { useLocalizedPath } from "../../model/use-localized-path";
 
 export interface NavBackButtonProps {
   readonly fallback: string;

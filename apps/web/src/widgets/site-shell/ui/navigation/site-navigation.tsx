@@ -2,10 +2,10 @@ import { type JSX, useCallback, useState } from "react";
 
 import { useCloseOnNavigate } from "../../model/use-close-on-navigate";
 import { useScrolledPast } from "../../model/use-scrolled-past";
+import { NavMenu } from "./menu";
 import { NavBackButton } from "./nav-back-button";
 import { NavBar } from "./nav-bar";
 import { NavCornerLogo } from "./nav-corner-logo";
-import { NavMenu } from "./nav-menu";
 import { NavMenuButton } from "./nav-menu-button";
 
 export interface SiteNavigationProps {

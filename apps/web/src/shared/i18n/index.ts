@@ -19,4 +19,10 @@ export {
   type Messages,
   type TranslationKey,
 } from "./locales";
-export { type TranslateFn, useI18n, useT } from "./react";
+export {
+  type TranslateFn,
+  useI18n,
+  useLocalizedPath,
+  useRouteLanguage,
+  useT,
+} from "./react";

@@ -17,10 +17,7 @@ import {
 } from "@shared/ui/code-block";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@shared/ui/tooltip";
 
-import {
-  DOCS_EXAMPLES,
-  type DocsExampleId,
-} from "../../../config/docs-examples";
+import { DOCS_EXAMPLES, type DocsExampleId } from "../../../config/docs";
 
 export interface DocsExampleProps {
   readonly id: DocsExampleId;

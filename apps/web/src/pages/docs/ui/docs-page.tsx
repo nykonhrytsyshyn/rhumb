@@ -2,13 +2,14 @@ import { type JSX, useMemo } from "react";
 
 import { Link, useParams } from "@tanstack/react-router";
 
+import { SiteShell } from "@widgets/site-shell";
+
 import {
-  SiteShell,
   useLocalizedPath,
   useRouteLanguage,
-} from "@widgets/site-shell";
-
-import { useT, withLanguagePrefix } from "@shared/i18n";
+  useT,
+  withLanguagePrefix,
+} from "@shared/i18n";
 import { usePageMeta } from "@shared/lib/use-page-meta";
 
 import { INDEX_SLUG, docPath, slugFromParams } from "../lib/doc-path";
