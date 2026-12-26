@@ -45,7 +45,7 @@ export function ExportDialogPreviewControls({
   const pinLabel = pin?.pinned ? labels.unpin : labels.pin;
 
   return (
-    <div className="absolute top-2 right-2 z-10 flex items-center gap-1 md:top-3 md:right-3">
+    <div className="absolute top-2 right-2 z-raised flex items-center gap-1 md:top-3 md:right-3">
       {pin === null ? null : (
         <Tooltip>
           <TooltipTrigger

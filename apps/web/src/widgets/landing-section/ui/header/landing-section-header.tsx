@@ -13,7 +13,7 @@ export function LandingSectionHeader({
   meta,
 }: LandingSectionHeaderProps): JSX.Element {
   return (
-    <div className="sticky top-0 z-30 flex items-center justify-between gap-4 border-b bg-background/80 px-6 py-3 font-mono text-[11px] tracking-[0.14em] uppercase backdrop-blur-md md:px-10">
+    <div className="sticky top-0 z-sticky flex items-center justify-between gap-4 border-b bg-background/80 px-6 py-3 font-mono text-[11px] tracking-[0.14em] uppercase backdrop-blur-md md:px-10">
       <span>
         <span className="text-muted-foreground">{number} / </span>
         {label}

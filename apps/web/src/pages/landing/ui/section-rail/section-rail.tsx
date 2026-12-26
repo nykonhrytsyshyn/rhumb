@@ -15,7 +15,7 @@ export function SectionRail(): JSX.Element {
   return (
     <nav
       aria-label="Sections"
-      className="pointer-events-none fixed top-1/2 right-6 z-10 hidden -translate-y-1/2 text-right 2xl:block"
+      className="pointer-events-none fixed top-1/2 right-6 z-rail hidden -translate-y-1/2 text-right 2xl:block"
     >
       <ul className="pointer-events-auto flex flex-col items-end gap-1.5">
         {LANDING_SECTIONS.map((section) => (

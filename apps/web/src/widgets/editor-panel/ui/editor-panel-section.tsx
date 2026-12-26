@@ -24,7 +24,7 @@ export function EditorPanelSection({
   return (
     <Collapsible
       defaultOpen={defaultOpen}
-      className="group/section z-40 border-t bg-background"
+      className="group/section z-top border-t bg-background"
     >
       <CollapsibleTrigger className="flex w-full items-center gap-2 p-5 text-sm font-medium [&_svg]:size-4">
         {icon}

@@ -84,8 +84,8 @@ export function ExportDialogPreview({
     <div
       ref={rootRef}
       className={cn(
-        "relative h-[min(16rem,40dvh)] shrink-0 overflow-hidden bg-card bg-drafting-grid max-md:border-b md:h-auto md:min-h-0 md:flex-1",
-        stuck && "max-md:sticky max-md:top-0 max-md:z-20",
+        "relative isolate h-[min(16rem,40dvh)] shrink-0 overflow-hidden bg-card bg-drafting-grid max-md:border-b md:h-auto md:min-h-0 md:flex-1",
+        stuck && "max-md:sticky max-md:top-0 max-md:z-top",
       )}
     >
       {ready && previewFit.ready ? (
@@ -119,14 +119,14 @@ export function ExportDialogPreview({
 
       <Badge
         variant="outline-secondary"
-        className="pointer-events-none absolute top-2 left-2 z-10 bg-background/40 backdrop-blur-xl md:top-3 md:left-3"
+        className="pointer-events-none absolute top-2 left-2 z-raised bg-background/40 backdrop-blur-xl md:top-3 md:left-3"
       >
         {format}
       </Badge>
 
       <Badge
         variant="outline-secondary"
-        className="pointer-events-none absolute bottom-2 left-2 z-10 bg-background/40 backdrop-blur-xl md:bottom-3 md:left-3"
+        className="pointer-events-none absolute bottom-2 left-2 z-raised bg-background/40 backdrop-blur-xl md:bottom-3 md:left-3"
       >
         {dimensions}
       </Badge>
@@ -135,7 +135,7 @@ export function ExportDialogPreview({
         <Badge
           variant="destructive"
           role="alert"
-          className="pointer-events-none absolute right-2 bottom-2 z-10 h-auto max-w-[60%] border-destructive/40 py-1 text-left whitespace-normal backdrop-blur-xl md:right-3 md:bottom-3"
+          className="pointer-events-none absolute right-2 bottom-2 z-raised h-auto max-w-[60%] border-destructive/40 py-1 text-left whitespace-normal backdrop-blur-xl md:right-3 md:bottom-3"
         >
           <IconAlertTriangle className="size-4 shrink-0" />
           {warning}

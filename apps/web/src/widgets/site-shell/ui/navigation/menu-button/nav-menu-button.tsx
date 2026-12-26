@@ -21,7 +21,7 @@ export function NavMenuButton({
       variant="outline-blurred"
       aria-label={t("site.nav.menu")}
       onClick={onToggle}
-      className="relative z-110 size-14 rounded-full"
+      className="relative z-top size-14 rounded-full"
     >
       <span
         key={open ? "x" : "menu"}

@@ -36,12 +36,12 @@ export function NavMenu({
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal container={host ?? undefined}>
         {/* Backdrop */}
-        <Dialog.Backdrop className="fixed inset-0 z-105 bg-background/60 backdrop-blur-md transition-opacity duration-300 data-ending-style:opacity-0 data-starting-style:opacity-0 max-sm:hidden">
+        <Dialog.Backdrop className="fixed inset-0 z-raised bg-background/60 backdrop-blur-md transition-opacity duration-300 data-ending-style:opacity-0 data-starting-style:opacity-0 max-sm:hidden">
           <NavMenuBackdrop />
         </Dialog.Backdrop>
 
         {/* Menu panel */}
-        <Dialog.Popup className="fixed inset-y-0 right-0 z-108 flex w-full flex-col overflow-y-auto border-x bg-background shadow-2xl transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none data-ending-style:translate-x-full data-starting-style:translate-x-full sm:w-2/3 lg:w-1/2">
+        <Dialog.Popup className="fixed inset-y-0 right-0 z-raised flex w-full flex-col overflow-y-auto border-x bg-background shadow-2xl transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none data-ending-style:translate-x-full data-starting-style:translate-x-full sm:w-2/3 lg:w-1/2">
           <Dialog.Title className="sr-only">{t("site.nav.menu")}</Dialog.Title>
 
           <div className="flex flex-1 flex-col pt-4 max-sm:pb-24 sm:pt-20">

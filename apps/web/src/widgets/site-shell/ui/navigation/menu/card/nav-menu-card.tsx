@@ -32,13 +32,13 @@ export function NavMenuCard({
       aria-current={active ? "page" : undefined}
       style={{ animationDelay: `${String(120 + index * 55)}ms` }}
       className={cn(
-        "group relative flex animate-in flex-col justify-between overflow-hidden bg-background p-5 transition-colors duration-300 fade-in-0 fill-mode-both slide-in-from-bottom-3 hover:bg-muted",
+        "group relative isolate flex animate-in flex-col justify-between overflow-hidden bg-background p-5 transition-colors duration-300 fade-in-0 fill-mode-both slide-in-from-bottom-3 hover:bg-muted",
         card.wide === true ? "col-span-2 aspect-2/1" : "aspect-square",
         card.primary === true &&
           "bg-foreground text-background hover:bg-foreground/90",
       )}
     >
-      <div className="relative z-20 flex items-start justify-between gap-3">
+      <div className="relative z-top flex items-start justify-between gap-3">
         <span className="text-[10px] tracking-[0.14em] uppercase opacity-60">
           {active && t("site.menu.here")}
         </span>
@@ -48,7 +48,7 @@ export function NavMenuCard({
 
       <NavMenuCardArt image={card.image} primary={card.primary === true} />
 
-      <div className="relative z-20 flex flex-col gap-1.5">
+      <div className="relative z-top flex flex-col gap-1.5">
         <h3 className="text-xl font-semibold tracking-tight">
           {t(card.title)}
         </h3>

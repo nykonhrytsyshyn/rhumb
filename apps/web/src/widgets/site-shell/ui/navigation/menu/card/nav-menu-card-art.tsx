@@ -16,7 +16,7 @@ export function NavMenuCardArt({
     <>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-4 bottom-[10%] z-0 flex items-center justify-end"
+        className="pointer-events-none absolute inset-x-0 top-4 bottom-[10%] z-base flex items-center justify-end"
       >
         <div className="aspect-square h-full translate-x-[15%] translate-y-[5%]">
           <img
@@ -31,12 +31,12 @@ export function NavMenuCardArt({
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-2/5 mask-[linear-gradient(to_bottom,transparent_0%,black_65%)] backdrop-blur-sm"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-raised h-2/5 mask-[linear-gradient(to_bottom,transparent_0%,black_65%)] backdrop-blur-sm"
       />
       <div
         aria-hidden="true"
         className={cn(
-          "pointer-events-none absolute inset-x-0 bottom-0 z-10 h-1/2 mask-[linear-gradient(to_bottom,transparent_0%,black_75%)] backdrop-blur-xl transition-colors duration-300",
+          "pointer-events-none absolute inset-x-0 bottom-0 z-raised h-1/2 mask-[linear-gradient(to_bottom,transparent_0%,black_75%)] backdrop-blur-xl transition-colors duration-300",
           primary
             ? "bg-foreground/30 group-hover:bg-foreground/35"
             : "bg-background/30 group-hover:bg-muted/35",

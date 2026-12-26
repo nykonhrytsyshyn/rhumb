@@ -24,7 +24,7 @@ export function NavCornerLogo({
       aria-label={t("site.nav.home")}
       tabIndex={visible ? 0 : -1}
       className={cn(
-        "fixed left-3 z-90 flex h-14 items-center pr-5 pl-3 max-sm:bottom-3 sm:top-4 sm:left-4",
+        "fixed left-3 z-chrome flex h-14 items-center pr-5 pl-3 max-sm:bottom-3 sm:top-4 sm:left-4",
         !visible && "pointer-events-none",
         className,
       )}

@@ -32,7 +32,9 @@ export function SiteNavigation({
   useCloseOnNavigate(close);
 
   return (
-    <div className={introPlaying ? "intro-chrome relative z-90" : "contents"}>
+    <div
+      className={introPlaying ? "intro-chrome relative z-chrome" : "contents"}
+    >
       <NavCornerLogo
         visible={logoVisible}
         className={back ? "max-sm:hidden" : undefined}
