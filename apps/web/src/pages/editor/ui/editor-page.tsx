@@ -1,6 +1,8 @@
-import { type JSX, useLayoutEffect } from "react";
+import { type JSX, useLayoutEffect, useState } from "react";
 
 import { useRouterState } from "@tanstack/react-router";
+
+import { EXPORT_FORMAT_LABELS } from "@rhumb/export";
 
 import { DiagramCanvas } from "@widgets/diagram-canvas";
 import { EditorPanel } from "@widgets/editor-panel";
@@ -8,13 +10,19 @@ import { EditorPanel } from "@widgets/editor-panel";
 import { LanguageSwitcher } from "@features/i18n";
 import { ThemeToggler } from "@features/theme";
 
+import { SHORTCUTS } from "@shared/config/shortcuts";
 import { useI18n } from "@shared/i18n";
+import { useHotkeys } from "@shared/lib/use-hotkeys";
 import { usePageMeta } from "@shared/lib/use-page-meta";
 
 import { useEditorAgentActions } from "../agent";
 import { EDITOR_TABS } from "../config/editor-tabs";
+import { isExportBlocked } from "../lib/is-export-blocked";
 import { useDeveloperMode } from "../model/use-developer-mode";
 import { useEditorPage } from "../model/use-editor-page";
+import { useExportActions } from "../model/use-export-actions";
+import { useExportDialog } from "../model/use-export-dialog";
+import { CanvasMenuItems } from "./canvas-menu-items";
 import { RepositoryButton } from "./diagram";
 import {
   ActionsSection,
@@ -24,6 +32,7 @@ import {
   LibraryTab,
   SamplesSection,
 } from "./panel";
+import { ShortcutsDialog } from "./shortcuts-dialog";
 
 export function EditorPage(): JSX.Element {
   const { t, language } = useI18n();
@@ -34,6 +43,51 @@ export function EditorPage(): JSX.Element {
   const developer = useDeveloperMode();
 
   useEditorAgentActions(page);
+
+  const exportActions = useExportActions(
+    page.source,
+    page.editor.active,
+    page.exportSettings.settings,
+    page.currentDiagramName,
+  );
+  const exportDialog = useExportDialog();
+  const [shortcutsOpen, setShortcutsOpen] = useState(false);
+
+  const busy = exportActions.busy !== null;
+  const exportBlocked = isExportBlocked(
+    page.editor.active,
+    busy,
+    page.rendered.size,
+    page.exportSettings.settings,
+  );
+
+  function togglePanel(): void {
+    page.setPanelOpen(!page.panelOpen);
+  }
+
+  useHotkeys([
+    { shortcut: SHORTCUTS.panel, run: togglePanel },
+    {
+      shortcut: SHORTCUTS.help,
+      run: () => {
+        setShortcutsOpen(true);
+      },
+    },
+    {
+      shortcut: SHORTCUTS.exportSettings,
+      run: () => {
+        exportDialog.onOpenChange(true);
+      },
+    },
+    {
+      shortcut: SHORTCUTS.download,
+      run: () => {
+        if (!exportBlocked) {
+          void exportActions.run("download");
+        }
+      },
+    },
+  ]);
 
   useLayoutEffect(() => {
     window.scrollTo(0, 0);
@@ -116,7 +170,8 @@ export function EditorPage(): JSX.Element {
 
             <ActionsSection
               model={page.exportSettings}
-              source={page.source}
+              actions={exportActions}
+              dialog={exportDialog}
               profile={page.editor.active}
               rendered={page.rendered}
               diagramName={page.currentDiagramName}
@@ -126,7 +181,26 @@ export function EditorPage(): JSX.Element {
       </EditorPanel>
 
       <DiagramCanvas state={page.rendered} fitKey={page.fitKey}>
-        <DiagramCanvas.Viewport />
+        <DiagramCanvas.Menu
+          items={
+            <CanvasMenuItems
+              actions={exportActions}
+              format={EXPORT_FORMAT_LABELS[page.exportSettings.settings.format]}
+              blocked={exportBlocked}
+              svgBlocked={busy}
+              panelOpen={page.panelOpen}
+              onPanelToggle={togglePanel}
+              onExportSettings={() => {
+                exportDialog.onOpenChange(true);
+              }}
+              onShortcuts={() => {
+                setShortcutsOpen(true);
+              }}
+            />
+          }
+        >
+          <DiagramCanvas.Viewport />
+        </DiagramCanvas.Menu>
         <DiagramCanvas.Empty />
 
         <DiagramCanvas.Slot position="top-left">
@@ -153,6 +227,8 @@ export function EditorPage(): JSX.Element {
           <RepositoryButton />
         </DiagramCanvas.Slot>
       </DiagramCanvas>
+
+      <ShortcutsDialog open={shortcutsOpen} onOpenChange={setShortcutsOpen} />
     </main>
   );
 }

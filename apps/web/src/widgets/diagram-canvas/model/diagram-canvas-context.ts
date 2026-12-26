@@ -5,6 +5,7 @@ import type { DiagramCanvasState } from "./diagram-canvas-state";
 
 export interface DiagramCanvasContextValue {
   readonly state: DiagramCanvasState;
+  readonly rootRef: RefObject<HTMLDivElement | null>;
   readonly transformRef: RefObject<ReactZoomPanPinchRef | null>;
   readonly grid: boolean;
   readonly fullscreen: boolean;

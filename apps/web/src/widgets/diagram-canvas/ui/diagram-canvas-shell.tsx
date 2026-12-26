@@ -1,6 +1,8 @@
 import { type JSX, type ReactNode, useMemo, useState } from "react";
 
+import { SHORTCUTS } from "@shared/config/shortcuts";
 import { cn } from "@shared/lib/cn";
+import { useHotkeys } from "@shared/lib/use-hotkeys";
 
 import {
   DiagramCanvasContext,
@@ -28,9 +30,23 @@ export function DiagramCanvasShell({
     fitKey,
   });
 
+  useHotkeys([
+    { shortcut: SHORTCUTS.fit, run: fit },
+    { shortcut: SHORTCUTS.zoomIn, run: zoomIn },
+    { shortcut: SHORTCUTS.zoomOut, run: zoomOut },
+    { shortcut: SHORTCUTS.fullscreen, run: toggleFullscreen },
+    {
+      shortcut: SHORTCUTS.grid,
+      run: () => {
+        setGrid((current) => !current);
+      },
+    },
+  ]);
+
   const value = useMemo(
     () => ({
       state,
+      rootRef,
       transformRef,
       grid,
       fullscreen,
@@ -44,6 +60,7 @@ export function DiagramCanvasShell({
     }),
     [
       state,
+      rootRef,
       transformRef,
       grid,
       fullscreen,

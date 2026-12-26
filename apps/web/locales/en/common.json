@@ -13,6 +13,14 @@
     "samples": "Sample diagrams",
     "actions": "Actions"
   },
+  "shortcuts": {
+    "title": "Keyboard shortcuts",
+    "close": "Close",
+    "canvas": "Canvas",
+    "card": "Focused saved diagram",
+    "open": "Open",
+    "download": "Download diagram"
+  },
   "panel": {
     "open": "Open panel",
     "close": "Close panel",

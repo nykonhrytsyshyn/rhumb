@@ -1,4 +1,4 @@
-import { type JSX, useState } from "react";
+import type { JSX } from "react";
 
 import {
   IconAdjustmentsHorizontal,
@@ -14,13 +14,13 @@ import {
 import {
   EXPORT_FORMATS,
   EXPORT_FORMAT_LABELS,
-  exceedsRasterLimit,
   exportDimensions,
 } from "@rhumb/export";
 import type { StandardProfile } from "@rhumb/profiles";
 
 import { EditorPanel } from "@widgets/editor-panel";
 
+import { SHORTCUTS } from "@shared/config/shortcuts";
 import { useT } from "@shared/i18n";
 import { Button } from "@shared/ui/button";
 import {
@@ -34,21 +34,22 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@shared/ui/dropdown-menu";
+import { ShortcutKeys } from "@shared/ui/shortcut-keys";
 import { Spinner } from "@shared/ui/spinner";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@shared/ui/tooltip";
 
-import {
-  defaultExportName,
-  formatExportTimestamp,
-} from "../../../lib/export-diagram";
+import { defaultExportName } from "../../../lib/export-diagram";
+import { isExportBlocked } from "../../../lib/is-export-blocked";
 import type { RenderState } from "../../../model/diagram";
-import { useExportActions } from "../../../model/use-export-actions";
+import type { ExportActions } from "../../../model/use-export-actions";
+import type { ExportDialogModel } from "../../../model/use-export-dialog";
 import type { ExportSettingsModel } from "../../../model/use-export-settings";
 import { ExportSettingsDialog } from "./export-settings-dialog";
 
 export interface ActionsSectionProps {
   readonly model: ExportSettingsModel;
-  readonly source: string;
+  readonly actions: ExportActions;
+  readonly dialog: ExportDialogModel;
   readonly profile: StandardProfile | undefined;
   readonly rendered: RenderState;
   readonly diagramName?: string | undefined;
@@ -56,32 +57,27 @@ export interface ActionsSectionProps {
 
 export function ActionsSection({
   model,
-  source,
+  actions,
+  dialog,
   profile,
   rendered,
   diagramName,
 }: ActionsSectionProps): JSX.Element {
   const t = useT();
-  const actions = useExportActions(
-    source,
-    profile,
-    model.settings,
-    diagramName,
-  );
-  const [dialogOpen, setDialogOpen] = useState(false);
-  const [timestamp, setTimestamp] = useState(() => formatExportTimestamp());
   const defaultFileName =
     diagramName !== undefined && diagramName.trim() !== ""
       ? defaultExportName(diagramName)
-      : timestamp;
+      : dialog.timestamp;
 
   const { settings } = model;
   const { size } = rendered;
   const format = EXPORT_FORMAT_LABELS[settings.format];
-  const blocked =
-    profile === undefined ||
-    actions.busy !== null ||
-    (size !== null && exceedsRasterLimit(size, settings));
+  const blocked = isExportBlocked(
+    profile,
+    actions.busy !== null,
+    size,
+    settings,
+  );
   const pixels = size === null ? null : exportDimensions(size, settings);
 
   return (
@@ -122,8 +118,7 @@ export function ActionsSection({
                   <Button
                     variant="ghost"
                     onClick={() => {
-                      setTimestamp(formatExportTimestamp());
-                      setDialogOpen(true);
+                      dialog.onOpenChange(true);
                     }}
                     aria-label={t("editor.export.open")}
                     size="bar-icon"
@@ -135,7 +130,10 @@ export function ActionsSection({
                 <IconAdjustmentsHorizontal className="shrink-0" />
               </TooltipTrigger>
 
-              <TooltipContent>{t("editor.export.open")}</TooltipContent>
+              <TooltipContent>
+                {t("editor.export.open")}
+                <ShortcutKeys shortcut={SHORTCUTS.exportSettings} />
+              </TooltipContent>
             </Tooltip>
 
             {/* Copy button */}
@@ -249,8 +247,8 @@ export function ActionsSection({
       </div>
 
       <ExportSettingsDialog
-        open={dialogOpen}
-        onOpenChange={setDialogOpen}
+        open={dialog.open}
+        onOpenChange={dialog.onOpenChange}
         model={model}
         actions={actions}
         profile={profile}

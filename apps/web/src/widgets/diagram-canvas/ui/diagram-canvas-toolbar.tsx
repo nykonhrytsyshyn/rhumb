@@ -8,8 +8,10 @@ import {
   IconZoomOut,
 } from "@tabler/icons-react";
 
+import { SHORTCUTS } from "@shared/config/shortcuts";
 import { useT } from "@shared/i18n";
 import { Button } from "@shared/ui/button";
+import { ShortcutKeys } from "@shared/ui/shortcut-keys";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@shared/ui/tooltip";
 
 import { useDiagramCanvas } from "../model";
@@ -20,16 +22,28 @@ export function DiagramCanvasToolbar(): JSX.Element {
     useDiagramCanvas();
 
   const items = [
-    { label: t("common.canvas.fit"), icon: <IconFocusCentered />, run: fit },
+    {
+      label: t("common.canvas.fit"),
+      icon: <IconFocusCentered />,
+      shortcut: SHORTCUTS.fit,
+      run: fit,
+    },
     {
       label: t("common.canvas.zoomOut"),
       icon: <IconZoomOut />,
+      shortcut: SHORTCUTS.zoomOut,
       run: zoomOut,
     },
-    { label: t("common.canvas.zoomIn"), icon: <IconZoomIn />, run: zoomIn },
+    {
+      label: t("common.canvas.zoomIn"),
+      icon: <IconZoomIn />,
+      shortcut: SHORTCUTS.zoomIn,
+      run: zoomIn,
+    },
     {
       label: t("common.canvas.fullscreen"),
       icon: fullscreen ? <IconMinimize /> : <IconMaximize />,
+      shortcut: SHORTCUTS.fullscreen,
       run: toggleFullscreen,
     },
   ];
@@ -51,7 +65,10 @@ export function DiagramCanvasToolbar(): JSX.Element {
             {item.icon}
           </TooltipTrigger>
 
-          <TooltipContent>{item.label}</TooltipContent>
+          <TooltipContent>
+            {item.label}
+            <ShortcutKeys shortcut={item.shortcut} />
+          </TooltipContent>
         </Tooltip>
       ))}
     </div>
