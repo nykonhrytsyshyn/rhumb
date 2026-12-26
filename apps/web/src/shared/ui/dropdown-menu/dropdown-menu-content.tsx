@@ -10,7 +10,8 @@ export type DropdownMenuContentProps = ComponentProps<
   Pick<
     MenuPrimitive.Positioner.Props,
     "align" | "alignOffset" | "side" | "sideOffset"
-  >;
+  > &
+  Pick<MenuPrimitive.Portal.Props, "container">;
 
 export function DropdownMenuContent({
   align = "start",
@@ -18,10 +19,11 @@ export function DropdownMenuContent({
   side = "bottom",
   sideOffset = 4,
   className,
+  container,
   ...props
 }: DropdownMenuContentProps): JSX.Element {
   return (
-    <MenuPrimitive.Portal>
+    <MenuPrimitive.Portal container={container}>
       <MenuPrimitive.Positioner
         className="isolate z-popup outline-none"
         align={align}
