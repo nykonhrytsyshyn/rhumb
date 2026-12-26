@@ -26,13 +26,15 @@ export function DiagramLibrarySelectionAction({
             <Button
               type="button"
               variant="outline"
-              size="icon-sm"
+              size="fill-icon"
+              placement="docked"
+              divider="left"
               aria-label={label}
               disabled={disabled}
               className={
                 destructive
-                  ? "h-full w-12 rounded-none border-0 border-l text-destructive hover:bg-destructive/10 hover:text-destructive dark:hover:bg-destructive/20"
-                  : "h-full w-12 rounded-none border-0 border-l"
+                  ? "text-destructive hover:bg-destructive/10 hover:text-destructive dark:hover:bg-destructive/20"
+                  : undefined
               }
               onClick={onClick}
             >

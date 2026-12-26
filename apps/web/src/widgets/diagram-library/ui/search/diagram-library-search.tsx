@@ -26,7 +26,8 @@ export function DiagramLibrarySearch({
           type="search"
           aria-label={t("editor.library.search")}
           placeholder={t("editor.library.search")}
-          className="h-12 rounded-none border-none bg-transparent pl-11 focus-visible:border-transparent focus-visible:bg-input/50 focus-visible:ring-0"
+          placement="docked"
+          className="h-12 pl-11"
           value={value}
           onChange={(event) => {
             onChange(event.target.value);

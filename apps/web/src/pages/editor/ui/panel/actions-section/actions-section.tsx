@@ -126,7 +126,9 @@ export function ActionsSection({
                       setDialogOpen(true);
                     }}
                     aria-label={t("editor.export.open")}
-                    className="size-12 shrink-0 rounded-none border-0 border-r border-border px-0"
+                    size="bar-icon"
+                    placement="docked"
+                    divider="right"
                   />
                 }
               >
@@ -143,7 +145,10 @@ export function ActionsSection({
               onClick={() => {
                 void actions.run("copy-image");
               }}
-              className="h-12 min-w-0 flex-1 overflow-hidden rounded-none border-0 border-r border-border px-3"
+              size="bar"
+              placement="docked"
+              divider="right"
+              className="min-w-0 flex-1 overflow-hidden"
             >
               {actions.copied === "copy-image" ? (
                 <IconCheck className="shrink-0" />
@@ -163,7 +168,9 @@ export function ActionsSection({
               onClick={() => {
                 void actions.run("download");
               }}
-              className="h-12 min-w-0 flex-1 overflow-hidden rounded-none border-0 px-3"
+              size="bar"
+              placement="docked"
+              className="min-w-0 flex-1 overflow-hidden"
             >
               {actions.busy === "download" ? (
                 <Spinner className="shrink-0" />
@@ -184,7 +191,10 @@ export function ActionsSection({
                       render={
                         <Button
                           aria-label={t("editor.export.formatMenu")}
-                          className="group size-12 shrink-0 rounded-none border-0 border-l border-primary/60 px-0"
+                          size="bar-icon"
+                          placement="docked"
+                          divider="left"
+                          className="group border-primary/60"
                         />
                       }
                     />

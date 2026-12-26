@@ -28,7 +28,8 @@ export function DiagramLibraryCardTitle({
         autoFocus
         aria-label={t("editor.library.renameLabel")}
         value={draftName}
-        className="h-full w-full rounded-none border-none bg-transparent px-2 text-xs focus-visible:border-transparent focus-visible:ring-0"
+        placement="docked"
+        className="h-full px-2 text-xs"
         onChange={(event) => {
           onDraftNameChange(event.target.value);
         }}

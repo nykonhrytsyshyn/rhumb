@@ -1,4 +1,5 @@
 export { Input } from "./input";
+export { inputVariants, type InputVariantsProps } from "./input.styles";
 
 export { InputGroup, type InputGroupProps } from "./input-group";
 export {

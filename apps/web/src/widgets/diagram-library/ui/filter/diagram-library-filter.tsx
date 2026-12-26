@@ -52,8 +52,10 @@ export function DiagramLibraryFilter({
               render={
                 <Button
                   variant="outline"
-                  size="icon-sm"
-                  className="relative h-full w-12 rounded-none border-0 border-l"
+                  size="fill-icon"
+                  placement="docked"
+                  divider="left"
+                  className="relative"
                   aria-label={label}
                 />
               }

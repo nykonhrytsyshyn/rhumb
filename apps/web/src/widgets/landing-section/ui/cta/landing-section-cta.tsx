@@ -4,9 +4,12 @@ import { Link } from "@tanstack/react-router";
 
 import { cn } from "@shared/lib/cn";
 import { isFilePath } from "@shared/lib/is-file-path";
-import { Button } from "@shared/ui/button";
+import { Button, type ButtonProps } from "@shared/ui/button";
 
-export interface LandingSectionCtaProps {
+export interface LandingSectionCtaProps extends Pick<
+  ButtonProps,
+  "placement" | "divider"
+> {
   readonly to: string;
   readonly children: ReactNode;
   readonly primary?: boolean;
@@ -20,10 +23,14 @@ export function LandingSectionCta({
   children,
   primary = false,
   className,
+  placement,
+  divider,
 }: LandingSectionCtaProps): JSX.Element {
   return (
     <Button
       size="xs"
+      placement={placement}
+      divider={divider}
       variant={primary ? "default" : "outline-blurred"}
       className={cn("h-12 p-0 tracking-[0.14em] uppercase", className)}
     >

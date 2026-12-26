@@ -3,7 +3,6 @@ import type { JSX } from "react";
 import { IconChecklist } from "@tabler/icons-react";
 
 import { useT } from "@shared/i18n";
-import { cn } from "@shared/lib/cn";
 import { Button } from "@shared/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@shared/ui/tooltip";
 
@@ -28,13 +27,11 @@ export function DiagramLibrarySelectToggle({
           <Button
             type="button"
             variant="outline"
-            size="icon-sm"
+            size="fill-icon"
+            placement="docked"
+            divider="left"
             aria-pressed={active}
             aria-label={label}
-            data-state={active ? "on" : "off"}
-            className={cn(
-              "h-full w-12 rounded-none border-0 border-l data-[state=on]:bg-muted",
-            )}
             onClick={() => {
               onActiveChange(!active);
             }}

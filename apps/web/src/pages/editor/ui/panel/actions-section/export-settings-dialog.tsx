@@ -293,7 +293,10 @@ export function ExportSettingsDialog({
           <Button
             variant="ghost"
             onClick={reset}
-            className="h-12 rounded-none border-r border-border px-5"
+            size="bar"
+            placement="docked"
+            divider="right"
+            className="px-5"
           >
             <IconRestore className="shrink-0" /> {t("editor.export.reset")}
           </Button>
@@ -320,7 +323,10 @@ export function ExportSettingsDialog({
                   variant="ghost"
                   onClick={reset}
                   aria-label={t("editor.export.reset")}
-                  className="h-12 w-12 shrink-0 rounded-none border-r border-border px-0 sm:hidden"
+                  size="bar-icon"
+                  placement="docked"
+                  divider="right"
+                  className="sm:hidden"
                 />
               }
             >
@@ -337,7 +343,9 @@ export function ExportSettingsDialog({
             onClick={() => {
               void actions.run(copyKind);
             }}
-            className="h-12 min-w-0 flex-1 overflow-hidden rounded-none border-border px-5 sm:flex-initial sm:border-l md:flex-1"
+            size="bar"
+            placement="docked"
+            className="min-w-0 flex-1 overflow-hidden border-border px-5 sm:flex-initial sm:border-l md:flex-1"
           >
             {copied ? (
               <IconCheck className="shrink-0" />
@@ -359,7 +367,9 @@ export function ExportSettingsDialog({
             onClick={() => {
               void actions.run("download");
             }}
-            className="h-12 min-w-0 overflow-hidden rounded-none border-0 px-6 max-sm:flex-1"
+            size="bar"
+            placement="docked"
+            className="min-w-0 overflow-hidden px-6 max-sm:flex-1"
           >
             {actions.busy === "download" ? (
               <Spinner className="shrink-0" />

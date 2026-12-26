@@ -31,14 +31,17 @@ export function AgentsSection(): JSX.Element {
           <div className="flex flex-col border-t max-lg:border-b sm:flex-row">
             <LandingSection.Cta
               to={localize("/docs/ai-agents/")}
-              className="rounded-none border-0 border-b border-border sm:flex-1 sm:border-r sm:border-b-0"
+              placement="docked"
+              divider="bottom"
+              className="sm:flex-1 sm:border-r sm:border-b-0"
             >
               {t("site.agents.docs")}
             </LandingSection.Cta>
 
             <LandingSection.Cta
               to="/llms.txt"
-              className="rounded-none border-0 sm:flex-1"
+              placement="docked"
+              className="sm:flex-1"
             >
               {t("site.agents.llms")}
             </LandingSection.Cta>

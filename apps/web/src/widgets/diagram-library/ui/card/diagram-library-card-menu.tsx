@@ -48,8 +48,10 @@ export function DiagramLibraryCardMenu({
         render={
           <Button
             variant="outline"
-            size="icon-sm"
-            className="h-full w-12 rounded-none border-0 border-l"
+            size="fill-icon"
+            placement="docked"
+            divider="left"
+
             aria-label={t("editor.library.actions", { name })}
           />
         }
