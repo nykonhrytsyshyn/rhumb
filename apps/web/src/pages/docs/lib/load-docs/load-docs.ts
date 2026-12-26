@@ -8,11 +8,11 @@ interface DocModule {
   readonly tableOfContents?: DocEntry["toc"];
 }
 
-const MODULES = import.meta.glob<DocModule>("/content/*/docs/*.md", {
+const MODULES = import.meta.glob<DocModule>("/locales/*/docs/*.md", {
   eager: true,
 });
 
-const PATH = /^\/content\/([^/]+)\/docs\/([^/]+)\.md$/;
+const PATH = /^\/locales\/([^/]+)\/docs\/([^/]+)\.md$/;
 
 function text(value: unknown, fallback: string): string {
   return typeof value === "string" ? value : fallback;

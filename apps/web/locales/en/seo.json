@@ -1,0 +1,17 @@
+{
+  "heading": "Rhumb: flowcharts by standard, drawn from text",
+  "lead": "Rhumb is a free, open-source online editor that turns Mermaid-like text into flowcharts and block diagrams drawn the way GOST 19.701-90 (ESPD) and ISO 5807 require.",
+  "featuresHeading": "What it does",
+  "features": [
+    "Every block of the standard: process, decision, input/output, preparation, predefined process, connector, document, storages, manual input, loop limits, parallel actions, transfer of control and comments.",
+    "Lines enter and leave blocks on the sides the standard asks for, with hops where lines cross.",
+    "Standards are editable profiles: copy GOST 19.701-90 or ISO 5807, change sizes, lines and fonts, import and export them as JSON.",
+    "Export SVG, PNG, JPEG or WebP with your colours, background and scale, or copy the picture to the clipboard.",
+    "A library of saved diagrams in your browser, with a before-and-after comparison when you update one. No account needed.",
+    "Works offline as an installable app, with light and dark themes, in English and Ukrainian.",
+    "Ready-made skills and prompts that teach AI assistants to write diagrams in Rhumb syntax."
+  ],
+  "docsLabel": "Syntax guide",
+  "sourceLabel": "Source code",
+  "noscript": "Rhumb needs JavaScript to draw diagrams."
+}

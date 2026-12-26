@@ -3,7 +3,7 @@ import {
   LOCALES_BY_LANGUAGE,
   type Messages,
   type TranslationKey,
-} from "../../locales";
+} from "../../messages";
 
 export type InterpolationParams = Readonly<Record<string, string | number>>;
 

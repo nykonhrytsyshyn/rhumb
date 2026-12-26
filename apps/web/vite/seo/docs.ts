@@ -64,7 +64,7 @@ export function readDocs(
   webRoot: string,
   language: SeoLanguage,
 ): readonly DocSource[] {
-  const dir = path.join(webRoot, "content", language, "docs");
+  const dir = path.join(webRoot, "locales", language, "docs");
 
   return readdirSync(dir)
     .filter((name) => name.endsWith(".md"))

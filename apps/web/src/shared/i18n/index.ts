@@ -18,7 +18,7 @@ export {
   LOCALES_BY_LANGUAGE,
   type Messages,
   type TranslationKey,
-} from "./locales";
+} from "./messages";
 export {
   type TranslateFn,
   useI18n,

@@ -101,7 +101,7 @@ export function overviewMarkdown(
     "",
     `- [${copy.docsLabel}](${site.origin}${docMarkdownPath(language, "index")})`,
     `- [llms.txt](${site.origin}/llms.txt)`,
-    `- [${SEO_COPY[language].path === "/" ? "Source code" : "Вихідний код"}](${site.repository})`,
+    `- [${copy.sourceLabel}](${site.repository})`,
   ];
 
   return `${lines.join("\n")}\n`;

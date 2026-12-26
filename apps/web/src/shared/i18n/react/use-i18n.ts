@@ -1,7 +1,7 @@
 import { useCallback, useSyncExternalStore } from "react";
 
 import type { Language } from "../constants";
-import type { TranslationKey } from "../locales";
+import type { TranslationKey } from "../messages";
 import { type InterpolationParams, languageStore, translate } from "../runtime";
 
 export type TranslateFn = (

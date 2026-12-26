@@ -60,7 +60,7 @@ describe("samples", () => {
 
   it("has a unique id and a title for every sample", async () => {
     const ids = SAMPLES.map((sample) => sample.id);
-    const titles = await import("@shared/i18n/locales/en/editor.json");
+    const titles = await import("@locales/en/editor.json");
 
     expect(new Set(ids).size).toBe(ids.length);
 

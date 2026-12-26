@@ -1,0 +1,13 @@
+flowchart TD
+  start(["Початок"]) --> read[/"Введення<br/>N (1..100)"/]
+  read --> fill{{"Для i = 0 до N - 1"}}
+  fill --> item[/"Введення<br/>a[i]"/]
+  item --> fill
+  fill --> init["сума = 0"]
+  init --> walk{{"Для p = a до a + N - 1"}}
+  walk --> even{"(p - a) парне<br/>і *p парне"}
+  even -->|Так| add["сума = сума + *p"]
+  even -->|Ні| walk
+  add --> walk
+  walk --> out[/"Виведення<br/>сума"/]
+  out --> stop(["Кінець"])

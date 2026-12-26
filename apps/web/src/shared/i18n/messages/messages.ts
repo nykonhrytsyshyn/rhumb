@@ -1,14 +1,15 @@
+import enCommon from "@locales/en/common.json";
+import enDocs from "@locales/en/docs.json";
+import enEditor from "@locales/en/editor.json";
+import enErrors from "@locales/en/errors.json";
+import enSite from "@locales/en/site.json";
+import ukCommon from "@locales/uk/common.json";
+import ukDocs from "@locales/uk/docs.json";
+import ukEditor from "@locales/uk/editor.json";
+import ukErrors from "@locales/uk/errors.json";
+import ukSite from "@locales/uk/site.json";
+
 import type { Language } from "../constants";
-import enCommon from "./en/common.json";
-import enDocs from "./en/docs.json";
-import enEditor from "./en/editor.json";
-import enErrors from "./en/errors.json";
-import enSite from "./en/site.json";
-import ukCommon from "./uk/common.json";
-import ukDocs from "./uk/docs.json";
-import ukEditor from "./uk/editor.json";
-import ukErrors from "./uk/errors.json";
-import ukSite from "./uk/site.json";
 
 export interface Messages {
   readonly common: typeof enCommon;

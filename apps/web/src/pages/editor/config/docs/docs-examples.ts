@@ -1,3 +1,6 @@
+import en from "@locales/en/docs-examples.json";
+import uk from "@locales/uk/docs-examples.json";
+
 import type { Language } from "@shared/i18n";
 
 interface Words {
@@ -17,40 +20,7 @@ interface Words {
   readonly note: string;
 }
 
-const WORDS: Readonly<Record<Language, Words>> = {
-  en: {
-    start: "Start",
-    end: "End",
-    yes: "Yes",
-    no: "No",
-    input: "Input",
-    output: "Output",
-    keyboard: "Keyboard",
-    orders: "Orders",
-    reports: "Reports",
-    step: "Step",
-    part: "Check",
-    ok: "Valid",
-    fix: "Correct",
-    note: "Runs once",
-  },
-  uk: {
-    start: "Початок",
-    end: "Кінець",
-    yes: "Так",
-    no: "Ні",
-    input: "Введення",
-    output: "Виведення",
-    keyboard: "Клавіатура",
-    orders: "Замовлення",
-    reports: "Звіти",
-    step: "Крок",
-    part: "Перевірка",
-    ok: "Коректно",
-    fix: "Виправлення",
-    note: "Виконується раз",
-  },
-};
+const WORDS: Readonly<Record<Language, Words>> = { en, uk };
 
 function example(
   build: (words: Words) => string,
