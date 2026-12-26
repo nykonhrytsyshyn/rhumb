@@ -24,6 +24,7 @@ export function DiagramCanvasViewport(): JSX.Element {
       centerOnInit
       doubleClick={{ mode: "reset" }}
       wheel={{ step: SCALE_STEP }}
+      panning={{ allowRightClickPan: false }}
     >
       <TransformComponent
         wrapperClass="cursor-grab active:cursor-grabbing !w-full !h-full"

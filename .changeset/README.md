@@ -5,9 +5,9 @@
   <h6>
     <a rel="noopener noreferrer" href="../README.md">Readme</a>
     ·
-    <a rel="noopener noreferrer" href="../RELEASING.md">Releasing</a>
+    <a rel="noopener noreferrer" href="../docs/RELEASING.md">Releasing</a>
     ·
-    <a rel="noopener noreferrer" href="../CONTRIBUTING.md">Contributing</a>
+    <a rel="noopener noreferrer" href="../docs/CONTRIBUTING.md">Contributing</a>
     ·
     <a rel="noopener noreferrer" href="https://changesets.dev">Changesets Docs</a>
   </h6>

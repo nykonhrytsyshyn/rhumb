@@ -1,0 +1,16 @@
+{
+  "start": "Start",
+  "end": "End",
+  "yes": "Yes",
+  "no": "No",
+  "input": "Input",
+  "output": "Output",
+  "keyboard": "Keyboard",
+  "orders": "Orders",
+  "reports": "Reports",
+  "step": "Step",
+  "part": "Check",
+  "ok": "Valid",
+  "fix": "Correct",
+  "note": "Runs once"
+}

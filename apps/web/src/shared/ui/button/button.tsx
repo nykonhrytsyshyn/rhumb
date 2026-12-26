@@ -14,12 +14,16 @@ export function Button({
   className,
   variant = "default",
   size = "default",
+  placement = "floating",
+  divider = "none",
   ...props
 }: ButtonProps): JSX.Element {
   return (
     <ButtonPrimitive
       data-slot="button"
-      className={cn(buttonVariants({ variant, size, className }))}
+      className={cn(
+        buttonVariants({ variant, size, placement, divider, className }),
+      )}
       {...props}
     />
   );

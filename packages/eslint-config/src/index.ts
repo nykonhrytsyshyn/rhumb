@@ -29,6 +29,12 @@ const COVERED_BY_TYPESCRIPT = {
   "no-unused-labels": "off",
 } as const;
 
+/** A Tailwind class such as `z-10`, `-z-1` or `z-[5]`, variants included. */
+const NUMERIC_Z = String.raw`/(^|[\s:!])-?z-(\d|\[)/`;
+
+const Z_MESSAGE =
+  "Use a named layer such as `z-raised`; see apps/web/src/shared/config/z-layers.";
+
 /**
  * ESLint configuration shared by the whole workspace.
  *
@@ -104,6 +110,14 @@ export function rhumbConfig({ tsconfigRootDir }: RhumbEslintOptions) {
           {
             selector: "TSModuleDeclaration[kind='namespace']",
             message: "Namespaces are not allowed; use modules.",
+          },
+          {
+            selector: `Literal[value=${NUMERIC_Z}]`,
+            message: Z_MESSAGE,
+          },
+          {
+            selector: `TemplateElement[value.raw=${NUMERIC_Z}]`,
+            message: Z_MESSAGE,
           },
         ],
       },

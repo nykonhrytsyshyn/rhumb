@@ -8,8 +8,9 @@
       "@widgets/*": ["./src/widgets/*"],
       "@features/*": ["./src/features/*"],
       "@entities/*": ["./src/entities/*"],
-      "@shared/*": ["./src/shared/*"]
+      "@shared/*": ["./src/shared/*"],
+      "@locales/*": ["./locales/*"]
     }
   },
-  "include": ["src", "vite", "edge", "scripts", "*.config.ts"]
+  "include": ["src", "locales", "vite", "edge", "scripts", "*.config.ts"]
 }

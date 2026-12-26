@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+@plugin "../config/z-layers/z-layers.plugin.ts";
+
 @custom-variant dark (&:where(.dark, .dark *));
 @custom-variant moz (@supports (-moz-appearance: none));
 

@@ -33,7 +33,7 @@ export function EditorPanelShell({
         ref={panelRef}
         data-open={open}
         className={cn(
-          "z-30 flex shrink-0 flex-col overflow-hidden bg-background",
+          "z-sheet flex shrink-0 flex-col overflow-hidden bg-background",
 
           // Mobile: fixed height, reveal the panel by translating it.
           "absolute inset-x-0 bottom-0 h-[72%] border-t",

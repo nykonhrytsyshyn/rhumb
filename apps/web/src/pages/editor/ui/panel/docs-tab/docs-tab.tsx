@@ -8,7 +8,7 @@ import { cn } from "@shared/lib/cn";
 import { Accordion } from "@shared/ui/accordion";
 import { ButtonGroup, buttonVariants } from "@shared/ui/button";
 
-import { DOCS_SECTIONS } from "../../../config/docs-sections";
+import { DOCS_SECTIONS } from "../../../config/docs";
 import { useScrollMemory } from "../../../lib/use-scroll-memory";
 import { useDocsState } from "../../../model/use-docs-state";
 import { DocsSectionView } from "./docs-section";

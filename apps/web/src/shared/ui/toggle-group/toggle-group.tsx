@@ -15,7 +15,7 @@ export function ToggleGroup<Value extends string = string>({
     <ToggleGroupPrimitive
       data-slot="toggle-group"
       className={cn(
-        "flex w-fit items-stretch divide-x divide-border overflow-hidden rounded-4xl border bg-background/10",
+        "isolate flex w-fit items-stretch divide-x divide-border overflow-hidden rounded-4xl border bg-background/10",
         className,
       )}
       {...props}

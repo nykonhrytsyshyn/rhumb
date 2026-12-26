@@ -1,6 +1,6 @@
 {
   "name": "@rhumb/engine",
-  "version": "26.12.6",
+  "version": "26.12.7",
   "private": true,
   "type": "module",
   "exports": {
@@ -20,6 +20,6 @@
     "@rhumb/layout-elk": "workspace:*",
     "@rhumb/tsconfig": "workspace:*",
     "elkjs": "^0.12.2",
-    "vite": "^8.4.2"
+    "vite": "^8.4.6"
   }
 }

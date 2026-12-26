@@ -1,4 +1,4 @@
-import { type JSX, useState } from "react";
+import type { JSX } from "react";
 
 import {
   IconAdjustmentsHorizontal,
@@ -14,13 +14,13 @@ import {
 import {
   EXPORT_FORMATS,
   EXPORT_FORMAT_LABELS,
-  exceedsRasterLimit,
   exportDimensions,
 } from "@rhumb/export";
 import type { StandardProfile } from "@rhumb/profiles";
 
 import { EditorPanel } from "@widgets/editor-panel";
 
+import { SHORTCUTS } from "@shared/config/shortcuts";
 import { useT } from "@shared/i18n";
 import { Button } from "@shared/ui/button";
 import {
@@ -34,21 +34,22 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@shared/ui/dropdown-menu";
+import { ShortcutKeys } from "@shared/ui/shortcut-keys";
 import { Spinner } from "@shared/ui/spinner";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@shared/ui/tooltip";
 
-import {
-  defaultExportName,
-  formatExportTimestamp,
-} from "../../../lib/export-diagram";
+import { defaultExportName } from "../../../lib/export-diagram";
+import { isExportBlocked } from "../../../lib/is-export-blocked";
 import type { RenderState } from "../../../model/diagram";
-import { useExportActions } from "../../../model/use-export-actions";
+import type { ExportActions } from "../../../model/use-export-actions";
+import type { ExportDialogModel } from "../../../model/use-export-dialog";
 import type { ExportSettingsModel } from "../../../model/use-export-settings";
 import { ExportSettingsDialog } from "./export-settings-dialog";
 
 export interface ActionsSectionProps {
   readonly model: ExportSettingsModel;
-  readonly source: string;
+  readonly actions: ExportActions;
+  readonly dialog: ExportDialogModel;
   readonly profile: StandardProfile | undefined;
   readonly rendered: RenderState;
   readonly diagramName?: string | undefined;
@@ -56,32 +57,27 @@ export interface ActionsSectionProps {
 
 export function ActionsSection({
   model,
-  source,
+  actions,
+  dialog,
   profile,
   rendered,
   diagramName,
 }: ActionsSectionProps): JSX.Element {
   const t = useT();
-  const actions = useExportActions(
-    source,
-    profile,
-    model.settings,
-    diagramName,
-  );
-  const [dialogOpen, setDialogOpen] = useState(false);
-  const [timestamp, setTimestamp] = useState(() => formatExportTimestamp());
   const defaultFileName =
     diagramName !== undefined && diagramName.trim() !== ""
       ? defaultExportName(diagramName)
-      : timestamp;
+      : dialog.timestamp;
 
   const { settings } = model;
   const { size } = rendered;
   const format = EXPORT_FORMAT_LABELS[settings.format];
-  const blocked =
-    profile === undefined ||
-    actions.busy !== null ||
-    (size !== null && exceedsRasterLimit(size, settings));
+  const blocked = isExportBlocked(
+    profile,
+    actions.busy !== null,
+    size,
+    settings,
+  );
   const pixels = size === null ? null : exportDimensions(size, settings);
 
   return (
@@ -122,18 +118,22 @@ export function ActionsSection({
                   <Button
                     variant="ghost"
                     onClick={() => {
-                      setTimestamp(formatExportTimestamp());
-                      setDialogOpen(true);
+                      dialog.onOpenChange(true);
                     }}
                     aria-label={t("editor.export.open")}
-                    className="size-12 shrink-0 rounded-none border-0 border-r border-border px-0"
+                    size="bar-icon"
+                    placement="docked"
+                    divider="right"
                   />
                 }
               >
                 <IconAdjustmentsHorizontal className="shrink-0" />
               </TooltipTrigger>
 
-              <TooltipContent>{t("editor.export.open")}</TooltipContent>
+              <TooltipContent>
+                {t("editor.export.open")}
+                <ShortcutKeys shortcut={SHORTCUTS.exportSettings} />
+              </TooltipContent>
             </Tooltip>
 
             {/* Copy button */}
@@ -143,7 +143,10 @@ export function ActionsSection({
               onClick={() => {
                 void actions.run("copy-image");
               }}
-              className="h-12 min-w-0 flex-1 overflow-hidden rounded-none border-0 border-r border-border px-3"
+              size="bar"
+              placement="docked"
+              divider="right"
+              className="min-w-0 flex-1 overflow-hidden"
             >
               {actions.copied === "copy-image" ? (
                 <IconCheck className="shrink-0" />
@@ -163,7 +166,9 @@ export function ActionsSection({
               onClick={() => {
                 void actions.run("download");
               }}
-              className="h-12 min-w-0 flex-1 overflow-hidden rounded-none border-0 px-3"
+              size="bar"
+              placement="docked"
+              className="min-w-0 flex-1 overflow-hidden"
             >
               {actions.busy === "download" ? (
                 <Spinner className="shrink-0" />
@@ -184,7 +189,10 @@ export function ActionsSection({
                       render={
                         <Button
                           aria-label={t("editor.export.formatMenu")}
-                          className="group size-12 shrink-0 rounded-none border-0 border-l border-primary/60 px-0"
+                          size="bar-icon"
+                          placement="docked"
+                          divider="left"
+                          className="group border-primary/60"
                         />
                       }
                     />
@@ -239,8 +247,8 @@ export function ActionsSection({
       </div>
 
       <ExportSettingsDialog
-        open={dialogOpen}
-        onOpenChange={setDialogOpen}
+        open={dialog.open}
+        onOpenChange={dialog.onOpenChange}
         model={model}
         actions={actions}
         profile={profile}

@@ -1,20 +1,17 @@
 import type { JSX } from "react";
 
-import { ExportDialogBody } from "./export-dialog-body";
-import { ExportDialogChoice } from "./export-dialog-choice";
-import { ExportDialogColor } from "./export-dialog-color";
-import { ExportDialogFooter } from "./export-dialog-footer";
-import { ExportDialogName } from "./export-dialog-name";
-import { ExportDialogPresets } from "./export-dialog-presets";
-import { ExportDialogPreview } from "./export-dialog-preview";
-import { ExportDialogSection } from "./export-dialog-section";
-import { ExportDialogSettings } from "./export-dialog-settings";
-import {
-  ExportDialogShell,
-  type ExportDialogShellProps,
-} from "./export-dialog-shell";
-import { ExportDialogSlider } from "./export-dialog-slider";
-import { ExportDialogSwitch } from "./export-dialog-switch";
+import { ExportDialogBody } from "./body";
+import { ExportDialogChoice } from "./choice";
+import { ExportDialogColor } from "./color";
+import { ExportDialogFooter } from "./footer";
+import { ExportDialogName } from "./name";
+import { ExportDialogPresets } from "./presets";
+import { ExportDialogPreview } from "./preview";
+import { ExportDialogSection } from "./section";
+import { ExportDialogSettings } from "./settings";
+import { ExportDialogShell, type ExportDialogShellProps } from "./shell";
+import { ExportDialogSlider } from "./slider";
+import { ExportDialogSwitch } from "./switch";
 
 interface ExportDialogComponent {
   (props: ExportDialogShellProps): JSX.Element;

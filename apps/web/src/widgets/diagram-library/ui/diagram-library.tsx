@@ -1,26 +1,23 @@
 import type { JSX } from "react";
 
-import { DiagramLibraryBulkDeleteDialog } from "./diagram-library-bulk-delete-dialog";
-import { DiagramLibraryCard } from "./diagram-library-card";
-import { DiagramLibraryCompare } from "./diagram-library-compare";
-import { DiagramLibraryEmpty } from "./diagram-library-empty";
-import { DiagramLibraryError } from "./diagram-library-error";
-import { DiagramLibraryFilter } from "./diagram-library-filter";
-import { DiagramLibraryGrid } from "./diagram-library-grid";
-import { DiagramLibraryLoading } from "./diagram-library-loading";
-import { DiagramLibraryNoMatches } from "./diagram-library-no-matches";
-import { DiagramLibraryPagination } from "./diagram-library-pagination";
-import { DiagramLibrarySaveForm } from "./diagram-library-save-form";
-import { DiagramLibrarySearch } from "./diagram-library-search";
-import { DiagramLibrarySelectToggle } from "./diagram-library-select-toggle";
-import { DiagramLibrarySelectionAction } from "./diagram-library-selection-action";
-import { DiagramLibrarySelectionBar } from "./diagram-library-selection-bar";
-import {
-  DiagramLibraryShell,
-  type DiagramLibraryShellProps,
-} from "./diagram-library-shell";
-import { DiagramLibraryUpdateChanges } from "./diagram-library-update-changes";
-import { DiagramLibraryUpdateDialog } from "./diagram-library-update-dialog";
+import { DiagramLibraryBulkDeleteDialog } from "./bulk-delete-dialog";
+import { DiagramLibraryCard } from "./card";
+import { DiagramLibraryCompare } from "./compare";
+import { DiagramLibraryEmpty } from "./empty";
+import { DiagramLibraryError } from "./error";
+import { DiagramLibraryFilter } from "./filter";
+import { DiagramLibraryGrid } from "./grid";
+import { DiagramLibraryLoading } from "./loading";
+import { DiagramLibraryNoMatches } from "./no-matches";
+import { DiagramLibraryPagination } from "./pagination";
+import { DiagramLibrarySaveForm } from "./save-form";
+import { DiagramLibrarySearch } from "./search";
+import { DiagramLibrarySelectToggle } from "./select-toggle";
+import { DiagramLibrarySelectionAction } from "./selection-bar";
+import { DiagramLibrarySelectionBar } from "./selection-bar";
+import { DiagramLibraryShell, type DiagramLibraryShellProps } from "./shell";
+import { DiagramLibraryUpdateChanges } from "./update-dialog";
+import { DiagramLibraryUpdateDialog } from "./update-dialog";
 
 interface DiagramLibraryComponent {
   (props: DiagramLibraryShellProps): JSX.Element;

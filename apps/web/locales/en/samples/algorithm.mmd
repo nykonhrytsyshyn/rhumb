@@ -1,0 +1,13 @@
+flowchart TD
+  start(["Start"]) --> read[/"Input<br/>N (1..100)"/]
+  read --> fill{{"From i = 0 to N - 1"}}
+  fill --> item[/"Input<br/>a[i]"/]
+  item --> fill
+  fill --> init["sum = 0"]
+  init --> walk{{"From p = a to a + N - 1"}}
+  walk --> even{"(p - a) is even<br/>and *p is even"}
+  even -->|Yes| add["sum = sum + *p"]
+  even -->|No| walk
+  add --> walk
+  walk --> out[/"Output<br/>sum"/]
+  out --> stop(["Stop"])

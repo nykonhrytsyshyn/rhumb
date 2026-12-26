@@ -1,8 +1,8 @@
-export { profileCatalog, type ProfileCatalog } from "./profile-catalog";
+export { profileCatalog, type ProfileCatalog } from "./catalog";
 
-export { MAX_TITLE_LENGTH, type TitleIssue } from "./check-title";
+export { MAX_TITLE_LENGTH, type TitleIssue } from "./catalog";
 
-export type { ProfileSnapshot } from "./profile-snapshot";
+export type { ProfileSnapshot } from "./catalog";
 
 export {
   PROFILE_KEY,

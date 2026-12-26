@@ -5,8 +5,10 @@ import {
   IconLayoutSidebarLeftExpand,
 } from "@tabler/icons-react";
 
+import { SHORTCUTS } from "@shared/config/shortcuts";
 import { useT } from "@shared/i18n";
 import { Button } from "@shared/ui/button";
+import { ShortcutKeys } from "@shared/ui/shortcut-keys";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@shared/ui/tooltip";
 
 export interface EditorPanelToggleProps {
@@ -43,7 +45,10 @@ export function EditorPanelToggle({
         )}
       </TooltipTrigger>
 
-      <TooltipContent side="right">{label}</TooltipContent>
+      <TooltipContent side="right">
+        {label}
+        <ShortcutKeys shortcut={SHORTCUTS.panel} />
+      </TooltipContent>
     </Tooltip>
   );
 }

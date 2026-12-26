@@ -22,11 +22,8 @@ export function PaginationLink({
       type={type}
       variant="ghost"
       size={size}
-      className={cn(
-        "rounded-none",
-        isActive && "bg-muted dark:bg-muted/50",
-        className,
-      )}
+      placement="docked"
+      className={cn(isActive && "bg-muted dark:bg-muted/50", className)}
       {...props}
     />
   );

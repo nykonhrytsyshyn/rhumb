@@ -4,7 +4,7 @@ import { AgentKitList } from "@features/agent-kit";
 
 import { useT } from "@shared/i18n";
 
-import type { DocsItem } from "../../../config/docs-sections";
+import type { DocsItem } from "../../../config/docs";
 import { DocsCallout } from "./docs-callout";
 import { DocsExample } from "./docs-example";
 import { DocsProblems } from "./docs-problems";

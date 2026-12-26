@@ -7,7 +7,7 @@ import {
   AccordionTrigger,
 } from "@shared/ui/accordion";
 
-import type { DocsSection } from "../../../config/docs-sections";
+import type { DocsSection } from "../../../config/docs";
 import { DocsItemView } from "./docs-item";
 
 export interface DocsSectionViewProps {

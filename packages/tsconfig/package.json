@@ -1,6 +1,6 @@
 {
   "name": "@rhumb/tsconfig",
-  "version": "26.12.6",
+  "version": "26.12.7",
   "private": true,
   "type": "module",
   "exports": {
@@ -10,7 +10,7 @@
     "./react.json": "./react.json"
   },
   "dependencies": {
-    "typescript-native": "npm:typescript@^7.0.2"
+    "typescript-native": "npm:typescript@^7.1.2"
   },
   "bin": {
     "tsc-native": "./tsc-native.mjs"

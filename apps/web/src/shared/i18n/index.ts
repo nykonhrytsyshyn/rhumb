@@ -18,5 +18,11 @@ export {
   LOCALES_BY_LANGUAGE,
   type Messages,
   type TranslationKey,
-} from "./locales";
-export { type TranslateFn, useI18n, useT } from "./react";
+} from "./messages";
+export {
+  type TranslateFn,
+  useI18n,
+  useLocalizedPath,
+  useRouteLanguage,
+  useT,
+} from "./react";

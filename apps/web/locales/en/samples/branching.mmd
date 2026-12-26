@@ -1,0 +1,8 @@
+flowchart TD
+  start(["Start"]) --> read[/"Input x"/]
+  read --> check{"x > 0?"}
+  check -->|Yes| positive["y = x"]
+  check -->|No| negative["y = -x"]
+  positive --> out[/"Output y"/]
+  negative --> out
+  out --> stop(["Stop"])

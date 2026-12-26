@@ -62,15 +62,17 @@
   =====================
   -->
   <h6>
-    <a rel="noopener noreferrer" href="CODE_OF_CONDUCT.md">Code of Conduct</a>
+    <a rel="noopener noreferrer" href="docs/CODE_OF_CONDUCT.md">Code of Conduct</a>
     ·
-    <a rel="noopener noreferrer" href="CONTRIBUTING.md">Contributing</a>
+    <a rel="noopener noreferrer" href="docs/CONTRIBUTING.md">Contributing</a>
     ·
-    <a rel="noopener noreferrer" href="SECURITY.md">Security Policy</a>
+    <a rel="noopener noreferrer" href="docs/SECURITY.md">Security Policy</a>
     ·
-    <a rel="noopener noreferrer" href="SUPPORT.md">Support</a>
+    <a rel="noopener noreferrer" href="docs/SUPPORT.md">Support</a>
     ·
-    <a rel="noopener noreferrer" href="RELEASING.md">Releasing</a>
+    <a rel="noopener noreferrer" href="docs/ACCESSIBILITY.md">Accessibility</a>
+    ·
+    <a rel="noopener noreferrer" href="docs/RELEASING.md">Releasing</a>
     ·
     <a rel="noopener noreferrer" href="LICENSE.md">License</a>
   </h6>
@@ -618,7 +620,7 @@ live next to the implementation and cover the parser, layout, exporter,
 profiles, state and UI. The same checks run in CI on every pull request.
 
 Contributions should stay focused, preserve the package boundaries and include
-tests for behavior changes. See [CONTRIBUTING.md](CONTRIBUTING.md).
+tests for behavior changes. See [CONTRIBUTING.md](docs/CONTRIBUTING.md).
 
 <div align="center">
   <h2 id="releases">Releases</h2>
@@ -627,7 +629,7 @@ tests for behavior changes. See [CONTRIBUTING.md](CONTRIBUTING.md).
 Rhumb uses **calendar versioning**: `YY.M.N` - year, month and the build number
 inside that month (for example `26.10.5`). A release is a verified repository
 state with a git tag and a GitHub Release.
-Branches, the automated release PR described in [RELEASING.md](RELEASING.md).
+Branches, the automated release PR described in [RELEASING.md](docs/RELEASING.md).
 
 <h6>
   <div align="center">
