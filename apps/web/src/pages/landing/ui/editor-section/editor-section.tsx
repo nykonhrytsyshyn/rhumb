@@ -30,7 +30,7 @@ export function EditorSection(): JSX.Element {
               <TabsTrigger
                 key={tab}
                 value={tab}
-                className="h-11 flex-1 rounded-none font-mono text-[11px] tracking-[0.14em] uppercase shadow-none"
+                className="h-11 flex-1 rounded-none text-[11px] tracking-[0.14em] uppercase shadow-none"
               >
                 {t(`site.editor.tabs.${tab}`)}
               </TabsTrigger>

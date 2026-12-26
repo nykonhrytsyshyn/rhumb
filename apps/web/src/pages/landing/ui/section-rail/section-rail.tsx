@@ -27,13 +27,13 @@ export function SectionRail(): JSX.Element {
               }}
               aria-current={active === section.id ? "true" : undefined}
               className={cn(
-                "font-mono text-[11px] tracking-[0.14em] uppercase transition-all",
+                "text-[11px] tracking-[0.14em] uppercase transition-all",
                 active === section.id
                   ? "text-foreground"
                   : "text-muted-foreground/60 hover:text-foreground",
               )}
             >
-              {active === section.id ? "-- " : ""}
+              {active === section.id ? "— " : ""}
               {t(section.label)}
             </a>
           </li>

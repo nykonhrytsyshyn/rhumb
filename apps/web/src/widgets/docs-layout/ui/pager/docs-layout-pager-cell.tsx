@@ -34,7 +34,7 @@ export function DocsLayoutPagerCell({
     >
       <span
         className={cn(
-          "flex items-center gap-1.5 font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase",
+          "flex items-center gap-1.5 text-[11px] tracking-[0.14em] text-muted-foreground uppercase",
           isNext ? "justify-end" : "justify-start",
         )}
       >

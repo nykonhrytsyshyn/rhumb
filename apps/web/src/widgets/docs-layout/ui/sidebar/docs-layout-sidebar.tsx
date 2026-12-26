@@ -29,7 +29,7 @@ export function DocsLayoutSidebar({
           onClick={() => {
             setOpen((value) => !value);
           }}
-          className="flex w-full items-center justify-between px-6 py-3 font-mono text-[11px] tracking-[0.14em] uppercase"
+          className="flex w-full items-center justify-between px-6 py-3 text-[11px] tracking-[0.14em] uppercase"
         >
           {menuLabel}
           <IconChevronDown

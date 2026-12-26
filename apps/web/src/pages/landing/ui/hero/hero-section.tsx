@@ -31,7 +31,7 @@ export function HeroSection({
     >
       <HeroBackdrop introPlaying={playing} onIntroDone={onIntroDone} />
 
-      <div className="relative flex flex-1 flex-col p-4 max-sm:pb-24">
+      <div className="relative flex flex-1 flex-col p-4">
         <div
           className={cn(
             "grid grid-cols-2 items-start gap-4 sm:grid-cols-3",

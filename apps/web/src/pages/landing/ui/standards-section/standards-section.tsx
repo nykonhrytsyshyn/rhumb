@@ -69,7 +69,7 @@ export function StandardsSection(): JSX.Element {
 
               <Badge
                 variant="outline"
-                className="font-mono text-[12px] tracking-[0.14em] uppercase"
+                className="text-[12px] tracking-[0.14em] uppercase"
               >
                 {t("site.standards.builtIn")}
               </Badge>
@@ -89,7 +89,7 @@ export function StandardsSection(): JSX.Element {
                   key={label}
                   className="flex flex-col gap-1 bg-background p-4 transition-colors hover:bg-muted"
                 >
-                  <dt className="font-mono text-[10px] tracking-[0.14em] text-muted-foreground uppercase">
+                  <dt className="text-[10px] tracking-[0.14em] text-muted-foreground uppercase">
                     {label}
                   </dt>
 

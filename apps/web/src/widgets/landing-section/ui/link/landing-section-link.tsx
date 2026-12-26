@@ -17,7 +17,7 @@ export function LandingSectionLink({
     <div className="px-6 py-5 md:px-10">
       <Link
         to={to}
-        className="inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.14em] uppercase hover:underline"
+        className="inline-flex items-center gap-2 text-xs font-medium tracking-[0.14em] uppercase hover:underline"
       >
         {children}
         <IconArrowRight className="size-4" />

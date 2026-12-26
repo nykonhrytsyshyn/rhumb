@@ -19,7 +19,7 @@ export function DocsLayoutNavList({
     <div className="flex flex-col gap-6">
       {groups.map((group) => (
         <div key={group.title} className="flex flex-col">
-          <h2 className="mb-1 font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
+          <h2 className="mb-1 text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
             {group.title}
           </h2>
 

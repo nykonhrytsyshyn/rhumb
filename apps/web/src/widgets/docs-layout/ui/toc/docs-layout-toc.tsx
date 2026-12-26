@@ -28,7 +28,7 @@ export function DocsLayoutToc({
     >
       {items.length > 0 && (
         <>
-          <h2 className="mb-3 font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
+          <h2 className="mb-3 text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
             {label}
           </h2>
 
