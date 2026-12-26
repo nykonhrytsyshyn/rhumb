@@ -33,6 +33,9 @@ export function DiagramLibraryCardTitle({
         onChange={(event) => {
           onDraftNameChange(event.target.value);
         }}
+        onContextMenu={(event) => {
+          event.stopPropagation();
+        }}
         onBlur={() => {
           onFinishRename(true);
         }}
