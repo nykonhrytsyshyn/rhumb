@@ -19,6 +19,10 @@
     @apply bg-foreground text-background;
   }
 
+  svg ::selection {
+    @apply fill-background;
+  }
+
   * {
     @apply border-border outline-ring/50;
   }
