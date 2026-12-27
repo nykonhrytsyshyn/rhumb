@@ -51,6 +51,20 @@
     "macOS": {
       "minimumSystemVersion": "14.0",
       "signingIdentity": "-"
+    },
+    "windows": {
+      "nsis": {
+        "installerHooks": "./windows/hooks.nsh",
+        "languages": [
+          "English",
+          "Ukrainian"
+        ],
+        "displayLanguageSelector": true,
+        "installerIcon": "icons/icon.ico",
+        "uninstallerIcon": "icons/icon.ico",
+        "headerImage": "windows/header.bmp",
+        "sidebarImage": "windows/sidebar.bmp"
+      }
     }
   }
 }
