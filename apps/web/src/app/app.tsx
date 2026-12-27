@@ -6,7 +6,9 @@ import { TitleBar } from "@widgets/title-bar";
 
 import { ThemeProvider } from "@features/theme";
 
+import { useT } from "@shared/i18n";
 import { hasCustomTitleBar } from "@shared/lib/custom-title-bar";
+import { Toaster } from "@shared/ui/toast";
 import { TooltipProvider } from "@shared/ui/tooltip";
 
 import { MENUS } from "./menu/menus";
@@ -25,6 +27,7 @@ export function App(): JSX.Element {
       <TooltipProvider delay={300}>
         {hasCustomTitleBar() && <TitleBar menus={MENUS} />}
         <RouterProvider router={router} />
+        <Toaster closeLabel={useT()("common.toast.close")} />
       </TooltipProvider>
     </ThemeProvider>
   );

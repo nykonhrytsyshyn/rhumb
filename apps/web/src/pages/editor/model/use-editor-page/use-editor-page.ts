@@ -22,6 +22,7 @@ import {
   type ExportSettingsModel,
   useExportSettings,
 } from "../use-export-settings";
+import { useLibraryToasts } from "../use-library-toasts";
 
 export interface EditorPageModel {
   readonly editor: ProfileEditor;
@@ -49,7 +50,7 @@ export interface EditorPageModel {
 export function useEditorPage(): EditorPageModel {
   const { language } = useI18n();
   const editor = useProfileEditor();
-  const library = useDiagramLibrary();
+  const library = useLibraryToasts(useDiagramLibrary());
   const exportSettings = useExportSettings();
   const [source, setSource] = usePersistedState(
     SOURCE_KEY,
