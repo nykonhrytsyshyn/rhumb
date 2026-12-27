@@ -11,6 +11,8 @@ pub fn build<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<Menu<R>> {
     .item(&item("export", "Export Diagram...", Some("CmdOrCtrl+E"))?)
     .item(&item("copy-svg", "Copy as SVG", Some("CmdOrCtrl+Shift+C"))?)
     .separator()
+    .item(&item("saves-folder", "Open Saves Folder", None)?)
+    .separator()
     .quit()
     .build()?;
 

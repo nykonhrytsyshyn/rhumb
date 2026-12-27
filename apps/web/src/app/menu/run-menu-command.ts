@@ -3,6 +3,7 @@ import { getCurrentWindow } from "@tauri-apps/api/window";
 import { agentActions } from "@shared/agent";
 import { SITE } from "@shared/config/site";
 import { openExternal } from "@shared/lib/open-external";
+import { openSavesFolder } from "@shared/lib/saves-folder";
 
 import { router } from "../router/router";
 
@@ -13,6 +14,7 @@ const COMMANDS = {
   editor: () => void router.navigate({ to: "/" }),
   docs: () => void router.navigate({ to: "/docs" }),
   about: () => void router.navigate({ to: "/about" }),
+  "saves-folder": () => void openSavesFolder(),
   repository: () => {
     openExternal(SITE.repositoryUrl);
   },

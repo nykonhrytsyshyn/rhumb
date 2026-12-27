@@ -104,6 +104,7 @@
     "fileSaved": "File saved",
     "downloadStarted": "Download started",
     "fileFailed": "Could not save the file",
-    "showInFolder": "Show in folder"
+    "showInFolder": "Show in folder",
+    "loadFailed": "Could not read the saved data"
   }
 }

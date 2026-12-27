@@ -4,6 +4,7 @@ import {
   IconBrandGithub,
   IconCode,
   IconDownload,
+  IconFolderOpen,
   IconInfoCircle,
   IconPencil,
   IconPower,
@@ -33,6 +34,7 @@ function item(
   };
 }
 
+/** The keys of the desktop menu, handled in `use-native-menu`. */
 const KEYS = {
   export: { codes: ["KeyE"], key: "E", mod: true },
   copySvg: { codes: ["KeyC"], key: "C", mod: true, shift: true },
@@ -49,6 +51,9 @@ export const MENUS: readonly TitleBarMenu[] = [
         shortcut: KEYS.export,
       }),
       item("Copy as SVG", "copy-svg", IconCode, { shortcut: KEYS.copySvg }),
+      item("Open saves folder", "saves-folder", IconFolderOpen, {
+        separated: true,
+      }),
       item("Exit", "quit", IconPower, { separated: true }),
     ],
   },
