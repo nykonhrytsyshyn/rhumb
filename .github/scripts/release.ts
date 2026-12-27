@@ -35,7 +35,16 @@
  */
 
 import { execFileSync } from "node:child_process";
-import { existsSync, readdirSync, readFileSync, writeFileSync, } from "node:fs";
+import {
+  closeSync,
+  existsSync,
+  ftruncateSync,
+  openSync,
+  readdirSync,
+  readFileSync,
+  writeFileSync,
+  writeSync,
+} from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 
@@ -295,6 +304,15 @@ function writeManifestVersion(
   }
 }
 
+function isEnoent(error: unknown): boolean {
+  return (
+    typeof error === "object" &&
+    error !== null &&
+    "code" in error &&
+    error.code === "ENOENT"
+  );
+}
+
 const CRATE = "apps/native/src-tauri";
 
 function writeCrateVersion(root: string, version: string): void {
@@ -305,18 +323,46 @@ function writeCrateVersion(root: string, version: string): void {
 
   for (const { path, pattern } of targets) {
     const file = join(root, path);
+    let fd: number;
 
-    if (!existsSync(file)) {
-      continue;
+    try {
+      fd = openSync(file, "r+");
+    } catch (error) {
+      if (isEnoent(error)) {
+        continue;
+      }
+
+      throw error;
     }
 
-    const text = readFileSync(file, "utf8");
+    try {
+      const text = readFileSync(fd, "utf8");
 
-    if (!pattern.test(text)) {
-      throw new Error(`${path}: no version of rhumb-native found.`);
+      if (!pattern.test(text)) {
+        throw new Error(`${path}: no version of rhumb-native found.`);
+      }
+
+      const updated = text.replace(
+        pattern,
+        (_match, open: string) => `${open}${version}`,
+      );
+
+      if (updated === text) {
+        continue;
+      }
+
+      const bytes = Buffer.from(updated, "utf8");
+
+      ftruncateSync(fd, 0);
+
+      let offset = 0;
+
+      while (offset < bytes.byteLength) {
+        offset += writeSync(fd, bytes, offset, bytes.byteLength - offset, offset);
+      }
+    } finally {
+      closeSync(fd);
     }
-
-    writeFileSync(file, text.replace(pattern, (_match, open: string) => `${open}${version}`));
   }
 }
 
