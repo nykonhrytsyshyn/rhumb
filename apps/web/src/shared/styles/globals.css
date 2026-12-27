@@ -11,6 +11,11 @@
     --top-inset: 2rem;
   }
 
+  /* In a full screen window the title bar slides away and takes no room. */
+  :root.custom-titlebar.window-fullscreen {
+    --top-inset: 0px;
+  }
+
   #root {
     padding-top: var(--top-inset);
   }

@@ -1,5 +1,6 @@
-import type { JSX } from "react";
+import { type JSX, useState } from "react";
 
+import { cn } from "@shared/lib/cn";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -8,6 +9,7 @@ import {
   DropdownMenuTrigger,
 } from "@shared/ui/dropdown-menu";
 
+import { useAutoHide } from "../model/use-auto-hide";
 import { WindowControls } from "./window-controls";
 
 export interface TitleBarMenu {
@@ -24,10 +26,18 @@ export interface TitleBarProps {
 }
 
 export function TitleBar({ menus }: TitleBarProps): JSX.Element {
+  const { fullscreen, near } = useAutoHide();
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const hidden = fullscreen && !near && openMenu === null;
+  const drag = fullscreen ? {} : { "data-tauri-drag-region": true };
+
   return (
     <header
-      data-tauri-drag-region
-      className="fixed inset-x-0 top-0 z-popup flex h-(--top-inset) items-center border-b bg-background/80 backdrop-blur-md select-none"
+      {...drag}
+      className={cn(
+        "fixed inset-x-0 top-0 z-popup flex h-8 items-center border-b bg-background/80 backdrop-blur-md transition-transform duration-200 select-none motion-reduce:transition-none",
+        hidden && "-translate-y-full",
+      )}
     >
       {/* App icon */}
       <div className="pointer-events-none flex h-full items-center justify-center border-r px-3">
@@ -45,7 +55,18 @@ export function TitleBar({ menus }: TitleBarProps): JSX.Element {
 
       {/* Menu items */}
       {menus.map((menu) => (
-        <DropdownMenu key={menu.label}>
+        <DropdownMenu
+          key={menu.label}
+          onOpenChange={(open) => {
+            setOpenMenu((current) => {
+              if (open) {
+                return menu.label;
+              }
+
+              return current === menu.label ? null : current;
+            });
+          }}
+        >
           <DropdownMenuTrigger className="h-full border-r px-4 text-xs text-muted-foreground hover:bg-muted hover:text-foreground data-popup-open:bg-muted data-popup-open:text-foreground dark:hover:bg-muted/50">
             {menu.label}
           </DropdownMenuTrigger>
@@ -64,7 +85,7 @@ export function TitleBar({ menus }: TitleBarProps): JSX.Element {
       ))}
 
       {/* Empty space that drags the window and maximizes on double click */}
-      <div data-tauri-drag-region className="h-full flex-1" />
+      <div {...drag} className="h-full flex-1" />
 
       {/* Window controls */}
       <WindowControls />
