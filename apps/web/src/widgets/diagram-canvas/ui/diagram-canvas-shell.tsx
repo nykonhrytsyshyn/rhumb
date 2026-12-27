@@ -23,7 +23,7 @@ export function DiagramCanvasShell({
   children,
 }: DiagramCanvasShellProps): JSX.Element {
   const [grid, setGrid] = useState(true);
-  const { rootRef, fullscreen, toggleFullscreen } = useFullscreen();
+  const { rootRef, fullscreen, emulated, toggleFullscreen } = useFullscreen();
   const { transformRef, fit, zoomIn, zoomOut } = useCanvasFit({
     svg: state.svg,
     size: state.size,
@@ -78,6 +78,7 @@ export function DiagramCanvasShell({
         className={cn(
           "relative h-full min-w-0 flex-1 overflow-hidden text-foreground backdrop:bg-background",
           grid && "bg-drafting-grid",
+          emulated && fullscreen && "fixed inset-0 z-chrome bg-background",
         )}
       >
         {children}
