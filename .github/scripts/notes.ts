@@ -330,7 +330,7 @@ function render(
       : `Built by **Releasing: Release PR** from \`dev\`. Merge with a **merge commit** - see [RELEASING.md](${repositoryUrl}/blob/dev/RELEASING.md).`,
     versionTable([
       {
-        name: "Rhumb (site)",
+        name: "Rhumb Web",
         previous: previous === "" ? null : previous.replace(/^v/, ""),
         next: version,
       },
