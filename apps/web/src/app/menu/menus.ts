@@ -1,36 +1,73 @@
+import {
+  IconArrowsMaximize,
+  IconBook,
+  IconBrandGithub,
+  IconCode,
+  IconDownload,
+  IconInfoCircle,
+  IconPencil,
+  IconPower,
+} from "@tabler/icons-react";
+
 import type { TitleBarMenu } from "@widgets/title-bar";
+
+import type { Shortcut } from "@shared/config/shortcuts";
 
 import { type MenuCommand, runMenuCommand } from "./run-menu-command";
 
-function item(label: string, command: MenuCommand, shortcut?: string) {
+type Item = TitleBarMenu["items"][number];
+
+function item(
+  label: string,
+  command: MenuCommand,
+  icon: Item["icon"],
+  extra: { readonly shortcut?: Shortcut; readonly separated?: boolean } = {},
+): Item {
   return {
     label,
-    ...(shortcut === undefined ? {} : { shortcut }),
+    icon,
+    ...extra,
     run: () => {
       runMenuCommand(command);
     },
   };
 }
 
+const KEYS = {
+  export: { codes: ["KeyE"], key: "E", mod: true },
+  copySvg: { codes: ["KeyC"], key: "C", mod: true, shift: true },
+  editor: { codes: ["Digit1"], key: "1", mod: true },
+  docs: { codes: ["Digit2"], key: "2", mod: true },
+  fullscreen: { codes: ["F11"], key: "F11" },
+} as const satisfies Readonly<Record<string, Shortcut>>;
+
 export const MENUS: readonly TitleBarMenu[] = [
   {
     label: "File",
     items: [
-      item("Export diagram...", "export", "Ctrl+E"),
-      item("Copy as SVG", "copy-svg", "Ctrl+Shift+C"),
-      item("Exit", "quit"),
+      item("Export diagram...", "export", IconDownload, {
+        shortcut: KEYS.export,
+      }),
+      item("Copy as SVG", "copy-svg", IconCode, { shortcut: KEYS.copySvg }),
+      item("Exit", "quit", IconPower, { separated: true }),
     ],
   },
   {
     label: "View",
     items: [
-      item("Editor", "editor", "Ctrl+1"),
-      item("Documentation", "docs", "Ctrl+2"),
-      item("Full screen", "fullscreen", "F11"),
+      item("Editor", "editor", IconPencil, { shortcut: KEYS.editor }),
+      item("Documentation", "docs", IconBook, { shortcut: KEYS.docs }),
+      item("Full screen", "fullscreen", IconArrowsMaximize, {
+        shortcut: KEYS.fullscreen,
+        separated: true,
+      }),
     ],
   },
   {
     label: "Help",
-    items: [item("About Rhumb", "about"), item("Source code", "repository")],
+    items: [
+      item("About Rhumb", "about", IconInfoCircle),
+      item("Source code", "repository", IconBrandGithub),
+    ],
   },
 ];

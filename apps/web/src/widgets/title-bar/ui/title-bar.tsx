@@ -1,22 +1,24 @@
-import { type JSX, useState } from "react";
+import { type ComponentType, type JSX, useState } from "react";
 
+import type { Shortcut } from "@shared/config/shortcuts";
 import { cn } from "@shared/lib/cn";
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuShortcut,
   DropdownMenuTrigger,
 } from "@shared/ui/dropdown-menu";
 
 import { useAutoHide } from "../model/use-auto-hide";
+import { TitleBarItems } from "./title-bar-items";
 import { WindowControls } from "./window-controls";
 
 export interface TitleBarMenu {
   readonly label: string;
   readonly items: readonly {
     readonly label: string;
-    readonly shortcut?: string;
+    readonly icon: ComponentType;
+    readonly shortcut?: Shortcut;
+    readonly separated?: boolean;
     readonly run: () => void;
   }[];
 }
@@ -71,15 +73,8 @@ export function TitleBar({ menus }: TitleBarProps): JSX.Element {
             {menu.label}
           </DropdownMenuTrigger>
 
-          <DropdownMenuContent className="w-60">
-            {menu.items.map((item) => (
-              <DropdownMenuItem key={item.label} onClick={item.run}>
-                {item.label}
-                {item.shortcut !== undefined && (
-                  <DropdownMenuShortcut>{item.shortcut}</DropdownMenuShortcut>
-                )}
-              </DropdownMenuItem>
-            ))}
+          <DropdownMenuContent className="w-64">
+            <TitleBarItems items={menu.items} />
           </DropdownMenuContent>
         </DropdownMenu>
       ))}
