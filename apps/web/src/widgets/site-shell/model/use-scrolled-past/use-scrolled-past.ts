@@ -16,11 +16,11 @@ export function useScrolledPast(id: string | null): boolean {
     }
 
     update();
-    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("scroll", update, { capture: true, passive: true });
     window.addEventListener("resize", update);
 
     return () => {
-      window.removeEventListener("scroll", update);
+      window.removeEventListener("scroll", update, true);
       window.removeEventListener("resize", update);
     };
   }, [id]);

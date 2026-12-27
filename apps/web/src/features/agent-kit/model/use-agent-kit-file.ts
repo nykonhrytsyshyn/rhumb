@@ -1,7 +1,10 @@
 import { useCallback, useEffect, useState } from "react";
 
+import { isTauri } from "@tauri-apps/api/core";
+
 import { type AgentKitFileInfo, agentKitPath } from "@rhumb/agent-kit";
 
+import { SITE } from "@shared/config/site";
 import { copyText } from "@shared/lib/copy-text";
 import { downloadBlob } from "@shared/lib/download-blob";
 import { getErrorMessage } from "@shared/lib/get-error-message";
@@ -62,7 +65,10 @@ export function useAgentKitFile(file: AgentKitFileInfo): AgentKitFileState {
             break;
           case "link":
             await copyText(
-              new URL(agentKitPath(file), window.location.origin).href,
+              new URL(
+                agentKitPath(file),
+                isTauri() ? SITE.url : window.location.origin,
+              ).href,
             );
             break;
         }

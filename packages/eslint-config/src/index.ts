@@ -46,6 +46,8 @@ export function rhumbConfig({ tsconfigRootDir }: RhumbEslintOptions) {
     globalIgnores([
       "**/dist/**",
       "**/dev-dist/**",
+      "**/src-tauri/target/**",
+      "**/src-tauri/gen/**",
       "**/node_modules/**",
       "**/coverage/**",
       "**/.vitest/**",

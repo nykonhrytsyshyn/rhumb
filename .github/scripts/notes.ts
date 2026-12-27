@@ -305,6 +305,13 @@ function packageData(): { rows: VersionRow[]; sections: PackageSection[] } {
   return { rows, sections };
 }
 
+function hasNativeApp(tag: string): boolean {
+  return (
+    tag !== "" &&
+    git("ls-tree", "--name-only", tag, "apps/native/package.json") !== ""
+  );
+}
+
 function render(
   mode: "pr" | "release",
   options: { version: string; previous: string; range: string },
@@ -327,6 +334,15 @@ function render(
         previous: previous === "" ? null : previous.replace(/^v/, ""),
         next: version,
       },
+      ...["Rhumb Desktop (Windows, macOS, Linux)", "Rhumb Android"].map(
+        (name) => ({
+          name,
+          previous: hasNativeApp(previous)
+            ? previous.replace(/^v/, "")
+            : null,
+          next: version,
+        }),
+      ),
       ...rows,
     ]),
   ];

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 
 import { getLastNavigation } from "@shared/lib/last-navigation";
+import { pageScrollY } from "@shared/lib/page-scroll";
 
 import { type IntroKind, resolveIntroKind } from "../../lib/intro";
 
@@ -53,9 +54,8 @@ export function useIntro(): Intro {
       }
     };
 
-    // A reload can restore a position below the hero: nothing to show there.
     const frame = requestAnimationFrame(() => {
-      if (window.scrollY > window.innerHeight / 2) {
+      if (pageScrollY() > window.innerHeight / 2) {
         finish();
       }
     });

@@ -1,5 +1,7 @@
 import { type RefObject, useEffect, useRef } from "react";
 
+import { pageScrollY } from "@shared/lib/page-scroll";
+
 const DEGREES_PER_PIXEL = 0.08;
 const EASING = 0.07;
 
@@ -13,10 +15,10 @@ export function useScrollRotation(): RefObject<SVGSVGElement | null> {
     }
 
     let frame = 0;
-    let angle = window.scrollY * DEGREES_PER_PIXEL;
+    let angle = pageScrollY() * DEGREES_PER_PIXEL;
 
     const step = (): void => {
-      const rest = window.scrollY * DEGREES_PER_PIXEL - angle;
+      const rest = pageScrollY() * DEGREES_PER_PIXEL - angle;
       angle += rest * EASING;
 
       for (const part of ref.current?.querySelectorAll<SVGElement>(
@@ -33,11 +35,14 @@ export function useScrollRotation(): RefObject<SVGSVGElement | null> {
     };
 
     onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("scroll", onScroll, {
+      capture: true,
+      passive: true,
+    });
 
     return () => {
       cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("scroll", onScroll, true);
     };
   }, []);
 

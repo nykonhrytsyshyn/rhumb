@@ -295,6 +295,31 @@ function writeManifestVersion(
   }
 }
 
+const CRATE = "apps/native/src-tauri";
+
+function writeCrateVersion(root: string, version: string): void {
+  const targets = [
+    { path: `${CRATE}/Cargo.toml`, pattern: /^(\[package\]\nname = "rhumb-native"\nversion = ")[^"]*/m },
+    { path: `${CRATE}/Cargo.lock`, pattern: /^(name = "rhumb-native"\nversion = ")[^"]*/m },
+  ];
+
+  for (const { path, pattern } of targets) {
+    const file = join(root, path);
+
+    if (!existsSync(file)) {
+      continue;
+    }
+
+    const text = readFileSync(file, "utf8");
+
+    if (!pattern.test(text)) {
+      throw new Error(`${path}: no version of rhumb-native found.`);
+    }
+
+    writeFileSync(file, text.replace(pattern, (_match, open: string) => `${open}${version}`));
+  }
+}
+
 //</editor-fold>
 //<editor-fold desc="Commands" defaultstate="collapsed">
 
@@ -377,6 +402,7 @@ function run(command: string, args: readonly string[], options: {
       for (const { path } of readManifests(root)) {
         writeManifestVersion(root, path, version);
       }
+      writeCrateVersion(root, version);
 
       return version;
     }

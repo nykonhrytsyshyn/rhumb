@@ -21,7 +21,7 @@ export function ErrorScreenShell({
     <ErrorScreenContext.Provider value={value}>
       <main
         className={cn(
-          "flex h-dvh w-full flex-col overflow-hidden bg-background text-foreground",
+          "flex h-[calc(100dvh-var(--top-inset))] w-full flex-col overflow-hidden bg-background text-foreground",
           className,
         )}
       >

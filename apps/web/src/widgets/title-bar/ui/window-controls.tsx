@@ -1,0 +1,84 @@
+import type { JSX } from "react";
+import { useEffect, useState } from "react";
+
+import { IconCopy, IconMinus, IconSquare, IconX } from "@tabler/icons-react";
+import { getCurrentWindow } from "@tauri-apps/api/window";
+
+import { Button } from "@shared/ui/button";
+
+export function WindowControls(): JSX.Element {
+  const [isMaximized, setIsMaximized] = useState(false);
+
+  useEffect(() => {
+    const appWindow = getCurrentWindow();
+    let active = true;
+    let unlisten: (() => void) | undefined;
+
+    const syncMaximized = async () => {
+      const maximized = await appWindow.isMaximized();
+
+      if (active) {
+        setIsMaximized(maximized);
+      }
+    };
+
+    void syncMaximized();
+
+    void appWindow
+      .onResized(() => {
+        void syncMaximized();
+      })
+      .then((fn) => {
+        if (active) {
+          unlisten = fn;
+        } else {
+          fn();
+        }
+      });
+
+    return () => {
+      active = false;
+      unlisten?.();
+    };
+  }, []);
+
+  return (
+    <div className="flex h-full">
+      <Button
+        variant="ghost"
+        size="fill-icon"
+        placement="docked"
+        divider="left"
+        aria-label="Minimize"
+        onClick={() => void getCurrentWindow().minimize()}
+      >
+        <IconMinus />
+      </Button>
+
+      <Button
+        variant="ghost"
+        size="fill-icon"
+        placement="docked"
+        aria-label={isMaximized ? "Restore" : "Maximize"}
+        onClick={() => void getCurrentWindow().toggleMaximize()}
+      >
+        {isMaximized ? (
+          <IconCopy className="size-3! -scale-x-100" />
+        ) : (
+          <IconSquare className="size-3!" />
+        )}
+      </Button>
+
+      <Button
+        variant="ghost"
+        size="fill-icon"
+        placement="docked"
+        aria-label="Close"
+        className={`hover:bg-red-600! hover:text-white!`}
+        onClick={() => void getCurrentWindow().close()}
+      >
+        <IconX />
+      </Button>
+    </div>
+  );
+}

@@ -77,7 +77,7 @@ export function docsActions(
         );
 
         return body.length > MAX_PAGE_CHARS
-          ? `${body.slice(0, MAX_PAGE_CHARS)}\n… [cut]`
+          ? `${body.slice(0, MAX_PAGE_CHARS)}\n... [cut]`
           : body;
       },
     }),

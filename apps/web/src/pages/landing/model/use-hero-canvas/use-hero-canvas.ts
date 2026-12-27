@@ -1,5 +1,7 @@
 import { type RefObject, useEffect, useRef } from "react";
 
+import { pageScrollY } from "@shared/lib/page-scroll";
+
 import { DEGREES_PER_PIXEL, EASING } from "../../config/hero";
 import { createHeroRenderer } from "../../lib/hero-renderer";
 import { heroSizes } from "../../lib/hero-renderer";
@@ -43,7 +45,7 @@ export function useHeroCanvas({
     let startedAt: number | null = null;
     let wavesAt = Number.NEGATIVE_INFINITY;
     let waveTime = 0;
-    let angle = calm ? 0 : window.scrollY * DEGREES_PER_PIXEL;
+    let angle = calm ? 0 : pageScrollY() * DEGREES_PER_PIXEL;
     let stale = true;
 
     const draw = (now: number): void => {
@@ -51,7 +53,7 @@ export function useHeroCanvas({
         return;
       }
 
-      const rest = calm ? 0 : window.scrollY * DEGREES_PER_PIXEL - angle;
+      const rest = calm ? 0 : pageScrollY() * DEGREES_PER_PIXEL - angle;
       const easing = Math.abs(rest) > 0.05;
 
       if (easing) {

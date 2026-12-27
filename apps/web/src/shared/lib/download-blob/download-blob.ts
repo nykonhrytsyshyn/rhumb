@@ -1,4 +1,11 @@
+import { isTauri } from "@tauri-apps/api/core";
+
 export function downloadBlob(blob: Blob, fileName: string): void {
+  if (isTauri()) {
+    void import("./save-file").then(({ saveFile }) => saveFile(blob, fileName));
+    return;
+  }
+
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;

@@ -25,6 +25,7 @@ export function createAppRouter(history?: RouterHistory) {
     },
     defaultPreload: "intent",
     scrollRestoration: true,
+    scrollToTopSelectors: ["body"],
     defaultNotFoundComponent: RouteNotFound,
   });
 

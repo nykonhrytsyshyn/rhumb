@@ -1,4 +1,4 @@
-import type { JSX, ReactNode } from "react";
+import { type JSX, type ReactNode, useRef } from "react";
 
 import {
   IconFocusCentered,
@@ -34,6 +34,7 @@ export function DiagramCanvasMenu({
   const { state, rootRef, fullscreen, fit, zoomIn, zoomOut } =
     useDiagramCanvas();
   const empty = state.svg === null;
+  const touch = useRef(false);
 
   const views = [
     {
@@ -58,7 +59,25 @@ export function DiagramCanvasMenu({
 
   return (
     <ContextMenu>
-      <ContextMenuTrigger className="size-full">{children}</ContextMenuTrigger>
+      <ContextMenuTrigger className="size-full">
+        <div
+          className="size-full"
+          onPointerDown={(event) => {
+            touch.current = event.pointerType === "touch";
+          }}
+          onTouchStart={(event) => {
+            event.stopPropagation();
+          }}
+          onContextMenu={(event) => {
+            if (touch.current) {
+              event.preventDefault();
+              event.stopPropagation();
+            }
+          }}
+        >
+          {children}
+        </div>
+      </ContextMenuTrigger>
 
       <ContextMenuContent {...(fullscreen ? { container: rootRef } : {})}>
         {views.map((item) => (

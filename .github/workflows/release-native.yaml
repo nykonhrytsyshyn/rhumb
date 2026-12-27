@@ -1,0 +1,180 @@
+# ============================================================================ #
+#                         Native Apps Release Workflow                         #
+# ============================================================================ #
+# Builds the desktop and Android apps when a product release (vYY.M.N) is      #
+# published and attaches the installers to it.                                 #
+#                                                                              #
+# Two jobs, each with the least privilege it needs:                            #
+#  1. desktop: builds Windows, macOS (universal) and Linux binaries via        #
+#     `tauri-apps/tauri-action` and uploads them to the GitHub Release.        #
+#  2. android: checks signing secrets, initializes the Android project if      #
+#     missing, builds and signs the APK, and attaches it to the release.       #
+#                                                                              #
+# Required repository secrets (for Android signing):                           #
+#   ANDROID_KEYSTORE_BASE64    base64-encoded release keystore (.jks)          #
+#   ANDROID_KEYSTORE_PASSWORD  password for the keystore                       #
+#   ANDROID_KEY_ALIAS          key alias inside the keystore                   #
+#                                                                              #
+# Manual run: builds every target without uploading anything to a release.     #
+#                                                                              #
+# See: RELEASING.md - for more details on the release process.                 #
+# ============================================================================ #
+
+name: "Releasing: Native Apps"
+
+on:
+  workflow_dispatch:
+  release:
+    types: ["published"]
+
+concurrency:
+  group: "native-apps"
+  cancel-in-progress: false
+
+permissions:
+  contents: "read"
+
+jobs:
+  desktop:
+    name: "${{ matrix.name }}"
+    if: github.event_name != 'release' || startsWith(github.event.release.tag_name, 'v')
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+
+    permissions:
+      contents: "write"
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: "Windows x64", os: "windows-latest", args: "" }
+          - { name: "Windows arm64", os: "windows-11-arm", args: "" }
+          - { name: "macOS universal", os: "macos-latest", args: "--target universal-apple-darwin" }
+          - { name: "Linux x64", os: "ubuntu-22.04", args: "" }
+          - { name: "Linux arm64", os: "ubuntu-22.04-arm", args: "" }
+
+    steps:
+      - name: "Setup: Checkout"
+        uses: actions/checkout@v7
+
+      - name: "Setup: Linux libraries"
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev libssl-dev patchelf xdg-utils
+
+      - name: "Setup: pnpm"
+        uses: pnpm/action-setup@v6
+
+      - name: "Setup: Node.js"
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: "pnpm"
+
+      - name: "Setup: Rust"
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ runner.os == 'macOS' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+
+      - name: "Setup: Rust cache"
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: "apps/native/src-tauri"
+
+      - name: "Setup: Install dependencies"
+        run: "pnpm install --frozen-lockfile"
+
+      - name: "Run: Build and upload desktop app"
+        uses: tauri-apps/tauri-action@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          projectPath: "apps/native"
+          releaseId: ${{ github.event.release.id }}
+          args: ${{ matrix.args }}
+
+  android:
+    name: "Android"
+    if: github.event_name != 'release' || startsWith(github.event.release.tag_name, 'v')
+    runs-on: "ubuntu-latest"
+    timeout-minutes: 60
+
+    permissions:
+      contents: "write"
+
+    defaults:
+      run:
+        shell: "bash"
+
+    env:
+      KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+
+    steps:
+      - name: "Check: Android signing secrets"
+        run: |
+          missing=()
+          if [ -z "${KEYSTORE}" ]; then missing+=("ANDROID_KEYSTORE_BASE64"); fi
+          if [ -z "${ANDROID_KEYSTORE_PASSWORD}" ]; then missing+=("ANDROID_KEYSTORE_PASSWORD"); fi
+          if [ -z "${ANDROID_KEY_ALIAS}" ]; then missing+=("ANDROID_KEY_ALIAS"); fi
+
+          if [ "${#missing[@]}" -gt 0 ]; then
+            echo "::error::Missing required secret(s): ${missing[*]}"
+            exit 1
+          fi
+
+      - name: "Setup: Checkout"
+        uses: actions/checkout@v7
+
+      - name: "Setup: pnpm"
+        uses: pnpm/action-setup@v6
+
+      - name: "Setup: Node.js"
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: "pnpm"
+
+      - name: "Setup: Java"
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: "temurin"
+          java-version: 17
+
+      - name: "Setup: Rust"
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: "aarch64-linux-android,armv7-linux-androideabi"
+
+      - name: "Setup: Rust cache"
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: "apps/native/src-tauri"
+
+      - name: "Setup: Install dependencies"
+        run: "pnpm install --frozen-lockfile"
+
+      - name: "Setup: Android project"
+        run: |
+          echo "NDK_HOME=${ANDROID_NDK_LATEST_HOME}" >> "$GITHUB_ENV"
+          if [ ! -d apps/native/src-tauri/gen/android ]; then
+            NDK_HOME="${ANDROID_NDK_LATEST_HOME}" pnpm run native:android:init
+          fi
+
+      - name: "Run: Build and sign APK"
+        run: |
+          export ANDROID_KEYSTORE_PATH="${RUNNER_TEMP}/release.jks"
+          echo "${KEYSTORE}" | base64 --decode > "${ANDROID_KEYSTORE_PATH}"
+          export NDK_HOME="${ANDROID_NDK_LATEST_HOME}"
+          pnpm run native:android:apk
+
+      - name: "Run: Attach APK to the release"
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          gh release upload "${TAG}" apps/native/dist-android/*.apk --clobber

@@ -6,6 +6,8 @@ import {
   useState,
 } from "react";
 
+import { androidBridge } from "@shared/lib/android-bridge";
+
 export interface Fullscreen {
   readonly rootRef: RefObject<HTMLDivElement | null>;
   readonly fullscreen: boolean;
@@ -18,7 +20,10 @@ export function useFullscreen(): Fullscreen {
 
   useEffect(() => {
     const handleChange = (): void => {
-      setFullscreen(document.fullscreenElement === rootRef.current);
+      const active = document.fullscreenElement === rootRef.current;
+
+      setFullscreen(active);
+      androidBridge()?.setImmersive(active);
     };
 
     document.addEventListener("fullscreenchange", handleChange);

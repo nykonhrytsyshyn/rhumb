@@ -115,7 +115,7 @@ export function EditorPage(): JSX.Element {
   }));
 
   return (
-    <main className="fixed inset-0 flex overflow-hidden">
+    <main data-editor className="fixed inset-0 flex overflow-hidden">
       <h1 className="sr-only">
         {t("common.app.name")}: {t("common.app.tagline")}
       </h1>

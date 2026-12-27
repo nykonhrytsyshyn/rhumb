@@ -1,0 +1,27 @@
+{
+  "name": "@rhumb/native",
+  "version": "26.12.7",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "tauri": "tauri",
+    "desktop:dev": "tauri dev",
+    "desktop:build": "tauri build",
+    "android:init": "tauri android init && node scripts/generate-icons.mjs && node scripts/patch-android.mjs",
+    "android:dev": "node scripts/patch-android.mjs && tauri android dev",
+    "android:run": "node scripts/patch-android.mjs && tauri android run",
+    "android:build": "node scripts/patch-android.mjs && tauri android build --apk",
+    "ios:init": "tauri ios init && node scripts/generate-icons.mjs",
+    "ios:dev": "tauri ios dev",
+    "ios:build": "tauri ios build",
+    "info": "tauri info",
+    "icons": "node scripts/generate-icons.mjs",
+    "android:dev:usb": "node scripts/patch-android.mjs && node scripts/usb-reverse.mjs && tauri android dev --host 127.0.0.1",
+    "android:apk": "node scripts/patch-android.mjs && tauri android build --apk --target aarch64 armv7 && node scripts/sign-android.mjs",
+    "android:install": "node scripts/sign-android.mjs --install",
+    "android:doctor": "node scripts/doctor-android.mjs"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.1"
+  }
+}
