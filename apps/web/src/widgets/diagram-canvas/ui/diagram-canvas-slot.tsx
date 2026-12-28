@@ -17,10 +17,10 @@ export function DiagramCanvasSlot({
 
   const className = {
     "top-left": cn(
-      "absolute top-3 left-3 hidden md:block",
+      "absolute top-[calc(0.75rem+var(--top-inset))] left-3 hidden md:block",
       fullscreen && "hidden!",
     ),
-    "top-right": "absolute top-3 right-3",
+    "top-right": "absolute top-[calc(0.75rem+var(--top-inset))] right-3",
     "bottom-left": cn(
       "absolute left-3 flex items-center gap-2 md:bottom-3",
       fullscreen

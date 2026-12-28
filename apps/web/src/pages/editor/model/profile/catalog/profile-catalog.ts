@@ -1,5 +1,7 @@
 import { ProfileRegistry, type StandardProfile } from "@rhumb/profiles";
 
+import { userStorage } from "@shared/lib/user-storage";
+
 import {
   CUSTOM_PROFILES_KEY,
   LEGACY_CUSTOM_PROFILE_KEY,
@@ -31,7 +33,7 @@ export class ProfileCatalog {
   private snapshot: ProfileSnapshot;
 
   public constructor(
-    storage: StorageLike = window.localStorage,
+    storage: StorageLike = userStorage,
     createId: () => string = defaultCreateId,
   ) {
     this.storage = storage;
@@ -52,6 +54,12 @@ export class ProfileCatalog {
   };
 
   public readonly getSnapshot = (): ProfileSnapshot => this.snapshot;
+
+  /** Reads the storage again, after it has been moved. */
+  public reload(): void {
+    this.custom = this.restore();
+    this.publish();
+  }
 
   /** What is wrong with a name, if anything; `exceptId` is the one being renamed. */
   public titleIssue(title: string, exceptId?: string): TitleIssue | undefined {
@@ -155,6 +163,10 @@ export class ProfileCatalog {
   private commit(custom: readonly StandardProfile[]): void {
     this.custom = custom;
     this.persist(custom);
+    this.publish();
+  }
+
+  private publish(): void {
     this.snapshot = this.buildSnapshot();
     this.listeners.forEach((listener) => {
       listener();

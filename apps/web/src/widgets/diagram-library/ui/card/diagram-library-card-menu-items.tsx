@@ -1,6 +1,7 @@
 import type { JSX } from "react";
 
 import {
+  IconChecklist,
   IconCopy,
   IconDownload,
   IconExternalLink,
@@ -25,6 +26,7 @@ import {
 export interface DiagramLibraryCardMenuItemsProps {
   readonly details: DiagramLibraryCardDetails;
   readonly onOpen?: () => void;
+  readonly onSelect?: () => void;
   readonly onRename: () => void;
   readonly onDuplicate: () => void;
   readonly onDownload: () => void;
@@ -34,6 +36,7 @@ export interface DiagramLibraryCardMenuItemsProps {
 export function DiagramLibraryCardMenuItems({
   details,
   onOpen,
+  onSelect,
   onRename,
   onDuplicate,
   onDownload,
@@ -47,6 +50,16 @@ export function DiagramLibraryCardMenuItems({
         <DropdownMenuItem onClick={onOpen}>
           <IconExternalLink /> {t("common.shortcuts.open")}
         </DropdownMenuItem>
+      )}
+
+      {onSelect === undefined ? null : (
+        <>
+          <DropdownMenuItem onClick={onSelect}>
+            <IconChecklist /> {t("editor.library.selectOne")}
+          </DropdownMenuItem>
+
+          <DropdownMenuSeparator />
+        </>
       )}
 
       <DropdownMenuItem onClick={onRename}>

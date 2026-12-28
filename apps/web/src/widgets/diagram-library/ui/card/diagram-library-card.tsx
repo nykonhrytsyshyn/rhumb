@@ -30,6 +30,7 @@ export interface DiagramLibraryCardProps {
   readonly thumbnail: ReactNode;
   readonly selection?: DiagramLibraryCardSelection;
   readonly onOpen: () => void;
+  readonly onSelect: () => void;
   readonly onRename: (name: string) => void;
   readonly onDuplicate: () => void;
   readonly onDownload: () => void;
@@ -44,6 +45,7 @@ export function DiagramLibraryCard({
   thumbnail,
   selection,
   onOpen,
+  onSelect,
   onRename,
   onDuplicate,
   onDownload,
@@ -186,7 +188,11 @@ export function DiagramLibraryCard({
 
         {/* Renaming keeps the focus in the name field */}
         <ContextMenuContent finalFocus={!renaming}>
-          <DiagramLibraryCardMenuItems onOpen={onOpen} {...menu} />
+          <DiagramLibraryCardMenuItems
+            onOpen={onOpen}
+            onSelect={onSelect}
+            {...menu}
+          />
         </ContextMenuContent>
       </ContextMenu>
 

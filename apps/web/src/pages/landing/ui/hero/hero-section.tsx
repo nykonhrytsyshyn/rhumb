@@ -27,7 +27,7 @@ export function HeroSection({
     <section
       id="overview"
       data-landing-section="overview"
-      className="relative isolate z-hero flex min-h-svh flex-col overflow-hidden border-b bg-background text-foreground"
+      className="relative isolate z-hero flex min-h-[calc(100svh-var(--top-inset))] flex-col overflow-hidden border-b bg-background text-foreground"
     >
       <HeroBackdrop introPlaying={playing} onIntroDone={onIntroDone} />
 

@@ -35,7 +35,16 @@
  */
 
 import { execFileSync } from "node:child_process";
-import { existsSync, readdirSync, readFileSync, writeFileSync, } from "node:fs";
+import {
+  closeSync,
+  existsSync,
+  ftruncateSync,
+  openSync,
+  readdirSync,
+  readFileSync,
+  writeFileSync,
+  writeSync,
+} from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 
@@ -295,6 +304,68 @@ function writeManifestVersion(
   }
 }
 
+function isEnoent(error: unknown): boolean {
+  return (
+    typeof error === "object" &&
+    error !== null &&
+    "code" in error &&
+    error.code === "ENOENT"
+  );
+}
+
+const CRATE = "apps/native/src-tauri";
+
+function writeCrateVersion(root: string, version: string): void {
+  const targets = [
+    { path: `${CRATE}/Cargo.toml`, pattern: /^(\[package\]\nname = "rhumb-native"\nversion = ")[^"]*/m },
+    { path: `${CRATE}/Cargo.lock`, pattern: /^(name = "rhumb-native"\nversion = ")[^"]*/m },
+  ];
+
+  for (const { path, pattern } of targets) {
+    const file = join(root, path);
+    let fd: number;
+
+    try {
+      fd = openSync(file, "r+");
+    } catch (error) {
+      if (isEnoent(error)) {
+        continue;
+      }
+
+      throw error;
+    }
+
+    try {
+      const text = readFileSync(fd, "utf8");
+
+      if (!pattern.test(text)) {
+        throw new Error(`${path}: no version of rhumb-native found.`);
+      }
+
+      const updated = text.replace(
+        pattern,
+        (_match, open: string) => `${open}${version}`,
+      );
+
+      if (updated === text) {
+        continue;
+      }
+
+      const bytes = Buffer.from(updated, "utf8");
+
+      ftruncateSync(fd, 0);
+
+      let offset = 0;
+
+      while (offset < bytes.byteLength) {
+        offset += writeSync(fd, bytes, offset, bytes.byteLength - offset, offset);
+      }
+    } finally {
+      closeSync(fd);
+    }
+  }
+}
+
 //</editor-fold>
 //<editor-fold desc="Commands" defaultstate="collapsed">
 
@@ -377,6 +448,7 @@ function run(command: string, args: readonly string[], options: {
       for (const { path } of readManifests(root)) {
         writeManifestVersion(root, path, version);
       }
+      writeCrateVersion(root, version);
 
       return version;
     }

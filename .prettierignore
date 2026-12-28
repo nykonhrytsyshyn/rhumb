@@ -45,6 +45,9 @@ api/bin/
 /nbproject/private/
 /nbbuild/
 /nbdist/
+dist-android/
+target/
+src-tauri/gen/
 /.nb-gradle/
 
 # ============================================================================ #

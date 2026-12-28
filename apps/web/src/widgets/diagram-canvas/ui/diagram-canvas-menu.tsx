@@ -1,7 +1,9 @@
-import type { JSX, ReactNode } from "react";
+import { type JSX, type ReactNode, useRef } from "react";
 
 import {
   IconFocusCentered,
+  IconMaximize,
+  IconMinimize,
   IconZoomIn,
   IconZoomOut,
 } from "@tabler/icons-react";
@@ -31,9 +33,10 @@ export function DiagramCanvasMenu({
   children,
 }: DiagramCanvasMenuProps): JSX.Element {
   const t = useT();
-  const { state, rootRef, fullscreen, fit, zoomIn, zoomOut } =
+  const { state, rootRef, fullscreen, fit, zoomIn, zoomOut, toggleFullscreen } =
     useDiagramCanvas();
   const empty = state.svg === null;
+  const touch = useRef(false);
 
   const views = [
     {
@@ -54,11 +57,35 @@ export function DiagramCanvasMenu({
       shortcut: SHORTCUTS.zoomOut,
       run: zoomOut,
     },
+    {
+      label: t("common.canvas.fullscreen"),
+      icon: fullscreen ? <IconMinimize /> : <IconMaximize />,
+      shortcut: SHORTCUTS.fullscreen,
+      run: toggleFullscreen,
+    },
   ];
 
   return (
     <ContextMenu>
-      <ContextMenuTrigger className="size-full">{children}</ContextMenuTrigger>
+      <ContextMenuTrigger className="size-full">
+        <div
+          className="size-full"
+          onPointerDown={(event) => {
+            touch.current = event.pointerType === "touch";
+          }}
+          onTouchStart={(event) => {
+            event.stopPropagation();
+          }}
+          onContextMenu={(event) => {
+            if (touch.current) {
+              event.preventDefault();
+              event.stopPropagation();
+            }
+          }}
+        >
+          {children}
+        </div>
+      </ContextMenuTrigger>
 
       <ContextMenuContent {...(fullscreen ? { container: rootRef } : {})}>
         {views.map((item) => (

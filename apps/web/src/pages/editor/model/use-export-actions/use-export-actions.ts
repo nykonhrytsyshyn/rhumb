@@ -5,6 +5,7 @@ import type { StandardProfile } from "@rhumb/profiles";
 
 import { useT } from "@shared/i18n";
 import { getErrorMessage } from "@shared/lib/get-error-message";
+import { notify } from "@shared/ui/toast";
 
 import {
   copyImage,
@@ -77,14 +78,19 @@ export function useExportActions(
           case "copy-image":
             await copyImage(source, profile, settings);
             setCopied(action);
+            notify("success", "common.toast.imageCopied");
             break;
           case "copy-svg":
             await copySvg(source, profile, settings);
             setCopied(action);
+            notify("success", "common.toast.svgCopied");
             break;
         }
       } catch (error) {
         setFailure(`${t("editor.actions.failed")}: ${getErrorMessage(error)}`);
+        notify("error", "editor.actions.failed", {
+          description: getErrorMessage(error),
+        });
       } finally {
         setBusy(null);
       }

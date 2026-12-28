@@ -6,6 +6,8 @@ import {
   useState,
 } from "react";
 
+import { isTauri } from "@tauri-apps/api/core";
+
 import { applyTheme } from "../lib/apply-theme";
 import { COLOR_SCHEME_QUERY } from "../lib/constants";
 import { readTheme } from "../model/read-theme";
@@ -57,6 +59,14 @@ export function ThemeProvider({
     return () => {
       query.removeEventListener("change", handleChange);
     };
+  }, [theme]);
+
+  useEffect(() => {
+    if (isTauri()) {
+      void import("@tauri-apps/api/window").then(({ getCurrentWindow }) =>
+        getCurrentWindow().setTheme(theme === "system" ? null : theme),
+      );
+    }
   }, [theme]);
 
   const value = useMemo(() => ({ theme, setTheme }), [theme, setTheme]);

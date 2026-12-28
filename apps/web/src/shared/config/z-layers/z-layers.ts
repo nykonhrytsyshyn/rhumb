@@ -16,6 +16,7 @@ export const Z_GLOBAL_LAYERS = [
   "nav",
   "dialog",
   "popup",
+  "toast",
   "tooltip",
 ] as const;
 

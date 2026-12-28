@@ -20,7 +20,7 @@ export function SiteShell({
   useSyncLanguage();
 
   return (
-    <div className="flex min-h-dvh flex-col bg-background text-foreground max-sm:pb-20">
+    <div className="flex min-h-[calc(100dvh-var(--top-inset))] flex-col bg-background text-foreground max-sm:pb-20">
       <SiteNavigation
         back={back}
         logoAfter={logoAfter}

@@ -24,7 +24,7 @@ export function DocsLayoutToc({
   return (
     <nav
       aria-label={label}
-      className="sticky top-0 hidden max-h-dvh overflow-y-auto border-l p-6 pt-24 xl:block"
+      className="sticky top-(--top-inset) hidden max-h-[calc(100dvh-var(--top-inset))] overflow-y-auto border-l p-6 pt-24 xl:block"
     >
       {items.length > 0 && (
         <>

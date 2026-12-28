@@ -45,6 +45,7 @@ export default defineConfig({
     pagesWorker(),
     agentKit(),
     VitePWA({
+      disable: process.env.TAURI_ENV_PLATFORM !== undefined,
       registerType: "autoUpdate",
       includeManifestIcons: false,
       manifest: {
@@ -177,6 +178,10 @@ export default defineConfig({
       },
     }),
   ],
+
+  server: {
+    host: process.env.TAURI_DEV_HOST ?? false,
+  },
 
   resolve: {
     tsconfigPaths: true,

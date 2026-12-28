@@ -111,6 +111,10 @@ export function GridSection({
             onCurrentChange(diagram.id);
             onOpen(diagram);
           }}
+          onSelect={() => {
+            selection.setActive(true);
+            selection.select([diagram.id]);
+          }}
           onRename={(next) => {
             void library.update(diagram.id, { name: next });
           }}

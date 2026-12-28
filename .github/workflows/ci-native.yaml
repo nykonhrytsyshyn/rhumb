@@ -1,0 +1,89 @@
+# ============================================================================ #
+#                             Native Apps Workflow                             #
+# ============================================================================ #
+# Checks the Rust side of the desktop and mobile app (rustfmt and Clippy) on   #
+# every push to dev and release, and on every pull request targeting either    #
+# branch, when `apps/native` changes. Clippy compiles the crate, so this also  #
+# validates the Tauri config and capabilities.                                 #
+#                                                                              #
+# Skip tags (anywhere in commit message or PR title):                          #
+#   [ci-skip]     - skips all workflows                                        #
+#   [native-skip] - skips this workflow only                                   #
+# ============================================================================ #
+
+name: "CI: Native"
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["dev", "release"]
+    paths:
+      - "apps/native/**"
+      - ".github/workflows/ci-native.yaml"
+  pull_request:
+    branches: ["dev", "release"]
+    paths:
+      - "apps/native/**"
+      - ".github/workflows/ci-native.yaml"
+
+concurrency:
+  group: "native-${{ github.workflow }}-${{ github.ref }}"
+  cancel-in-progress: true
+
+permissions:
+  contents: "read"
+
+jobs:
+  # Check if the commit message / PR title contains skip tags
+  check:
+    name: "Skip Check"
+    runs-on: "ubuntu-latest"
+    outputs:
+      should_skip: ${{ steps.belay.outputs.issued }}
+
+    steps:
+      - name: "Run: Check skip tags"
+        id: "belay"
+        uses: OctalMesh/belay-action@v1
+        with:
+          signal_tags: "[ci-skip],[native-skip]"
+
+  rust:
+    name: "Rust"
+    needs: "check"
+    if: needs.check.outputs.should_skip != 'true'
+    runs-on: "ubuntu-22.04"
+    timeout-minutes: 20
+
+    defaults:
+      run:
+        working-directory: "apps/native/src-tauri"
+
+    steps:
+      - name: "Setup: Checkout repository"
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: "Setup: Linux libraries"
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev libssl-dev
+
+      - name: "Setup: Rust"
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: "rustfmt,clippy"
+
+      - name: "Setup: Rust cache"
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: "apps/native/src-tauri"
+
+      - name: "Run: rustfmt"
+        run: "cargo fmt --check"
+
+      - name: "Run: Clippy"
+        run: |
+          mkdir -p ../../web/dist
+          cargo clippy --locked -- -D warnings

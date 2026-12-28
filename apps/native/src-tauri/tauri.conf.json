@@ -1,0 +1,70 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "productName": "Rhumb",
+  "version": "../package.json",
+  "identifier": "me.nykon.rhumb",
+  "build": {
+    "beforeDevCommand": "pnpm --filter @rhumb/web dev --strictPort",
+    "beforeBuildCommand": "pnpm --filter @rhumb/web build",
+    "devUrl": "http://localhost:5173",
+    "frontendDist": "../../web/dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Rhumb",
+        "width": 1280,
+        "height": 800,
+        "minWidth": 400,
+        "minHeight": 600,
+        "center": true,
+        "visible": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost https://api.anthropic.com https://api.openai.com https://openrouter.ai http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'self'; form-action 'self'",
+      "dangerousDisableAssetCspModification": [
+        "style-src"
+      ]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [
+      "icons/32x32.png",
+      "icons/64x64.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "publisher": "Nykon Hrytsyshyn",
+    "homepage": "https://rhumb.nykon.me",
+    "copyright": "Copyright © 2026 Nykon Hrytsyshyn",
+    "license": "MIT",
+    "licenseFile": "../../../LICENSE.md",
+    "category": "DeveloperTool",
+    "shortDescription": "Flowcharts by standard",
+    "longDescription": "Standard-conforming flowcharts from Mermaid-like text for software and engineering docs",
+    "macOS": {
+      "minimumSystemVersion": "14.0",
+      "signingIdentity": "-"
+    },
+    "windows": {
+      "nsis": {
+        "installerHooks": "./windows/hooks.nsh",
+        "languages": [
+          "English",
+          "Ukrainian"
+        ],
+        "displayLanguageSelector": true,
+        "installerIcon": "icons/icon.ico",
+        "uninstallerIcon": "icons/icon.ico",
+        "headerImage": "windows/header.bmp",
+        "sidebarImage": "windows/sidebar.bmp"
+      }
+    }
+  }
+}

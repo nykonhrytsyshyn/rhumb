@@ -61,7 +61,7 @@ function render(result: ActionResult): string {
   const content = stringify(result.ok ? result.value : { error: result.error });
 
   return content.length > MAX_TOOL_CHARS
-    ? `${content.slice(0, MAX_TOOL_CHARS)}… [cut: ${String(content.length - MAX_TOOL_CHARS)} more characters]`
+    ? `${content.slice(0, MAX_TOOL_CHARS)}... [cut: ${String(content.length - MAX_TOOL_CHARS)} more characters]`
     : content;
 }
 

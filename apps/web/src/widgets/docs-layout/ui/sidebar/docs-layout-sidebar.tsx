@@ -51,7 +51,7 @@ export function DocsLayoutSidebar({
 
       <nav
         aria-label={label}
-        className="sticky top-0 hidden h-dvh overflow-y-auto border-r p-6 pt-24 lg:block"
+        className="sticky top-(--top-inset) hidden h-[calc(100dvh-var(--top-inset))] overflow-y-auto border-r p-6 pt-24 lg:block"
       >
         <DocsLayoutNavList groups={groups} />
       </nav>

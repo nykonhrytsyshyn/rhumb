@@ -34,6 +34,7 @@ export function ShortcutsDialog({
         [t("common.canvas.fullscreen"), SHORTCUTS.fullscreen],
         [t("common.canvas.grid"), SHORTCUTS.grid],
         [t("common.panel.handle"), SHORTCUTS.panel],
+        [t("common.palette.title"), SHORTCUTS.palette],
         [t("common.shortcuts.title"), SHORTCUTS.help],
       ],
     ],

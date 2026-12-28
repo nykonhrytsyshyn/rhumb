@@ -61,6 +61,26 @@ The repository ships two different things, and they are versioned differently:
 Because they are separate, a release of the website alone does not touch npm, and
 versions on npm never have to look like a date.
 
+### Native apps
+
+Publishing the draft release starts `release-native.yaml`, which attaches the
+installers for Windows (x64, arm64), macOS (universal), Linux (x64, arm64) and
+the Android APK to it. They share the product version; `release.ts bump` writes
+it into the Rust crate as well.
+
+The Android job needs the secrets `ANDROID_KEYSTORE_BASE64`,
+`ANDROID_KEYSTORE_PASSWORD` and `ANDROID_KEY_ALIAS`, see
+[the native app](../apps/native/README.md#release-signing). Windows installers
+are unsigned and the macOS app is only ad-hoc signed.
+
+To run it by hand, open **Actions -> Releasing: Native Apps -> Run workflow**
+and pick a branch:
+
+- Leave `tag` empty for a dry run: the installers of that branch are kept as
+  artifacts of the run, and no release is touched.
+- Enter a tag such as `v26.12.42` to rebuild it and attach the installers to its
+  release, for a release that did not get them.
+
 ### Product version: CalVer
 
 ```text

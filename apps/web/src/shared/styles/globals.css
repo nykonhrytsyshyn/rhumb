@@ -3,6 +3,50 @@
 @import "./effects.css";
 
 @layer base {
+  :root {
+    --top-inset: 0px;
+  }
+
+  :root.custom-titlebar {
+    --top-inset: 2rem;
+  }
+
+  /* In a full screen window the title bar slides away and takes no room. */
+  :root.custom-titlebar.window-fullscreen {
+    --top-inset: 0px;
+  }
+
+  #root {
+    padding-top: var(--top-inset);
+  }
+
+  :root.custom-titlebar {
+    overflow: hidden;
+  }
+
+  :root.custom-titlebar body {
+    height: 100dvh;
+    overflow-y: auto;
+  }
+
+  :root.custom-titlebar body::-webkit-scrollbar-track {
+    margin-top: var(--top-inset);
+  }
+
+  :root.custom-titlebar :fullscreen {
+    --top-inset: 0px;
+  }
+
+  :root.android:not(:has([data-editor])) #root::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: var(--top-inset);
+    z-index: 40;
+    background: color-mix(in oklab, var(--background) 80%, transparent);
+    backdrop-filter: blur(12px);
+  }
+
   ::-webkit-scrollbar {
     @apply size-2;
   }

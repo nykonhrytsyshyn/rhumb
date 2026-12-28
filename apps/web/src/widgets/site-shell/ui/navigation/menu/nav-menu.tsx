@@ -41,7 +41,7 @@ export function NavMenu({
         </Dialog.Backdrop>
 
         {/* Menu panel */}
-        <Dialog.Popup className="fixed inset-y-0 right-0 z-raised flex w-full flex-col overflow-y-auto border-x bg-background shadow-2xl transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none data-ending-style:translate-x-full data-starting-style:translate-x-full sm:w-2/3 lg:w-1/2">
+        <Dialog.Popup className="fixed inset-y-0 right-0 z-raised flex w-full flex-col overflow-y-auto border-x bg-background pt-(--top-inset) shadow-2xl transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none data-ending-style:translate-x-full data-starting-style:translate-x-full sm:w-2/3 lg:w-1/2">
           <Dialog.Title className="sr-only">{t("site.nav.menu")}</Dialog.Title>
 
           <div className="flex flex-1 flex-col pt-4 max-sm:pb-24 sm:pt-20">
@@ -68,7 +68,11 @@ export function NavMenu({
             {/* Footer */}
             <div className="mt-auto border-t max-sm:border-b">
               <NavMenuSourceCard />
-              <NavMenuControls />
+              <NavMenuControls
+                onSearch={() => {
+                  onOpenChange(false);
+                }}
+              />
             </div>
           </div>
         </Dialog.Popup>

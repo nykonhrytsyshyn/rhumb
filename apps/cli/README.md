@@ -248,11 +248,11 @@ rhumb render diagram.rhumb -o diagram.png
   <h2 id="exit-codes">Exit codes</h2>
 </div>
 
-| Code | Meaning                                                          |
-|------|------------------------------------------------------------------|
-| `0`  | Done                                                             |
-| `1`  | Invalid diagram, or rendering failed (details on stderr)         |
-| `2`  | Wrong CLI usage (unknown option, missing file, bad encoding, …)  |
+| Code | Meaning                                                           |
+|------|-------------------------------------------------------------------|
+| `0`  | Done                                                              |
+| `1`  | Invalid diagram, or rendering failed (details on stderr)          |
+| `2`  | Wrong CLI usage (unknown option, missing file, bad encoding, ...) |
 
 <div align="center">
   <h2 id="versioning">Versioning</h2>

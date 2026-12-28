@@ -49,14 +49,14 @@ export function DiagramCanvasToolbar(): JSX.Element {
   ];
 
   return (
-    <div className="flex items-center gap-1 rounded-full border bg-background p-1">
+    <div className="flex items-center rounded-full border bg-background">
       {items.map((item) => (
         <Tooltip key={item.label}>
           <TooltipTrigger
             render={
               <Button
                 variant="ghost"
-                size="icon-sm"
+                size="icon"
                 aria-label={item.label}
                 onClick={item.run}
               />
