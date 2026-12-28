@@ -5,7 +5,8 @@ use tauri_plugin_opener::OpenerExt;
 const REPOSITORY_URL: &str = "https://git.nykon.me/rhumb";
 
 pub fn build<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<Menu<R>> {
-  let item = |id: &str, text: &str, keys: Option<&str>| MenuItem::with_id(app, id, text, true, keys);
+  let item =
+    |id: &str, text: &str, keys: Option<&str>| MenuItem::with_id(app, id, text, true, keys);
 
   let file = SubmenuBuilder::new(app, "File")
     .item(&item("export", "Export Diagram...", Some("CmdOrCtrl+E"))?)

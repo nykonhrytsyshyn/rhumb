@@ -2,7 +2,7 @@
 mod menu;
 
 #[cfg(desktop)]
-use tauri::{window::Color, Manager, Theme};
+use tauri::{Manager, Theme, window::Color};
 #[cfg(desktop)]
 use tauri_plugin_window_state::{StateFlags, WindowExt};
 
