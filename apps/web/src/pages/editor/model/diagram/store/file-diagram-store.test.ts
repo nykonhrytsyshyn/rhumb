@@ -4,7 +4,6 @@ import { MemoryDataFiles } from "@shared/lib/data-files";
 
 import { FileDiagramStore } from "./file-diagram-store";
 import type { SavedDiagram } from "./is-saved-diagram";
-import { MemoryDiagramStore } from "./memory-diagram-store";
 
 function diagram(id: string, updatedAt: number): SavedDiagram {
   return {
@@ -30,13 +29,14 @@ describe("FileDiagramStore", () => {
     expect((await store.list()).map((item) => item.id)).toEqual(["b", "a"]);
   });
 
-  it("copies the previous store once, so removals stay removed", async () => {
+  it("removes the file of a diagram", async () => {
     const files = new MemoryDataFiles();
-    const previous = new MemoryDiagramStore([diagram("old", 1)]);
+    const store = new FileDiagramStore(files);
 
-    await new FileDiagramStore(files, previous).remove("old");
+    await store.put(diagram("a", 1));
+    await store.remove("a");
 
-    expect(await new FileDiagramStore(files, previous).list()).toEqual([]);
+    expect(files.files.size).toBe(0);
   });
 
   it("refuses an id that would leave the folder", async () => {

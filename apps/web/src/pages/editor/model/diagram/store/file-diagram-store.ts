@@ -5,7 +5,6 @@ import { isSavedDiagram } from "./is-saved-diagram";
 import type { SavedDiagram } from "./is-saved-diagram";
 
 const FOLDER = "diagrams";
-const MIGRATED = "diagrams-migrated";
 
 function pathOf(id: string): string {
   if (!/^[\w-]+$/.test(id)) {
@@ -26,18 +25,12 @@ function parse(text: string | null): unknown {
 /** One JSON file per saved diagram, for the desktop and mobile app. */
 export class FileDiagramStore implements DiagramStore {
   private readonly files: DataFiles;
-  private readonly previous: DiagramStore | undefined;
-  private migration: Promise<void> | undefined;
 
-  /** `previous` is where diagrams were kept before; they are copied once. */
-  public constructor(files: DataFiles, previous?: DiagramStore) {
+  public constructor(files: DataFiles) {
     this.files = files;
-    this.previous = previous;
   }
 
   public async list(): Promise<readonly SavedDiagram[]> {
-    await this.migrate();
-
     const names = await this.files.list(FOLDER);
     const records = await Promise.all(
       names
@@ -51,45 +44,13 @@ export class FileDiagramStore implements DiagramStore {
   }
 
   public async put(diagram: SavedDiagram): Promise<void> {
-    await this.migrate();
-    await this.write(diagram);
-  }
-
-  public async remove(id: string): Promise<void> {
-    await this.migrate();
-    await this.files.remove(pathOf(id));
-  }
-
-  private write(diagram: SavedDiagram): Promise<void> {
-    return this.files.write(
+    await this.files.write(
       pathOf(diagram.id),
       `${JSON.stringify(diagram, null, 2)}\n`,
     );
   }
 
-  private migrate(): Promise<void> {
-    this.migration ??= this.copyPrevious().catch((error: unknown) => {
-      this.migration = undefined;
-      throw error;
-    });
-
-    return this.migration;
-  }
-
-  private async copyPrevious(): Promise<void> {
-    if (
-      this.previous === undefined ||
-      (await this.files.read(MIGRATED)) !== null
-    ) {
-      return;
-    }
-
-    for (const diagram of await this.previous.list()) {
-      if ((await this.files.read(pathOf(diagram.id))) === null) {
-        await this.write(diagram);
-      }
-    }
-
-    await this.files.write(MIGRATED, "");
+  public async remove(id: string): Promise<void> {
+    await this.files.remove(pathOf(id));
   }
 }

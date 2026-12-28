@@ -22,19 +22,14 @@ export class UserStorage implements StorageLike {
     this.onFailure = onFailure;
   }
 
-  /** Reads the file; the first time it is made from what `keys` hold now. */
-  public async useFile(
-    files: DataFiles,
-    path: string,
-    keys: readonly string[],
-  ): Promise<void> {
+  /** Takes the values from a file, and writes every change back to it. */
+  public async useFile(files: DataFiles, path: string): Promise<void> {
     await this.pending;
 
     const text = await files.read(path);
-    const entries =
-      text === null
-        ? keys.map((key) => [key, this.fallback().getItem(key)])
-        : Object.entries(JSON.parse(text) as Record<string, unknown>);
+    const entries = Object.entries(
+      text === null ? {} : (JSON.parse(text) as Record<string, unknown>),
+    );
 
     this.values = new Map(
       entries.filter(
@@ -43,11 +38,6 @@ export class UserStorage implements StorageLike {
     );
     this.files = files;
     this.path = path;
-
-    if (text === null && this.values.size > 0) {
-      this.flush();
-      await this.pending;
-    }
   }
 
   public getItem(key: string): string | null {
