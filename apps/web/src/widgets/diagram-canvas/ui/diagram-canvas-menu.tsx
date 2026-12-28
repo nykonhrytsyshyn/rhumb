@@ -2,6 +2,8 @@ import { type JSX, type ReactNode, useRef } from "react";
 
 import {
   IconFocusCentered,
+  IconMaximize,
+  IconMinimize,
   IconZoomIn,
   IconZoomOut,
 } from "@tabler/icons-react";
@@ -31,7 +33,7 @@ export function DiagramCanvasMenu({
   children,
 }: DiagramCanvasMenuProps): JSX.Element {
   const t = useT();
-  const { state, rootRef, fullscreen, fit, zoomIn, zoomOut } =
+  const { state, rootRef, fullscreen, fit, zoomIn, zoomOut, toggleFullscreen } =
     useDiagramCanvas();
   const empty = state.svg === null;
   const touch = useRef(false);
@@ -54,6 +56,12 @@ export function DiagramCanvasMenu({
       icon: <IconZoomOut />,
       shortcut: SHORTCUTS.zoomOut,
       run: zoomOut,
+    },
+    {
+      label: t("common.canvas.fullscreen"),
+      icon: fullscreen ? <IconMinimize /> : <IconMaximize />,
+      shortcut: SHORTCUTS.fullscreen,
+      run: toggleFullscreen,
     },
   ];
 
