@@ -243,7 +243,7 @@ export function EditorPage(): JSX.Element {
                 render={
                   <Button
                     variant="outline"
-                    size="icon-lg"
+                    size="icon"
                     className="bg-background"
                     aria-label={t("common.palette.title")}
                     onClick={() => {
