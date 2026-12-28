@@ -33,7 +33,7 @@ export function ThemeToggler(): JSX.Element {
         render={
           <Button
             variant="outline"
-            size="icon-sm"
+            size="icon"
             aria-label={label}
             onClick={() => {
               setTheme(nextTheme(theme));
