@@ -1,11 +1,11 @@
 import type { JSX } from "react";
 
 import {
+  IconChecklist,
   IconCopy,
   IconDownload,
   IconExternalLink,
   IconPencil,
-  IconSelectAll,
   IconTrash,
 } from "@tabler/icons-react";
 
@@ -55,7 +55,7 @@ export function DiagramLibraryCardMenuItems({
       {onSelect === undefined ? null : (
         <>
           <DropdownMenuItem onClick={onSelect}>
-            <IconSelectAll /> {t("editor.library.selectOne")}
+            <IconChecklist /> {t("editor.library.selectOne")}
           </DropdownMenuItem>
 
           <DropdownMenuSeparator />
