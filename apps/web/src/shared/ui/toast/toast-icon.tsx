@@ -25,7 +25,7 @@ export function ToastIcon({ type }: ToastIconProps): JSX.Element | null {
     <span
       data-slot="toast-icon"
       aria-hidden="true"
-      className="shrink-0 [&_svg]:pointer-events-none [&_svg]:size-4"
+      className="shrink-0 [&_svg]:pointer-events-none [&_svg]:size-5"
     >
       {icon}
     </span>

@@ -34,7 +34,7 @@ export function ToastList({ closeLabel }: ToastListProps): JSX.Element[] {
 
         <ToastPrimitive.Close
           aria-label={closeLabel}
-          render={<Button variant="ghost" size="icon-xs" />}
+          render={<Button variant="ghost" size="icon-sm" />}
         >
           <IconX />
         </ToastPrimitive.Close>
