@@ -83,7 +83,7 @@ export function TitleBar({ menus }: TitleBarProps): JSX.Element {
       <div {...drag} className="h-full flex-1" />
 
       {/* Window controls */}
-      <WindowControls />
+      <WindowControls fullscreen={fullscreen} />
     </header>
   );
 }

@@ -6,7 +6,13 @@ import { getCurrentWindow } from "@tauri-apps/api/window";
 
 import { Button } from "@shared/ui/button";
 
-export function WindowControls(): JSX.Element {
+export interface WindowControlsProps {
+  readonly fullscreen: boolean;
+}
+
+export function WindowControls({
+  fullscreen,
+}: WindowControlsProps): JSX.Element {
   const [isMaximized, setIsMaximized] = useState(false);
 
   useEffect(() => {
@@ -42,6 +48,15 @@ export function WindowControls(): JSX.Element {
     };
   }, []);
 
+  const restores = fullscreen || isMaximized;
+  const toggleSize = (): void => {
+    const appWindow = getCurrentWindow();
+
+    void (fullscreen
+      ? appWindow.setFullscreen(false)
+      : appWindow.toggleMaximize());
+  };
+
   return (
     <div className="flex h-full">
       <Button
@@ -59,10 +74,10 @@ export function WindowControls(): JSX.Element {
         variant="ghost"
         size="fill-icon"
         placement="docked"
-        aria-label={isMaximized ? "Restore" : "Maximize"}
-        onClick={() => void getCurrentWindow().toggleMaximize()}
+        aria-label={restores ? "Restore" : "Maximize"}
+        onClick={toggleSize}
       >
-        {isMaximized ? (
+        {restores ? (
           <IconCopy className="size-3! -scale-x-100" />
         ) : (
           <IconSquare className="size-3!" />
