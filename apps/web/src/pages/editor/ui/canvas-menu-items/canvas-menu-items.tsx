@@ -3,14 +3,12 @@ import type { JSX } from "react";
 import {
   IconAdjustmentsHorizontal,
   IconCode,
-  IconCommand,
   IconCopy,
   IconDownload,
 } from "@tabler/icons-react";
 
 import { SHORTCUTS } from "@shared/config/shortcuts";
 import { useT } from "@shared/i18n";
-import { paletteStore } from "@shared/lib/command-palette";
 import {
   DropdownMenuItem,
   DropdownMenuSeparator,
@@ -90,17 +88,6 @@ export function CanvasMenuItems({
         {panelOpen ? t("common.panel.close") : t("common.panel.open")}
         <DropdownMenuShortcut>
           <ShortcutKeys shortcut={SHORTCUTS.panel} />
-        </DropdownMenuShortcut>
-      </DropdownMenuItem>
-
-      <DropdownMenuItem
-        onClick={() => {
-          paletteStore.setOpen(true);
-        }}
-      >
-        <IconCommand /> {t("common.palette.title")}
-        <DropdownMenuShortcut>
-          <ShortcutKeys shortcut={SHORTCUTS.palette} />
         </DropdownMenuShortcut>
       </DropdownMenuItem>
 

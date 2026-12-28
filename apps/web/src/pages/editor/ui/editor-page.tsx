@@ -20,6 +20,8 @@ import {
 import { useHotkeys } from "@shared/lib/use-hotkeys";
 import { usePageMeta } from "@shared/lib/use-page-meta";
 import { Button } from "@shared/ui/button";
+import { ShortcutKeys } from "@shared/ui/shortcut-keys";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@shared/ui/tooltip";
 
 import { useEditorAgentActions } from "../agent";
 import { EDITOR_TABS } from "../config/editor-tabs";
@@ -224,6 +226,7 @@ export function EditorPage(): JSX.Element {
         >
           <DiagramCanvas.Viewport />
         </DiagramCanvas.Menu>
+
         <DiagramCanvas.Empty />
 
         <DiagramCanvas.Slot position="top-left">
@@ -235,18 +238,29 @@ export function EditorPage(): JSX.Element {
 
         <DiagramCanvas.Slot position="top-right">
           <div className="flex items-center gap-2">
-            <Button
-              variant="outline"
-              size="icon-lg"
-              className="bg-background"
-              aria-label={t("common.palette.title")}
-              title={t("common.palette.title")}
-              onClick={() => {
-                paletteStore.setOpen(true);
-              }}
-            >
-              <IconCommand />
-            </Button>
+            <Tooltip>
+              <TooltipTrigger
+                render={
+                  <Button
+                    variant="outline"
+                    size="icon-lg"
+                    className="bg-background"
+                    aria-label={t("common.palette.title")}
+                    title={t("common.palette.title")}
+                    onClick={() => {
+                      paletteStore.setOpen(true);
+                    }}
+                  />
+                }
+              >
+                <IconCommand />
+              </TooltipTrigger>
+
+              <TooltipContent>
+                {t("common.palette.title")}
+                <ShortcutKeys shortcut={SHORTCUTS.palette} />
+              </TooltipContent>
+            </Tooltip>
             <DiagramCanvas.Toolbar />
           </div>
         </DiagramCanvas.Slot>
