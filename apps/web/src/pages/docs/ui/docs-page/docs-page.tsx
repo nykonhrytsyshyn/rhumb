@@ -1,6 +1,7 @@
 import { type JSX, useMemo } from "react";
 
-import { Link, useParams } from "@tanstack/react-router";
+import { IconFileText } from "@tabler/icons-react";
+import { Link, useParams, useRouter } from "@tanstack/react-router";
 
 import { DocsLayout } from "@widgets/docs-layout";
 import { SiteShell } from "@widgets/site-shell";
@@ -11,6 +12,7 @@ import {
   useT,
   withLanguagePrefix,
 } from "@shared/i18n";
+import { usePaletteContribution } from "@shared/lib/command-palette";
 import { usePageMeta } from "@shared/lib/use-page-meta";
 
 import type { DocEntry } from "../../lib/doc-entry";
@@ -30,6 +32,24 @@ export function DocsPage(): JSX.Element {
   const groups = useMemo(() => groupDocs(entries), [entries]);
   const index = entries.findIndex((entry) => entry.slug === slug);
   const entry = entries[index];
+
+  const router = useRouter();
+
+  usePaletteContribution("docs", {
+    order: 0,
+    groups: [
+      {
+        heading: t("common.palette.docsGroup"),
+        commands: entries.map((item) => ({
+          id: `doc-${item.slug}`,
+          label: item.title,
+          icon: <IconFileText />,
+          checked: item.slug === slug,
+          run: () => void router.navigate({ to: localize(docPath(item.slug)) }),
+        })),
+      },
+    ],
+  });
 
   usePageMeta({
     title:

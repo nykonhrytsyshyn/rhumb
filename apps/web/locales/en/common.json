@@ -105,6 +105,19 @@
     "downloadStarted": "Download started",
     "fileFailed": "Could not save the file",
     "showInFolder": "Show in folder",
-    "loadFailed": "Could not read the saved data"
+    "loadFailed": "Could not read the saved data",
+    "savesFolder": "Open saves folder"
+  },
+  "palette": {
+    "title": "Command palette",
+    "placeholder": "Type a command or a diagram name...",
+    "empty": "Nothing found",
+    "saved": "Saved diagrams",
+    "app": "Appearance and language",
+    "docs": "Documentation",
+    "about": "About Rhumb",
+    "navigation": "Go to",
+    "editor": "Editor",
+    "docsGroup": "Documentation pages"
   }
 }

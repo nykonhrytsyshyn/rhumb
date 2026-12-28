@@ -1,5 +1,6 @@
 import { type JSX, useLayoutEffect, useState } from "react";
 
+import { IconCommand } from "@tabler/icons-react";
 import { useRouterState } from "@tanstack/react-router";
 
 import { EXPORT_FORMAT_LABELS } from "@rhumb/export";
@@ -12,8 +13,13 @@ import { ThemeToggler } from "@features/theme";
 
 import { SHORTCUTS } from "@shared/config/shortcuts";
 import { useI18n } from "@shared/i18n";
+import {
+  paletteStore,
+  usePaletteContribution,
+} from "@shared/lib/command-palette";
 import { useHotkeys } from "@shared/lib/use-hotkeys";
 import { usePageMeta } from "@shared/lib/use-page-meta";
+import { Button } from "@shared/ui/button";
 
 import { useEditorAgentActions } from "../agent";
 import { EDITOR_TABS } from "../config/editor-tabs";
@@ -23,6 +29,7 @@ import { useEditorPage } from "../model/use-editor-page";
 import { useExportActions } from "../model/use-export-actions";
 import { useExportDialog } from "../model/use-export-dialog";
 import { CanvasMenuItems } from "./canvas-menu-items";
+import { CanvasPalette, useDiagramCommands } from "./command-palette";
 import { RepositoryButton } from "./diagram";
 import {
   ActionsSection,
@@ -60,6 +67,22 @@ export function EditorPage(): JSX.Element {
     page.rendered.size,
     page.exportSettings.settings,
   );
+
+  usePaletteContribution("editor", {
+    order: 1,
+    groups: useDiagramCommands({
+      page,
+      actions: exportActions,
+      blocked: exportBlocked,
+      onExportSettings: () => {
+        exportDialog.onOpenChange(true);
+      },
+      onShortcuts: () => {
+        setShortcutsOpen(true);
+      },
+    }),
+    onLanguage: page.followLanguage,
+  });
 
   function togglePanel(): void {
     page.setPanelOpen(!page.panelOpen);
@@ -211,10 +234,26 @@ export function EditorPage(): JSX.Element {
         </DiagramCanvas.Slot>
 
         <DiagramCanvas.Slot position="top-right">
-          <DiagramCanvas.Toolbar />
+          <div className="flex items-center gap-2">
+            <Button
+              variant="outline"
+              size="icon-lg"
+              className="bg-background"
+              aria-label={t("common.palette.title")}
+              title={t("common.palette.title")}
+              onClick={() => {
+                paletteStore.setOpen(true);
+              }}
+            >
+              <IconCommand />
+            </Button>
+            <DiagramCanvas.Toolbar />
+          </div>
         </DiagramCanvas.Slot>
 
         <DiagramCanvas.Alert />
+
+        <CanvasPalette />
 
         <DiagramCanvas.Slot position="bottom-left">
           <DiagramCanvas.GridToggle />

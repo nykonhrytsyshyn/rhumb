@@ -16,6 +16,7 @@ export const SHORTCUTS = {
   fullscreen: { codes: ["KeyF"], key: "F" },
   grid: { codes: ["KeyG"], key: "G" },
   panel: { codes: ["BracketLeft"], key: "[" },
+  palette: { codes: ["KeyK"], key: "K", mod: true },
   help: { codes: ["Slash"], key: "?", shift: "any" },
   exportSettings: { codes: ["KeyE"], key: "E", mod: true },
   download: { codes: ["KeyS"], key: "S", mod: true },

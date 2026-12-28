@@ -11,16 +11,18 @@ import { DialogPortal } from "./dialog-portal";
 
 export interface DialogContentProps extends DialogPrimitive.Popup.Props {
   closeLabel?: string;
+  container?: DialogPrimitive.Portal.Props["container"];
 }
 
 export function DialogContent({
   className,
   children,
   closeLabel,
+  container,
   ...props
 }: DialogContentProps): JSX.Element {
   return (
-    <DialogPortal>
+    <DialogPortal container={container}>
       <DialogOverlay />
       <DialogPrimitive.Popup
         data-slot="dialog-content"

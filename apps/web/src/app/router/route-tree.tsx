@@ -9,7 +9,9 @@ import { EditorPage } from "@pages/editor";
 
 import { DEFAULT_LANGUAGE, SUPPORTED_LANGUAGES } from "@shared/i18n";
 
-const rootRoute = createRootRoute({ component: Outlet });
+import { RootLayout } from "./root-layout";
+
+const rootRoute = createRootRoute({ component: RootLayout });
 
 function pagesOf(parent: typeof rootRoute | AnyLanguageRoute) {
   return [

@@ -3,6 +3,7 @@ import {
   IconBook,
   IconBrandGithub,
   IconCode,
+  IconCommand,
   IconDownload,
   IconFolderOpen,
   IconInfoCircle,
@@ -12,7 +13,7 @@ import {
 
 import type { TitleBarMenu } from "@widgets/title-bar";
 
-import type { Shortcut } from "@shared/config/shortcuts";
+import { SHORTCUTS, type Shortcut } from "@shared/config/shortcuts";
 
 import { type MenuCommand, runMenuCommand } from "./run-menu-command";
 
@@ -60,6 +61,9 @@ export const MENUS: readonly TitleBarMenu[] = [
   {
     label: "View",
     items: [
+      item("Command palette", "palette", IconCommand, {
+        shortcut: SHORTCUTS.palette,
+      }),
       item("Editor", "editor", IconPencil, { shortcut: KEYS.editor }),
       item("Documentation", "docs", IconBook, { shortcut: KEYS.docs }),
       item("Full screen", "fullscreen", IconArrowsMaximize, {

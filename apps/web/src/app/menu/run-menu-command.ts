@@ -2,6 +2,7 @@ import { getCurrentWindow } from "@tauri-apps/api/window";
 
 import { agentActions } from "@shared/agent";
 import { SITE } from "@shared/config/site";
+import { paletteStore } from "@shared/lib/command-palette";
 import { openExternal } from "@shared/lib/open-external";
 import { openSavesFolder } from "@shared/lib/saves-folder";
 
@@ -11,6 +12,9 @@ const COMMANDS = {
   export: () => void agentActions.invoke("export_run", { action: "download" }),
   "copy-svg": () =>
     void agentActions.invoke("export_run", { action: "copy-svg" }),
+  palette: () => {
+    paletteStore.setOpen(true);
+  },
   editor: () => void router.navigate({ to: "/" }),
   docs: () => void router.navigate({ to: "/docs" }),
   about: () => void router.navigate({ to: "/about" }),

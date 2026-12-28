@@ -68,7 +68,11 @@ export function NavMenu({
             {/* Footer */}
             <div className="mt-auto border-t max-sm:border-b">
               <NavMenuSourceCard />
-              <NavMenuControls />
+              <NavMenuControls
+                onSearch={() => {
+                  onOpenChange(false);
+                }}
+              />
             </div>
           </div>
         </Dialog.Popup>
