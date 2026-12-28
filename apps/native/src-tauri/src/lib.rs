@@ -3,6 +3,13 @@ mod menu;
 
 #[cfg(desktop)]
 use tauri::{window::Color, Manager, Theme};
+#[cfg(desktop)]
+use tauri_plugin_window_state::{StateFlags, WindowExt};
+
+#[cfg(desktop)]
+const WINDOW_STATE: StateFlags = StateFlags::SIZE
+  .union(StateFlags::POSITION)
+  .union(StateFlags::MAXIMIZED);
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
@@ -13,6 +20,12 @@ pub fn run() {
 
   #[cfg(desktop)]
   let builder = builder
+    .plugin(
+      tauri_plugin_window_state::Builder::new()
+        .with_state_flags(WINDOW_STATE)
+        .skip_initial_state("main")
+        .build(),
+    )
     .setup(|app| {
       let Some(window) = app.get_webview_window("main") else {
         return Ok(());
@@ -31,6 +44,7 @@ pub fn run() {
         Color(255, 255, 255, 255)
       };
       window.set_background_color(Some(colour))?;
+      window.restore_state(WINDOW_STATE)?;
       window.show()?;
 
       Ok(())
