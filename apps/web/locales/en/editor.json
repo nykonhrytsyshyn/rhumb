@@ -321,6 +321,7 @@
       "slider": "Compare the saved and the new diagram",
       "sliderValue": "Saved diagram: {saved}%, new diagram: {current}%",
       "confirm": "Update"
-    }
+    },
+    "selectOne": "Select"
   }
 }

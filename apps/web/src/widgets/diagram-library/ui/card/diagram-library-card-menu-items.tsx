@@ -5,6 +5,7 @@ import {
   IconDownload,
   IconExternalLink,
   IconPencil,
+  IconSelectAll,
   IconTrash,
 } from "@tabler/icons-react";
 
@@ -25,6 +26,7 @@ import {
 export interface DiagramLibraryCardMenuItemsProps {
   readonly details: DiagramLibraryCardDetails;
   readonly onOpen?: () => void;
+  readonly onSelect?: () => void;
   readonly onRename: () => void;
   readonly onDuplicate: () => void;
   readonly onDownload: () => void;
@@ -34,6 +36,7 @@ export interface DiagramLibraryCardMenuItemsProps {
 export function DiagramLibraryCardMenuItems({
   details,
   onOpen,
+  onSelect,
   onRename,
   onDuplicate,
   onDownload,
@@ -47,6 +50,16 @@ export function DiagramLibraryCardMenuItems({
         <DropdownMenuItem onClick={onOpen}>
           <IconExternalLink /> {t("common.shortcuts.open")}
         </DropdownMenuItem>
+      )}
+
+      {onSelect === undefined ? null : (
+        <>
+          <DropdownMenuItem onClick={onSelect}>
+            <IconSelectAll /> {t("editor.library.selectOne")}
+          </DropdownMenuItem>
+
+          <DropdownMenuSeparator />
+        </>
       )}
 
       <DropdownMenuItem onClick={onRename}>
