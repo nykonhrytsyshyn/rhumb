@@ -246,7 +246,6 @@ export function EditorPage(): JSX.Element {
                     size="icon-lg"
                     className="bg-background"
                     aria-label={t("common.palette.title")}
-                    title={t("common.palette.title")}
                     onClick={() => {
                       paletteStore.setOpen(true);
                     }}
