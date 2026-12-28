@@ -20,7 +20,7 @@ import { type MenuCommand, runMenuCommand } from "./run-menu-command";
 type Item = TitleBarMenu["items"][number];
 
 function item(
-  label: string,
+  label: Item["label"],
   command: MenuCommand,
   icon: Item["icon"],
   extra: { readonly shortcut?: Shortcut; readonly separated?: boolean } = {},
@@ -46,37 +46,41 @@ const KEYS = {
 
 export const MENUS: readonly TitleBarMenu[] = [
   {
-    label: "File",
+    label: "common.menu.file",
     items: [
-      item("Export diagram...", "export", IconDownload, {
+      item("common.menu.exportDiagram", "export", IconDownload, {
         shortcut: KEYS.export,
       }),
-      item("Copy as SVG", "copy-svg", IconCode, { shortcut: KEYS.copySvg }),
-      item("Open saves folder", "saves-folder", IconFolderOpen, {
+      item("common.menu.copySvg", "copy-svg", IconCode, {
+        shortcut: KEYS.copySvg,
+      }),
+      item("common.menu.savesFolder", "saves-folder", IconFolderOpen, {
         separated: true,
       }),
-      item("Exit", "quit", IconPower, { separated: true }),
+      item("common.menu.exit", "quit", IconPower, { separated: true }),
     ],
   },
   {
-    label: "View",
+    label: "common.menu.view",
     items: [
-      item("Command palette", "palette", IconCommand, {
+      item("common.menu.palette", "palette", IconCommand, {
         shortcut: SHORTCUTS.palette,
       }),
-      item("Editor", "editor", IconPencil, { shortcut: KEYS.editor }),
-      item("Documentation", "docs", IconBook, { shortcut: KEYS.docs }),
-      item("Full screen", "fullscreen", IconArrowsMaximize, {
+      item("common.menu.editor", "editor", IconPencil, {
+        shortcut: KEYS.editor,
+      }),
+      item("common.menu.docs", "docs", IconBook, { shortcut: KEYS.docs }),
+      item("common.menu.fullscreen", "fullscreen", IconArrowsMaximize, {
         shortcut: KEYS.fullscreen,
         separated: true,
       }),
     ],
   },
   {
-    label: "Help",
+    label: "common.menu.help",
     items: [
-      item("About Rhumb", "about", IconInfoCircle),
-      item("Source code", "repository", IconBrandGithub),
+      item("common.menu.about", "about", IconInfoCircle),
+      item("common.menu.source", "repository", IconBrandGithub),
     ],
   },
 ];

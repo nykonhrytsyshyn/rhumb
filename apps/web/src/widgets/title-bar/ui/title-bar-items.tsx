@@ -1,5 +1,6 @@
 import { Fragment, type JSX } from "react";
 
+import { useT } from "@shared/i18n";
 import {
   DropdownMenuItem,
   DropdownMenuSeparator,
@@ -14,6 +15,8 @@ export interface TitleBarItemsProps {
 }
 
 export function TitleBarItems({ items }: TitleBarItemsProps): JSX.Element {
+  const t = useT();
+
   return (
     <>
       {items.map(({ label, icon: Icon, shortcut, separated, run }) => (
@@ -21,7 +24,7 @@ export function TitleBarItems({ items }: TitleBarItemsProps): JSX.Element {
           {separated === true && <DropdownMenuSeparator />}
 
           <DropdownMenuItem onClick={run}>
-            <Icon /> {label}
+            <Icon /> {t(label)}
             {shortcut !== undefined && (
               <DropdownMenuShortcut>
                 <ShortcutKeys shortcut={shortcut} />

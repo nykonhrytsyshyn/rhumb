@@ -119,5 +119,25 @@
     "navigation": "Go to",
     "editor": "Editor",
     "docsGroup": "Documentation pages"
+  },
+  "menu": {
+    "file": "File",
+    "view": "View",
+    "help": "Help",
+    "exportDiagram": "Export diagram...",
+    "copySvg": "Copy as SVG",
+    "savesFolder": "Open saves folder",
+    "exit": "Exit",
+    "palette": "Command palette",
+    "editor": "Editor",
+    "docs": "Documentation",
+    "fullscreen": "Full screen",
+    "about": "About Rhumb",
+    "source": "Source code",
+    "minimize": "Minimize",
+    "maximize": "Maximize",
+    "restore": "Restore",
+    "close": "Close",
+    "exitFullscreen": "Exit full screen"
   }
 }

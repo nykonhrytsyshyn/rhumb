@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { IconCopy, IconMinus, IconSquare, IconX } from "@tabler/icons-react";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 
+import { useT } from "@shared/i18n";
 import { Button } from "@shared/ui/button";
 
 export interface WindowControlsProps {
@@ -13,6 +14,7 @@ export interface WindowControlsProps {
 export function WindowControls({
   fullscreen,
 }: WindowControlsProps): JSX.Element {
+  const t = useT();
   const [isMaximized, setIsMaximized] = useState(false);
 
   useEffect(() => {
@@ -49,6 +51,7 @@ export function WindowControls({
   }, []);
 
   const restores = fullscreen || isMaximized;
+  const sizeKey = isMaximized ? "common.menu.restore" : "common.menu.maximize";
   const toggleSize = (): void => {
     const appWindow = getCurrentWindow();
 
@@ -64,7 +67,7 @@ export function WindowControls({
         size="fill-icon"
         placement="docked"
         divider="left"
-        aria-label="Minimize"
+        aria-label={t("common.menu.minimize")}
         onClick={() => void getCurrentWindow().minimize()}
       >
         <IconMinus />
@@ -74,7 +77,7 @@ export function WindowControls({
         variant="ghost"
         size="fill-icon"
         placement="docked"
-        aria-label={restores ? "Restore" : "Maximize"}
+        aria-label={t(fullscreen ? "common.menu.exitFullscreen" : sizeKey)}
         onClick={toggleSize}
       >
         {restores ? (
@@ -88,7 +91,7 @@ export function WindowControls({
         variant="ghost"
         size="fill-icon"
         placement="docked"
-        aria-label="Close"
+        aria-label={t("common.menu.close")}
         className={`hover:bg-red-600! hover:text-white!`}
         onClick={() => void getCurrentWindow().close()}
       >

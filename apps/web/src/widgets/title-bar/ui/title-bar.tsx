@@ -1,6 +1,7 @@
 import { type ComponentType, type JSX, useState } from "react";
 
 import type { Shortcut } from "@shared/config/shortcuts";
+import { type TranslationKey, useT } from "@shared/i18n";
 import { cn } from "@shared/lib/cn";
 import {
   DropdownMenu,
@@ -13,9 +14,9 @@ import { TitleBarItems } from "./title-bar-items";
 import { WindowControls } from "./window-controls";
 
 export interface TitleBarMenu {
-  readonly label: string;
+  readonly label: TranslationKey;
   readonly items: readonly {
-    readonly label: string;
+    readonly label: TranslationKey;
     readonly icon: ComponentType;
     readonly shortcut?: Shortcut;
     readonly separated?: boolean;
@@ -28,6 +29,7 @@ export interface TitleBarProps {
 }
 
 export function TitleBar({ menus }: TitleBarProps): JSX.Element {
+  const t = useT();
   const { fullscreen, near } = useAutoHide();
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const hidden = fullscreen && !near && openMenu === null;
@@ -70,7 +72,7 @@ export function TitleBar({ menus }: TitleBarProps): JSX.Element {
           }}
         >
           <DropdownMenuTrigger className="h-full border-r px-4 text-xs text-muted-foreground hover:bg-muted hover:text-foreground data-popup-open:bg-muted data-popup-open:text-foreground dark:hover:bg-muted/50">
-            {menu.label}
+            {t(menu.label)}
           </DropdownMenuTrigger>
 
           <DropdownMenuContent className="w-64">
