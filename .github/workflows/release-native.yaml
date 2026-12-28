@@ -4,18 +4,23 @@
 # Builds the desktop and Android apps when a product release (vYY.M.N) is      #
 # published and attaches the installers to it.                                 #
 #                                                                              #
-# Two jobs, each with the least privilege it needs:                            #
+# Jobs, each with the least privilege it needs:                                #
+#  0. prepare: decides what to build and where the installers go.              #
 #  1. desktop: builds Windows, macOS (universal) and Linux binaries via        #
-#     `tauri-apps/tauri-action` and uploads them to the GitHub Release.        #
+#     `tauri-apps/tauri-action`.                                               #
 #  2. android: checks signing secrets, initializes the Android project if      #
-#     missing, builds and signs the APK, and attaches it to the release.       #
+#     missing, builds and signs the APK.                                       #
 #                                                                              #
 # Required repository secrets (for Android signing):                           #
 #   ANDROID_KEYSTORE_BASE64    base64-encoded release keystore (.jks)          #
 #   ANDROID_KEYSTORE_PASSWORD  password for the keystore                       #
 #   ANDROID_KEY_ALIAS          key alias inside the keystore                   #
 #                                                                              #
-# Manual run: builds every target without uploading anything to a release.     #
+# Manual run (pick the branch in "Run workflow"):                              #
+#   tag empty    - dry run: builds the chosen branch and keeps the installers  #
+#                  as artifacts of the run; no release is touched.             #
+#   tag vYY.M.N  - rebuilds that tag and attaches the installers to its        #
+#                  release, replacing files of the same name.                  #
 #                                                                              #
 # See: RELEASING.md - for more details on the release process.                 #
 # ============================================================================ #
@@ -24,20 +29,58 @@ name: "Releasing: Native Apps"
 
 on:
   workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to rebuild, e.g. v26.12.7. Empty: dry run."
+        type: "string"
+        default: ""
   release:
     types: ["published"]
 
 concurrency:
-  group: "native-apps"
+  group: "native-apps-${{ github.event.release.tag_name || inputs.tag || github.ref }}"
   cancel-in-progress: false
 
 permissions:
   contents: "read"
 
 jobs:
+  prepare:
+    name: "Prepare"
+    if: github.event_name != 'release' || startsWith(github.event.release.tag_name, 'v')
+    runs-on: "ubuntu-latest"
+    timeout-minutes: 5
+
+    outputs:
+      tag: ${{ steps.target.outputs.tag }}
+      release_id: ${{ steps.target.outputs.release_id }}
+
+    steps:
+      - name: "Run: Find the release"
+        id: "target"
+        shell: "bash"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: |
+          if [ -z "${TAG}" ]; then
+            echo "Dry run: nothing will be attached to a release."
+            exit 0
+          fi
+
+          if [[ ! "${TAG}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::'${TAG}' is not a product release tag (vYY.M.N)"
+            exit 1
+          fi
+
+          release_id="$(gh release view "${TAG}" --json databaseId --jq .databaseId)"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "release_id=${release_id}" >> "$GITHUB_OUTPUT"
+
   desktop:
     name: "${{ matrix.name }}"
-    if: github.event_name != 'release' || startsWith(github.event.release.tag_name, 'v')
+    needs: "prepare"
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
 
@@ -57,6 +100,8 @@ jobs:
     steps:
       - name: "Setup: Checkout"
         uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.prepare.outputs.tag || github.sha }}
 
       - name: "Setup: Linux libraries"
         if: runner.os == 'Linux'
@@ -92,12 +137,13 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           projectPath: "apps/native"
-          releaseId: ${{ github.event.release.id }}
+          releaseId: ${{ needs.prepare.outputs.release_id }}
+          uploadWorkflowArtifacts: ${{ needs.prepare.outputs.release_id == '' }}
           args: ${{ matrix.args }}
 
   android:
     name: "Android"
-    if: github.event_name != 'release' || startsWith(github.event.release.tag_name, 'v')
+    needs: "prepare"
     runs-on: "ubuntu-latest"
     timeout-minutes: 60
 
@@ -128,6 +174,8 @@ jobs:
 
       - name: "Setup: Checkout"
         uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.prepare.outputs.tag || github.sha }}
 
       - name: "Setup: pnpm"
         uses: pnpm/action-setup@v6
@@ -171,10 +219,20 @@ jobs:
           export NDK_HOME="${ANDROID_NDK_LATEST_HOME}"
           pnpm run native:android:apk
 
+      - name: "Run: Keep the APK with the run"
+        if: needs.prepare.outputs.tag == ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: "rhumb-android-apk"
+          path: "apps/native/dist-android/*.apk"
+          if-no-files-found: "error"
+          retention-days: 14
+
       - name: "Run: Attach APK to the release"
-        if: github.event_name == 'release'
+        if: needs.prepare.outputs.tag != ''
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TAG: ${{ github.event.release.tag_name }}
+          TAG: ${{ needs.prepare.outputs.tag }}
+          GH_REPO: ${{ github.repository }}
         run: |
           gh release upload "${TAG}" apps/native/dist-android/*.apk --clobber
