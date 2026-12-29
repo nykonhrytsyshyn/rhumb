@@ -1,6 +1,8 @@
 import type { JSX } from "react";
 
-import { useT } from "@shared/i18n";
+import { Link } from "@tanstack/react-router";
+
+import { useLocalizedPath, useT } from "@shared/i18n";
 import { Label } from "@shared/ui/label";
 
 import type { DeveloperMode } from "../../../../model/use-developer-mode";
@@ -13,6 +15,7 @@ export interface OtherSectionProps {
 
 export function OtherSection({ developer }: OtherSectionProps): JSX.Element {
   const t = useT();
+  const localize = useLocalizedPath();
 
   return (
     <section className="flex flex-col gap-3">
@@ -22,6 +25,13 @@ export function OtherSection({ developer }: OtherSectionProps): JSX.Element {
 
       <AssistantSetting />
       <DevModeSetting developer={developer} />
+
+      <Link
+        to={localize("/privacy/")}
+        className="text-xs text-muted-foreground underline underline-offset-4 hover:text-foreground"
+      >
+        {t("editor.config.other.privacy")}
+      </Link>
     </section>
   );
 }

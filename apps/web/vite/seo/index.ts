@@ -14,6 +14,7 @@ import {
   editorPage,
   landingPage,
   lastModified,
+  legalPage,
   renderLlmsFull,
   renderLlmsTxt,
   renderSitemap,
@@ -47,6 +48,7 @@ function allPages(
       title: SITE_TEXT[language].meta.landingTitle,
       description: SITE_TEXT[language].meta.landingDescription,
     }),
+    ...readDocs(webRoot, language, "legal").map((doc) => legalPage(site, doc)),
     ...(docsByLanguage.get(language) ?? []).map((doc) =>
       docPage(site, doc, (title) =>
         doc.slug === "index"

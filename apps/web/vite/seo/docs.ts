@@ -63,8 +63,9 @@ export function parseDoc(
 export function readDocs(
   webRoot: string,
   language: SeoLanguage,
+  folder: "docs" | "legal" = "docs",
 ): readonly DocSource[] {
-  const dir = path.join(webRoot, "locales", language, "docs");
+  const dir = path.join(webRoot, "locales", language, folder);
 
   return readdirSync(dir)
     .filter((name) => name.endsWith(".md"))
