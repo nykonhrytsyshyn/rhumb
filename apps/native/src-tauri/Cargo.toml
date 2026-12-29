@@ -4,7 +4,6 @@ version = "26.12.9"
 description = "Standard-conforming flowcharts from Mermaid-like text for software and engineering docs"
 authors = ["Nykon Hrytsyshyn"]
 license = "MIT"
-license-file = "../../../LICENSE.md"
 homepage = "https://rhumb.nykon.me"
 repository = "https://github.com/nykonhrytsyshyn/rhumb"
 edition = "2024"
