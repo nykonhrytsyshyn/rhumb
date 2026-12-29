@@ -6,6 +6,7 @@ build/
 builds/
 dist/
 dist-android/
+dist-msix/
 dev-dist/
 out/
 logs/

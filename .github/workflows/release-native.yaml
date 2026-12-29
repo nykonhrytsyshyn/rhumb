@@ -9,12 +9,20 @@
 #  1. desktop: builds Windows, macOS (universal) and Linux binaries via        #
 #     `tauri-apps/tauri-action`.                                               #
 #  2. android: checks signing secrets, initializes the Android project if      #
-#     missing, builds and signs the APK.                                       #
+#     missing, builds and signs the APK and the Google Play AAB.               #
+#  3. msstore: packs the MSIX for the Microsoft Store.                         #
+#                                                                              #
+# The AAB and MSIX are only useful to their store, so they stay artifacts of   #
+# the run and are never attached to a release.                                 #
 #                                                                              #
 # Required repository secrets (for Android signing):                           #
 #   ANDROID_KEYSTORE_BASE64    base64-encoded release keystore (.jks)          #
 #   ANDROID_KEYSTORE_PASSWORD  password for the keystore                       #
 #   ANDROID_KEY_ALIAS          key alias inside the keystore                   #
+#                                                                              #
+# Repository variables for the MSIX, from "Product identity" in Partner        #
+# Center. Without them the package is built with placeholders:                 #
+#   MSSTORE_IDENTITY_NAME, MSSTORE_PUBLISHER, MSSTORE_PUBLISHER_NAME           #
 #                                                                              #
 # Manual run (pick the branch in "Run workflow"):                              #
 #   tag empty    - dry run: builds the chosen branch and keeps the installers  #
@@ -142,10 +150,17 @@ jobs:
           args: ${{ matrix.args }}
 
   android:
-    name: "Android"
+    name: "${{ matrix.name }}"
     needs: "prepare"
     runs-on: "ubuntu-latest"
     timeout-minutes: 60
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: "Android APK", format: "apk", distribution: "" }
+          - { name: "Google Play AAB", format: "aab", distribution: "playstore" }
 
     permissions:
       contents: "write"
@@ -212,27 +227,84 @@ jobs:
             NDK_HOME="${ANDROID_NDK_LATEST_HOME}" pnpm run native:android:init
           fi
 
-      - name: "Run: Build and sign APK"
+      - name: "Run: Build and sign"
+        env:
+          FORMAT: ${{ matrix.format }}
+          DISTRIBUTION: ${{ matrix.distribution }}
         run: |
+          if [ -n "${DISTRIBUTION}" ]; then export VITE_DISTRIBUTION="${DISTRIBUTION}"; fi
           export ANDROID_KEYSTORE_PATH="${RUNNER_TEMP}/release.jks"
           echo "${KEYSTORE}" | base64 --decode > "${ANDROID_KEYSTORE_PATH}"
           export NDK_HOME="${ANDROID_NDK_LATEST_HOME}"
-          pnpm run native:android:apk
+          pnpm run "native:android:${FORMAT}"
 
-      - name: "Run: Keep the APK with the run"
-        if: needs.prepare.outputs.tag == ''
+      - name: "Run: Keep the package with the run"
+        if: matrix.format == 'aab' || needs.prepare.outputs.tag == ''
         uses: actions/upload-artifact@v7
         with:
-          name: "rhumb-android-apk"
-          path: "apps/native/dist-android/*.apk"
+          name: "rhumb-android-${{ matrix.format }}"
+          path: "apps/native/dist-android/*.${{ matrix.format }}"
           if-no-files-found: "error"
-          retention-days: 14
+          retention-days: 90
 
       - name: "Run: Attach APK to the release"
-        if: needs.prepare.outputs.tag != ''
+        if: matrix.format == 'apk' && needs.prepare.outputs.tag != ''
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ needs.prepare.outputs.tag }}
           GH_REPO: ${{ github.repository }}
         run: |
           gh release upload "${TAG}" apps/native/dist-android/*.apk --clobber
+
+  msstore:
+    name: "Microsoft Store MSIX"
+    needs: "prepare"
+    runs-on: "windows-latest"
+    timeout-minutes: 60
+
+    steps:
+      - name: "Setup: Checkout"
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.prepare.outputs.tag || github.sha }}
+
+      - name: "Setup: pnpm"
+        uses: pnpm/action-setup@v6
+
+      - name: "Setup: Node.js"
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: "pnpm"
+
+      - name: "Setup: Rust"
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: "Setup: Rust cache"
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: "apps/native/src-tauri"
+
+      - name: "Setup: Install dependencies"
+        run: "pnpm install --frozen-lockfile"
+
+      - name: "Check: Store identity"
+        if: vars.MSSTORE_IDENTITY_NAME == ''
+        shell: "bash"
+        run: echo "::warning::MSSTORE_* variables are not set; the Store would reject this MSIX"
+
+      - name: "Run: Build and pack MSIX"
+        env:
+          VITE_DISTRIBUTION: "msstore"
+          MSSTORE_IDENTITY_NAME: ${{ vars.MSSTORE_IDENTITY_NAME }}
+          MSSTORE_PUBLISHER: ${{ vars.MSSTORE_PUBLISHER }}
+          MSSTORE_PUBLISHER_NAME: ${{ vars.MSSTORE_PUBLISHER_NAME }}
+        run: "pnpm run native:msix"
+
+      - name: "Run: Keep the package with the run"
+        uses: actions/upload-artifact@v7
+        with:
+          name: "rhumb-msstore-msix"
+          path: "apps/native/dist-msix/*.msix"
+          if-no-files-found: "error"
+          retention-days: 90
