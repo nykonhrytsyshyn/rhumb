@@ -22,7 +22,8 @@
 #                                                                              #
 # Repository variables for the MSIX, from "Product identity" in Partner        #
 # Center. Without them the package is built with placeholders:                 #
-#   MSSTORE_IDENTITY_NAME, MSSTORE_PUBLISHER, MSSTORE_PUBLISHER_NAME           #
+#   MSSTORE_IDENTITY_NAME, MSSTORE_PUBLISHER, MSSTORE_PUBLISHER_NAME,          #
+#   MSSTORE_DISPLAY_NAME                                                       #
 #                                                                              #
 # Manual run (pick the branch in "Run workflow"):                              #
 #   tag empty    - dry run: builds the chosen branch and keeps the installers  #
@@ -299,6 +300,7 @@ jobs:
           MSSTORE_IDENTITY_NAME: ${{ vars.MSSTORE_IDENTITY_NAME }}
           MSSTORE_PUBLISHER: ${{ vars.MSSTORE_PUBLISHER }}
           MSSTORE_PUBLISHER_NAME: ${{ vars.MSSTORE_PUBLISHER_NAME }}
+          MSSTORE_DISPLAY_NAME: ${{ vars.MSSTORE_DISPLAY_NAME }}
         run: "pnpm run native:msix"
 
       - name: "Run: Keep the package with the run"
