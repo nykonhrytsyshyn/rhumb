@@ -6,23 +6,29 @@ import { withTrailingSlash, withoutTrailingSlash } from "./normalize-path";
 import { RouteNotFound } from "./route-not-found";
 import { routeTree } from "./route-tree";
 
+const trailingSlashRewrite = {
+  input: ({ url }: { url: URL }) => {
+    url.pathname = withTrailingSlash(url.pathname);
+
+    return url;
+  },
+  output: ({ url }: { url: URL }) => {
+    url.pathname = withoutTrailingSlash(url.pathname);
+
+    return url;
+  },
+};
+
+function keepsSlashesInAddress(): boolean {
+  return typeof window === "undefined" || window.location.protocol !== "tauri:";
+}
+
 export function createAppRouter(history?: RouterHistory) {
   const router = createRouter({
     routeTree,
     ...(history === undefined ? {} : { history }),
     trailingSlash: "always",
-    rewrite: {
-      input: ({ url }) => {
-        url.pathname = withTrailingSlash(url.pathname);
-
-        return url;
-      },
-      output: ({ url }) => {
-        url.pathname = withoutTrailingSlash(url.pathname);
-
-        return url;
-      },
-    },
+    ...(keepsSlashesInAddress() ? { rewrite: trailingSlashRewrite } : {}),
     defaultPreload: "intent",
     scrollRestoration: true,
     scrollToTopSelectors: ["body"],
