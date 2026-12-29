@@ -46,8 +46,10 @@ export function markdownPathFor(address: string): string | undefined {
     return `${prefix}/index.md`;
   }
 
-  if (rest === "/about/") {
-    return `${prefix}/about.md`;
+  const page = /^\/(about|privacy|terms|license)\/$/.exec(rest)?.[1];
+
+  if (page !== undefined) {
+    return `${prefix}/${page}.md`;
   }
 
   if (rest === "/docs/") {

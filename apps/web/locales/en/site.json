@@ -157,10 +157,12 @@
     "llms": "llms.txt",
     "llmsFull": "Full documentation (Markdown)",
     "repository": "Source code",
-    "security": "Security",
     "author": "Author",
     "copyright": "© {year} Rhumb · v{version}",
-    "license": "Free and open source"
+    "license": "Free and open source",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "licenseLink": "License"
   },
   "docs": {
     "sidebar": "Documentation",
@@ -204,5 +206,8 @@
         "text": "Skills, prompts and llms.txt."
       }
     }
+  },
+  "legal": {
+    "toc": "On this page"
   }
 }

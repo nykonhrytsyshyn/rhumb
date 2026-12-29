@@ -1,6 +1,6 @@
 import type { JSX, ReactNode } from "react";
 
-import "./docs-prose.css";
+import "@shared/styles/prose";
 
 export interface DocsLayoutArticleProps {
   readonly children: ReactNode;

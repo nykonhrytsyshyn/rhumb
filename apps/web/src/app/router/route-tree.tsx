@@ -13,6 +13,8 @@ import { RootLayout } from "./root-layout";
 
 const rootRoute = createRootRoute({ component: RootLayout });
 
+const LEGAL_SLUGS = ["privacy", "terms", "license"] as const;
+
 function pagesOf(parent: typeof rootRoute | AnyLanguageRoute) {
   return [
     createRoute({
@@ -38,6 +40,16 @@ function pagesOf(parent: typeof rootRoute | AnyLanguageRoute) {
       path: "docs/$slug",
       component: lazyRouteComponent(() => import("@pages/docs"), "DocsPage"),
     }),
+    ...LEGAL_SLUGS.map((slug) =>
+      createRoute({
+        getParentRoute: () => parent,
+        path: slug,
+        component: lazyRouteComponent(
+          () => import("@pages/legal"),
+          "LegalPage",
+        ),
+      }),
+    ),
   ];
 }
 

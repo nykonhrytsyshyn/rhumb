@@ -87,6 +87,36 @@ export function landingPage(
   };
 }
 
+export function legalPage(site: SiteInfo, doc: DocSource): SitePage {
+  const pathOf = (language: SeoLanguage): string =>
+    `${prefix(language)}/${doc.slug}/`;
+  const path = pathOf(doc.language);
+  const title = `${doc.title} · ${site.name}`;
+  const file = markdownPath(doc.language, `${doc.slug}.md`);
+
+  return {
+    spec: {
+      language: doc.language,
+      path,
+      title,
+      description: doc.description,
+      type: "website",
+      markdown: file,
+      alternates: alternatesOf(pathOf),
+      structured: {
+        "@type": "WebPage",
+        url: `${site.origin}${path}`,
+        name: title,
+        description: doc.description,
+        inLanguage: doc.language,
+        isPartOf: { "@id": `${site.origin}/#website` },
+      },
+    },
+    noscript: `<noscript><main>${markdown(doc.body)}</main></noscript>`,
+    markdown: { path: file, content: `${doc.body}\n` },
+  };
+}
+
 function readable(site: SiteInfo, language: SeoLanguage): string {
   const copy = SEO_COPY[language];
   const body = markdown(overviewMarkdown(site, language));

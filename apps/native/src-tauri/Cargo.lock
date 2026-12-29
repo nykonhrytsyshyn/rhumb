@@ -2566,7 +2566,7 @@ dependencies = [
 
 [[package]]
 name = "rhumb-native"
-version = "26.12.9"
+version = "26.12.10"
 dependencies = [
  "tauri",
  "tauri-build",

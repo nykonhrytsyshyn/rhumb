@@ -151,7 +151,8 @@
       "developerLocked": "Always on in the development build.",
       "assistant": "AI assistant",
       "assistantHint": "Connect a model with a key so that it can build diagrams and set up profiles for you.",
-      "soon": "Soon"
+      "soon": "Soon",
+      "privacy": "Privacy Policy"
     }
   },
   "samples": {

@@ -52,6 +52,7 @@ const values = {
   identityName: process.env.MSSTORE_IDENTITY_NAME || "Nykon.Rhumb",
   publisher: process.env.MSSTORE_PUBLISHER || "CN=Nykon",
   publisherName: process.env.MSSTORE_PUBLISHER_NAME || "Nykon",
+  displayName: process.env.MSSTORE_DISPLAY_NAME || "Rhumb",
   version: `${version}.0`,
 };
 

@@ -22,7 +22,8 @@
 #                                                                              #
 # Repository variables for the MSIX, from "Product identity" in Partner        #
 # Center. Without them the package is built with placeholders:                 #
-#   MSSTORE_IDENTITY_NAME, MSSTORE_PUBLISHER, MSSTORE_PUBLISHER_NAME           #
+#   MSSTORE_IDENTITY_NAME, MSSTORE_PUBLISHER, MSSTORE_PUBLISHER_NAME,          #
+#   MSSTORE_DISPLAY_NAME                                                       #
 #                                                                              #
 # Manual run (pick the branch in "Run workflow"):                              #
 #   tag empty    - dry run: builds the chosen branch and keeps the installers  #
@@ -236,7 +237,14 @@ jobs:
           export ANDROID_KEYSTORE_PATH="${RUNNER_TEMP}/release.jks"
           echo "${KEYSTORE}" | base64 --decode > "${ANDROID_KEYSTORE_PATH}"
           export NDK_HOME="${ANDROID_NDK_LATEST_HOME}"
+          export CARGO_PROFILE_RELEASE_STRIP=false
           pnpm run "native:android:${FORMAT}"
+
+          # Gradle only warns when it cannot extract the symbols
+          if [ "${FORMAT}" = "aab" ]; then
+            unzip -l apps/native/dist-android/*.aab | grep 'debugsymbols/.*\.sym' \
+              || { echo "::error::No native debug symbols in the AAB"; exit 1; }
+          fi
 
       - name: "Run: Keep the package with the run"
         if: matrix.format == 'aab' || needs.prepare.outputs.tag == ''
@@ -299,6 +307,7 @@ jobs:
           MSSTORE_IDENTITY_NAME: ${{ vars.MSSTORE_IDENTITY_NAME }}
           MSSTORE_PUBLISHER: ${{ vars.MSSTORE_PUBLISHER }}
           MSSTORE_PUBLISHER_NAME: ${{ vars.MSSTORE_PUBLISHER_NAME }}
+          MSSTORE_DISPLAY_NAME: ${{ vars.MSSTORE_DISPLAY_NAME }}
         run: "pnpm run native:msix"
 
       - name: "Run: Keep the package with the run"
