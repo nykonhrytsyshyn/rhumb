@@ -10,6 +10,7 @@ import { toast } from "./toast-manager";
 export interface NotifyOptions {
   readonly params?: InterpolationParams;
   readonly description?: string;
+  readonly timeout?: number;
   readonly action?: {
     readonly label: TranslationKey;
     readonly run: () => void;
@@ -20,7 +21,7 @@ export interface NotifyOptions {
 export function notify(
   type: "success" | "info" | "warning" | "error",
   title: TranslationKey,
-  { params, description, action }: NotifyOptions = {},
+  { params, description, timeout, action }: NotifyOptions = {},
 ): void {
   const language = languageStore.getSnapshot();
 
@@ -28,6 +29,7 @@ export function notify(
     type,
     title: translate(title, language, params),
     description,
+    ...(timeout === undefined ? {} : { timeout }),
     priority: type === "error" ? "high" : "low",
     ...(action === undefined
       ? {}

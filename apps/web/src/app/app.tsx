@@ -16,11 +16,13 @@ import { useNativeMenu } from "./menu/use-native-menu";
 import { router } from "./router/router";
 import { useAgentSurface } from "./use-agent-surface";
 import { useAndroidBars } from "./use-android-bars";
+import { useUpdateNotice } from "./use-update-notice";
 
 export function App(): JSX.Element {
   useAgentSurface();
   useNativeMenu();
   useAndroidBars();
+  useUpdateNotice();
 
   return (
     <ThemeProvider>
