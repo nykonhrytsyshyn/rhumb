@@ -139,5 +139,9 @@
     "restore": "Restore",
     "close": "Close",
     "exitFullscreen": "Exit full screen"
+  },
+  "update": {
+    "available": "Rhumb {version} is out",
+    "download": "Download"
   }
 }

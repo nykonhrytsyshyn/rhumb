@@ -81,6 +81,9 @@ and pick a branch:
 - Enter a tag such as `v26.12.42` to rebuild it and attach the installers to its
   release, for a release that did not get them.
 
+Every run also keeps the Google Play AAB and the Microsoft Store MSIX as its
+artifacts. They are uploaded to the stores by hand.
+
 ### Product version: CalVer
 
 ```text

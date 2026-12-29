@@ -17,6 +17,15 @@ Tauri shell around `apps/web`. All commands run from the repository root.
 | `pnpm native:ios:*`           | Same for iOS, macOS with Xcode only        |
 | `pnpm native:info`            | Shows what the toolchain is missing        |
 
+## Store packages
+
+`pnpm native:android:aab` builds the Google Play bundle and `pnpm native:msix`
+the Microsoft Store package (on Windows). "Releasing: Native Apps" builds both
+and keeps them as artifacts of the run; upload them to the store by hand.
+
+The MSIX is unsigned, as the Store signs it. To try it, unpack it and, with
+Developer Mode on, run `Add-AppxPackage -Register AppxManifest.xml`.
+
 ## Android setup (Windows)
 
 1. In Android Studio's SDK Manager install SDK Platform, Platform-Tools,

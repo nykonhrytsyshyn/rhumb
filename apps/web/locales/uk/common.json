@@ -139,5 +139,9 @@
     "restore": "Відновити",
     "close": "Закрити",
     "exitFullscreen": "Вийти з повноекранного режиму"
+  },
+  "update": {
+    "available": "Вийшла версія Rhumb {version}",
+    "download": "Завантажити"
   }
 }

@@ -46,6 +46,7 @@ api/bin/
 /nbbuild/
 /nbdist/
 dist-android/
+dist-msix/
 target/
 src-tauri/gen/
 /.nb-gradle/
