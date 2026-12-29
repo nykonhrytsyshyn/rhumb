@@ -10,6 +10,7 @@ import {
 } from "@shared/ui/dropdown-menu";
 
 import { useAutoHide } from "../model/use-auto-hide";
+import { useWindowBorder } from "../model/use-window-border";
 import { TitleBarItems } from "./title-bar-items";
 import { WindowControls } from "./window-controls";
 
@@ -30,6 +31,7 @@ export interface TitleBarProps {
 
 export function TitleBar({ menus }: TitleBarProps): JSX.Element {
   const t = useT();
+  useWindowBorder();
   const { fullscreen, near } = useAutoHide();
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const hidden = fullscreen && !near && openMenu === null;

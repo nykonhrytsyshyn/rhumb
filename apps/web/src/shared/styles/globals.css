@@ -11,9 +11,12 @@
     --top-inset: 2rem;
   }
 
-  /* In a full screen window the title bar slides away and takes no room. */
   :root.custom-titlebar.window-fullscreen {
     --top-inset: 0px;
+  }
+
+  :root.custom-titlebar.window-bordered::after {
+    @apply pointer-events-none fixed inset-0 z-tooltip border border-border content-[''];
   }
 
   #root {
