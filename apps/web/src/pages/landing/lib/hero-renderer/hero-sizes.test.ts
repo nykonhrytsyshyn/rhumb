@@ -9,4 +9,9 @@ describe("heroSizes", () => {
     expect(field).toEqual([500, 300]);
     expect(target).toEqual([2000, 1200]);
   });
+
+  it("covers wide screens and fits the wheel to narrow ones", () => {
+    expect(heroSizes(1440, 900, 1).scale).toBeCloseTo(900 / 456);
+    expect(heroSizes(400, 850, 1).scale).toBeCloseTo(400 / 456);
+  });
 });

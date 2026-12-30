@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="splash_background">#ffffff</color>
+    <color name="splash_foreground">#09090b</color>
+
+    <style name="Theme.Rhumb.Launch" parent="APP_THEME">
+        <item name="android:windowBackground">@drawable/splash_window</item>
+    </style>
+</resources>

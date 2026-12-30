@@ -1,4 +1,4 @@
-import { WHEEL_BOX } from "../../config/hero";
+import { WHEEL_BOX, WHEEL_MIN_WIDTH } from "../../config/hero";
 import { gradientFrameSize } from "../gradient-frame";
 
 const FIELD_SCALE = 0.5;
@@ -24,6 +24,9 @@ export function heroSizes(
     field: [Math.ceil(width * FIELD_SCALE), Math.ceil(height * FIELD_SCALE)],
     target: [Math.round(width * ratio), Math.round(height * ratio)],
     frame: gradientFrameSize(width, height),
-    scale: Math.max(width / WHEEL_BOX[0], height / WHEEL_BOX[1]),
+    scale: Math.min(
+      Math.max(width / WHEEL_BOX[0], height / WHEEL_BOX[1]),
+      width / WHEEL_MIN_WIDTH,
+    ),
   };
 }
