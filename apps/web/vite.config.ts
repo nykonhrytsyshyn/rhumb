@@ -168,7 +168,15 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ["**/*.{js,css,html,ico,png,webp,svg,woff2}"],
-        globIgnores: ["404.html", "_worker.js", "sw-precache-vary.js"],
+        globIgnores: [
+          "404.html",
+          "_worker.js",
+          "sw-precache-vary.js",
+          "assets/og-image.png",
+          "assets/banner-*.png",
+          "assets/screenshots/mobile-*.webp",
+          "assets/screenshots/desktop-banner.webp",
+        ],
         importScripts: ["sw-precache-vary.js"],
         navigateFallbackDenylist: [
           /\/[^/]+\.[a-z0-9]+$/i,
