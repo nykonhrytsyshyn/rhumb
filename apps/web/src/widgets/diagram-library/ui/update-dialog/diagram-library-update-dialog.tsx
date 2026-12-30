@@ -33,7 +33,7 @@ export function DiagramLibraryUpdateDialog({
 
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
-      <AlertDialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto p-0 data-[size=default]:max-w-[calc(100%-2rem)] data-[size=default]:sm:max-w-2xl">
+      <AlertDialogContent className="p-0 data-[size=default]:max-w-[calc(100%-2rem)] data-[size=default]:sm:max-w-2xl">
         <AlertDialogHeader className="px-6 pt-6">
           <AlertDialogTitle>
             {t("editor.library.updateDialog.title", { name })}
