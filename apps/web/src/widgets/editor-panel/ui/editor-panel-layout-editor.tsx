@@ -6,24 +6,24 @@ import { ResizeHandle } from "@shared/ui/resize-handle";
 import { SplitBackdrop } from "@shared/ui/split-backdrop";
 
 import {
-  type LayoutEditor,
   MOBILE_DEFAULT,
   MOBILE_LIMITS,
   desktopLimits,
+  layoutStore,
   panelWidth,
+  useLayoutEditor,
 } from "../model";
 
 export interface EditorPanelLayoutEditorProps {
-  readonly layout: LayoutEditor;
   readonly placement?: EditOverlayProps["placement"];
 }
 
 export function EditorPanelLayoutEditor({
-  layout,
   placement,
 }: EditorPanelLayoutEditorProps): JSX.Element {
   const t = useT();
-  const { editing, size, change, cancel, save } = layout;
+  const { editing, size } = useLayoutEditor();
+  const { change, cancel, save } = layoutStore;
 
   function content(): JSX.Element {
     const width = panelWidth(size.desktop);

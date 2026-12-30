@@ -13,17 +13,15 @@ import { type SheetSnap } from "@shared/lib/use-sheet-gestures";
 import {
   EditorPanelContext,
   MOBILE_DEFAULT,
-  type PanelSize,
   panelWidth,
   useBlurOnClose,
+  useLayoutEditor,
 } from "../model";
 
 export interface EditorPanelShellProps {
   readonly open: boolean;
   readonly onOpenChange: (open: boolean) => void;
   readonly defaultTab: string;
-  readonly size: PanelSize;
-  readonly editing: boolean;
   readonly children: ReactNode;
 }
 
@@ -31,13 +29,12 @@ export function EditorPanelShell({
   open,
   onOpenChange,
   defaultTab,
-  size,
-  editing,
   children,
 }: EditorPanelShellProps): JSX.Element {
   const panelRef = useRef<HTMLElement>(null);
   const [activeTab, setActiveTab] = useState(defaultTab);
 
+  const { size, editing } = useLayoutEditor();
   const [expanded, setExpanded] = useState(false);
   const shown = open || editing;
   const halfPercent = size.mobile ?? MOBILE_DEFAULT;

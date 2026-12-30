@@ -8,4 +8,5 @@ export {
   type PanelSize,
   panelWidth,
 } from "./panel-size";
-export { type LayoutEditor, useLayoutEditor } from "./use-layout-editor";
+export { layoutStore } from "./layout-store";
+export { useLayoutEditor } from "./use-layout-editor";

@@ -6,7 +6,7 @@ import { useRouterState } from "@tanstack/react-router";
 import { EXPORT_FORMAT_LABELS } from "@rhumb/export";
 
 import { DiagramCanvas } from "@widgets/diagram-canvas";
-import { EditorPanel, useLayoutEditor } from "@widgets/editor-panel";
+import { EditorPanel, layoutStore } from "@widgets/editor-panel";
 
 import { LanguageSwitcher } from "@features/i18n";
 import { ThemeToggler } from "@features/theme";
@@ -50,7 +50,6 @@ export function EditorPage(): JSX.Element {
   });
   const page = useEditorPage();
   const developer = useDeveloperMode();
-  const layout = useLayoutEditor();
 
   useEditorAgentActions(page);
 
@@ -150,8 +149,6 @@ export function EditorPage(): JSX.Element {
         open={page.panelOpen}
         onOpenChange={page.setPanelOpen}
         defaultTab="code"
-        size={layout.size}
-        editing={layout.editing}
       >
         <EditorPanel.Handle />
 
@@ -174,7 +171,7 @@ export function EditorPage(): JSX.Element {
                 onProfileRemove={page.removeProfile}
                 library={page.library}
                 developer={developer}
-                onEditLayout={layout.start}
+                onEditLayout={layoutStore.start}
               />
             </EditorPanel.Pane>
 
@@ -209,7 +206,7 @@ export function EditorPage(): JSX.Element {
         </EditorPanel.Body>
       </EditorPanel>
 
-      <EditorPanel.LayoutEditor layout={layout} />
+      <EditorPanel.LayoutEditor />
 
       <DiagramCanvas state={page.rendered} fitKey={page.fitKey}>
         <DiagramCanvas.Menu

@@ -48,6 +48,10 @@ export function ResizeHandle({
       style={style}
       onPointerDown={(event) => {
         event.currentTarget.setPointerCapture(event.pointerId);
+        event.currentTarget.setAttribute("data-dragging", "");
+      }}
+      onLostPointerCapture={(event) => {
+        event.currentTarget.removeAttribute("data-dragging");
       }}
       onPointerMove={(event) => {
         if (event.currentTarget.hasPointerCapture(event.pointerId)) {
