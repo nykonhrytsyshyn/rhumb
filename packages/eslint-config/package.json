@@ -1,6 +1,6 @@
 {
   "name": "@rhumb/eslint-config",
-  "version": "26.12.10",
+  "version": "26.12.11",
   "private": true,
   "type": "module",
   "exports": {
