@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import type { Size } from "@rhumb/kernel";
 import type { StandardProfile } from "@rhumb/profiles";
@@ -66,10 +66,15 @@ export function useRenderedDiagram(
     };
   }, [source, profile, key, delayMs]);
 
-  return {
-    svg: settled.svg,
-    size: settled.size,
-    error: settled.error,
-    pending: profile !== undefined && settled.key !== key,
-  };
+  const pending = profile !== undefined && settled.key !== key;
+
+  return useMemo(
+    () => ({
+      svg: settled.svg,
+      size: settled.size,
+      error: settled.error,
+      pending,
+    }),
+    [settled.svg, settled.size, settled.error, pending],
+  );
 }
