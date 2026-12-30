@@ -1,7 +1,7 @@
 import { type JSX, useId } from "react";
 
 import { useT } from "@shared/i18n";
-import { Label } from "@shared/ui/label";
+import { SettingRow } from "@shared/ui/setting-row";
 import { Switch } from "@shared/ui/switch";
 
 import type { DeveloperMode } from "../../../../model/use-developer-mode";
@@ -17,25 +17,21 @@ export function DevModeSetting({
   const id = useId();
 
   return (
-    <div className="flex flex-col gap-1">
-      <div className="flex items-center gap-2">
-        <Switch
-          id={id}
-          checked={developer.enabled}
-          disabled={developer.locked}
-          onCheckedChange={developer.setEnabled}
-        />
-
-        <Label htmlFor={id} className="text-sm">
-          {t("editor.config.other.developer")}
-        </Label>
-      </div>
-
-      <p className="text-xs text-muted-foreground">
-        {developer.locked
+    <SettingRow
+      title={t("editor.config.other.developer")}
+      description={
+        developer.locked
           ? t("editor.config.other.developerLocked")
-          : t("editor.config.other.developerHint")}
-      </p>
-    </div>
+          : t("editor.config.other.developerHint")
+      }
+      htmlFor={id}
+    >
+      <Switch
+        id={id}
+        checked={developer.enabled}
+        disabled={developer.locked}
+        onCheckedChange={developer.setEnabled}
+      />
+    </SettingRow>
   );
 }

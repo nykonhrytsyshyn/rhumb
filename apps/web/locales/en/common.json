@@ -24,7 +24,12 @@
   "panel": {
     "open": "Open panel",
     "close": "Close panel",
-    "handle": "Toggle panel"
+    "handle": "Toggle panel",
+    "resize": "Resize panel",
+    "editTitle": "Panel size",
+    "reset": "Reset to default",
+    "cancel": "Cancel",
+    "save": "Save"
   },
   "canvas": {
     "zoomIn": "Zoom in",
