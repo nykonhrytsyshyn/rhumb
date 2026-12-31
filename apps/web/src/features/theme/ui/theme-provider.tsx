@@ -8,6 +8,8 @@ import {
 
 import { isTauri } from "@tauri-apps/api/core";
 
+import { androidBridge } from "@shared/lib/android-bridge";
+
 import { applyTheme } from "../lib/apply-theme";
 import { COLOR_SCHEME_QUERY } from "../lib/constants";
 import { readTheme } from "../model/read-theme";
@@ -62,6 +64,8 @@ export function ThemeProvider({
   }, [theme]);
 
   useEffect(() => {
+    androidBridge()?.setTheme(theme);
+
     if (isTauri()) {
       void import("@tauri-apps/api/window").then(({ getCurrentWindow }) =>
         getCurrentWindow().setTheme(theme === "system" ? null : theme),

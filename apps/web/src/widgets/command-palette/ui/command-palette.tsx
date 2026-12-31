@@ -34,7 +34,7 @@ export function CommandPalette(): JSX.Element {
     <Dialog open={open} onOpenChange={paletteStore.setOpen}>
       <DialogContent
         {...(container instanceof HTMLElement ? { container } : {})}
-        className="top-[calc(var(--top-inset)+12dvh)] translate-y-0 gap-0 overflow-hidden p-0 sm:max-w-2xl sm:pointer-fine:top-1/2 sm:pointer-fine:-translate-y-1/2"
+        className="top-[calc(var(--top-inset)+12dvh)] translate-y-0 gap-0 overflow-hidden p-0 sm:max-w-2xl sm:pointer-fine:top-[calc(50%+var(--top-inset)/2)] sm:pointer-fine:-translate-y-1/2"
       >
         <DialogHeader className="sr-only">
           <DialogTitle>{t("common.palette.title")}</DialogTitle>

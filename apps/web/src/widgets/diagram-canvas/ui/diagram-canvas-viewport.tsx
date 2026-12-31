@@ -1,4 +1,4 @@
-import type { JSX } from "react";
+import { type JSX, memo } from "react";
 import { TransformComponent, TransformWrapper } from "react-zoom-pan-pinch";
 
 import { useT } from "@shared/i18n";
@@ -11,7 +11,7 @@ import {
   useDiagramCanvas,
 } from "../model";
 
-export function DiagramCanvasViewport(): JSX.Element {
+function Viewport(): JSX.Element {
   const t = useT();
   const { state, transformRef } = useDiagramCanvas();
 
@@ -41,3 +41,5 @@ export function DiagramCanvasViewport(): JSX.Element {
     </TransformWrapper>
   );
 }
+
+export const DiagramCanvasViewport = memo(Viewport);

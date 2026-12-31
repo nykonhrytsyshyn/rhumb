@@ -111,3 +111,8 @@
     padding-bottom: 0;
   }
 }
+
+@property --panel-height {
+  syntax: "*";
+  inherits: false;
+}

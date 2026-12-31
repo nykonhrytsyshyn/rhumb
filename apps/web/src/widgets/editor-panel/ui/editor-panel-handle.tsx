@@ -1,13 +1,18 @@
 import type { JSX } from "react";
 
 import { useT } from "@shared/i18n";
+import {
+  stepSnap,
+  toggleSnap,
+  useSheetGestures,
+} from "@shared/lib/use-sheet-gestures";
 
-import { useEditorPanel, useSheetGestures } from "../model";
+import { useEditorPanel } from "../model";
 
 export function EditorPanelHandle(): JSX.Element {
   const t = useT();
-  const { open, onOpenChange } = useEditorPanel();
-  const gestures = useSheetGestures(open, onOpenChange);
+  const { open, snap, onSnapChange, panelRef, halfPercent } = useEditorPanel();
+  const gestures = useSheetGestures(snap, onSnapChange, panelRef, halfPercent);
 
   return (
     <div
@@ -18,7 +23,10 @@ export function EditorPanelHandle(): JSX.Element {
       className="flex h-[calc(2.5rem+env(safe-area-inset-bottom))] shrink-0 touch-none flex-col items-center justify-center px-4 pb-[env(safe-area-inset-bottom)] md:hidden moz:h-10 moz:pb-0"
       onKeyDown={(event) => {
         if (event.key === "Enter" || event.key === " ") {
-          onOpenChange(!open);
+          onSnapChange(toggleSnap(snap));
+        } else if (event.key === "ArrowUp" || event.key === "ArrowDown") {
+          event.preventDefault();
+          onSnapChange(stepSnap(snap, event.key === "ArrowUp" ? 1 : -1));
         }
       }}
       {...gestures}

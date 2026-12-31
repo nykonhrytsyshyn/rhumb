@@ -15,6 +15,7 @@ export interface ConfigTabProps {
   ) => Promise<boolean>;
   readonly library: DiagramLibrary;
   readonly developer: DeveloperMode;
+  readonly onEditLayout: () => void;
 }
 
 export function ConfigTab({
@@ -23,6 +24,7 @@ export function ConfigTab({
   onProfileRemove,
   library,
   developer,
+  onEditLayout,
 }: ConfigTabProps): JSX.Element {
   return (
     <div className="flex flex-col gap-4 p-4">
@@ -32,7 +34,7 @@ export function ConfigTab({
         onProfileSelect={onProfileSelect}
         onProfileRemove={onProfileRemove}
       />
-      <OtherSection developer={developer} />
+      <OtherSection developer={developer} onEditLayout={onEditLayout} />
     </div>
   );
 }

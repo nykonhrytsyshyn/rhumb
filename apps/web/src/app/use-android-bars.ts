@@ -25,9 +25,17 @@ export function useAndroidBars(): void {
     window.addEventListener("rhumbinsets", inset);
 
     sync();
+
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => {
+        bridge.ready();
+      });
+    });
+
     observer.observe(root, { attributeFilter: ["class"] });
 
     return () => {
+      cancelAnimationFrame(frame);
       observer.disconnect();
       window.removeEventListener("rhumbinsets", inset);
     };

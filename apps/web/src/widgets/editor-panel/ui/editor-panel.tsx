@@ -3,6 +3,7 @@ import type { JSX } from "react";
 import { EditorPanelBody } from "./editor-panel-body";
 import { EditorPanelContent } from "./editor-panel-content";
 import { EditorPanelHandle } from "./editor-panel-handle";
+import { EditorPanelLayoutEditor } from "./editor-panel-layout-editor";
 import { EditorPanelPane } from "./editor-panel-pane";
 import { EditorPanelSection } from "./editor-panel-section";
 import {
@@ -21,6 +22,7 @@ interface EditorPanelComponent {
   Pane: typeof EditorPanelPane;
   Section: typeof EditorPanelSection;
   Toggle: typeof EditorPanelToggle;
+  LayoutEditor: typeof EditorPanelLayoutEditor;
 }
 
 export const EditorPanel: EditorPanelComponent = Object.assign(
@@ -33,5 +35,6 @@ export const EditorPanel: EditorPanelComponent = Object.assign(
     Pane: EditorPanelPane,
     Section: EditorPanelSection,
     Toggle: EditorPanelToggle,
+    LayoutEditor: EditorPanelLayoutEditor,
   },
 );

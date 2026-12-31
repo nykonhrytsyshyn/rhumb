@@ -21,6 +21,9 @@
       "dependsOn": [
         "^build"
       ],
+      "env": [
+        "NODE_ENV"
+      ],
       "outputs": [
         "dist/**"
       ]

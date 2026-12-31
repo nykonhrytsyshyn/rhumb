@@ -12,7 +12,16 @@ function pointer(y: number): PointerEvent {
 
 function setup(open: boolean) {
   const onOpenChange = vi.fn();
-  const { result } = renderHook(() => useSheetGestures(open, onOpenChange));
+  const { result } = renderHook(() =>
+    useSheetGestures(
+      open ? "half" : "closed",
+      (snap) => {
+        onOpenChange(snap !== "closed");
+      },
+      { current: null },
+      72,
+    ),
+  );
 
   return { handle: result.current, onOpenChange };
 }
@@ -73,5 +82,18 @@ describe("useSheetGestures", () => {
       handle.onWheel({ deltaY: 0 } as WheelEvent);
     });
     expect(onOpenChange).toHaveBeenCalledTimes(2);
+  });
+
+  it("steps from half open to full on a swipe up", () => {
+    const onSnapChange = vi.fn();
+    const { result } = renderHook(() =>
+      useSheetGestures("half", onSnapChange, { current: null }, 72),
+    );
+
+    act(() => {
+      result.current.onPointerDown(pointer(300));
+      result.current.onPointerUp(pointer(100));
+    });
+    expect(onSnapChange).toHaveBeenLastCalledWith("full");
   });
 });

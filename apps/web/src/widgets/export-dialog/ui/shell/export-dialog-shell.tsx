@@ -29,7 +29,7 @@ export function ExportDialogShell({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         closeLabel={closeLabel}
-        className="flex max-h-[calc(100dvh-2rem)] flex-col gap-0 overflow-hidden p-0 sm:max-w-[calc(100dvw-2rem)] lg:max-w-[calc(100dvw-4rem)] xl:max-w-6xl"
+        className="flex flex-col gap-0 overflow-hidden p-0 sm:max-w-[calc(100dvw-2rem)] lg:max-w-[calc(100dvw-4rem)] xl:max-w-6xl"
       >
         <DialogHeader className="shrink-0 px-4 py-3.5 pr-14">
           {title && <DialogTitle>{title}</DialogTitle>}

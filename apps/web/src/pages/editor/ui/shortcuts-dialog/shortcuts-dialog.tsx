@@ -57,10 +57,7 @@ export function ShortcutsDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent
-        closeLabel={t("common.shortcuts.close")}
-        className="max-h-[80vh] overflow-y-auto p-6"
-      >
+      <DialogContent closeLabel={t("common.shortcuts.close")} className="p-6">
         <DialogHeader>
           <DialogTitle>{t("common.shortcuts.title")}</DialogTitle>
         </DialogHeader>
