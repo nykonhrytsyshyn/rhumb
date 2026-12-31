@@ -86,7 +86,7 @@ function nest(request: LayoutRequest): readonly ElkNode[] {
   const shared = sharedOptions(request);
   const inside = (parent: string | undefined): readonly ElkNode[] => [
     ...groups
-      .filter((group) => (group.parent ?? undefined) === parent)
+      .filter((group) => group.parent === parent)
       .map((group) => toElkGroup(group, inside(group.id), shared)),
     ...request.nodes
       .map((node, index) => ({ node, index }))

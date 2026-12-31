@@ -177,7 +177,7 @@ function latestKnownVersion(baseRef: string): CalVer | null {
       (best, version) =>
         best === null || compareCalVer(version, best) > 0 ? version : best,
       null,
-    ) ?? null
+    )
   );
 }
 
