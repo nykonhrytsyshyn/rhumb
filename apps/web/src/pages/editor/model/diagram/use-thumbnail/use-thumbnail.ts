@@ -5,6 +5,8 @@ import type { StandardProfile } from "@rhumb/profiles";
 import { getErrorMessage } from "@shared/lib/get-error-message";
 
 import { renderDiagram } from "../../../api/render-diagram";
+import { loadProfileFont } from "../../../lib/load-profile-font";
+import { readThumbnail, writeThumbnail } from "./thumbnail-store";
 
 export interface Thumbnail {
   readonly svg: string | null;
@@ -14,6 +16,32 @@ export interface Thumbnail {
 const CACHE_LIMIT = 48;
 const cache = new Map<string, string>();
 let queue: Promise<void> = Promise.resolve();
+
+async function draw(
+  key: string,
+  source: string,
+  profile: StandardProfile,
+): Promise<string> {
+  const cached = cache.get(key);
+
+  if (cached !== undefined) {
+    return cached;
+  }
+
+  const stored = await readThumbnail(key);
+
+  if (stored !== undefined) {
+    await loadProfileFont(profile);
+
+    return stored;
+  }
+
+  const { svg } = await renderDiagram(source, profile);
+
+  void writeThumbnail(key, svg);
+
+  return svg;
+}
 
 function remember(key: string, svg: string): void {
   cache.delete(key);
@@ -51,8 +79,7 @@ export function useThumbnail(
       }
 
       try {
-        const svg =
-          cache.get(key) ?? (await renderDiagram(source, profile)).svg;
+        const svg = await draw(key, source, profile);
 
         remember(key, svg);
         setSettled({ key, svg, error: null });
