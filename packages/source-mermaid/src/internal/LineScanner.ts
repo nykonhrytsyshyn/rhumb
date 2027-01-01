@@ -205,7 +205,7 @@ export class LineScanner {
       }
     }
 
-    return this.match(/\|([^|]*)\|/)?.[1] ?? undefined;
+    return this.match(/\|([^|]*)\|/)?.[1];
   }
 
   /** Consumes a standalone link token such as `-->`, `==>` or `-.->`. */

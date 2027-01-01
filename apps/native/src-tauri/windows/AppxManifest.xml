@@ -35,7 +35,7 @@
       Executable="rhumb-native.exe"
       EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements
-        DisplayName="{{displayName}}"
+        DisplayName="Rhumb"
         Description="Standard-conforming diagrams for software and engineering docs"
         BackgroundColor="transparent"
         Square150x150Logo="Assets\Square150x150Logo.png"

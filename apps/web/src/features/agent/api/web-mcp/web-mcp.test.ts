@@ -43,7 +43,10 @@ describe("bindWebMcp", () => {
     const registry = actions();
     const unbind = bindWebMcp(registry, {
       modelContext: {
-        registerTool: (tool: never) => registered.push(tool),
+        registerTool: (tool: {
+          name: string;
+          execute: (input: Record<string, unknown>) => Promise<unknown>;
+        }) => registered.push(tool),
         unregisterTool,
       },
     });

@@ -23,7 +23,7 @@ export function EditorPanelTabs({ tabs }: EditorPanelTabsProps): JSX.Element {
       className={cn(
         "grid h-12 w-full grid-cols-(--tab-columns) max-md:border-t",
         "max-2xl:grid-cols-(--tab-grid-template-columns)",
-        "max-2xl:transition-[grid-template-columns] max-2xl:duration-400 max-2xl:ease-in-out",
+        "max-2xl:transition-[grid-template-columns] max-2xl:duration-200 max-2xl:ease-in-out",
         "max-2xl:motion-reduce:transition-none",
       )}
       style={

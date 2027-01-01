@@ -9,6 +9,18 @@ import {
 
 import { useEditorPanel } from "../model";
 
+function preventFling(node: HTMLDivElement): () => void {
+  function cancel(event: TouchEvent): void {
+    event.preventDefault();
+  }
+
+  node.addEventListener("touchmove", cancel, { passive: false });
+
+  return () => {
+    node.removeEventListener("touchmove", cancel);
+  };
+}
+
 export function EditorPanelHandle(): JSX.Element {
   const t = useT();
   const { open, snap, onSnapChange, panelRef, halfPercent } = useEditorPanel();
@@ -16,6 +28,7 @@ export function EditorPanelHandle(): JSX.Element {
 
   return (
     <div
+      ref={preventFling}
       role="button"
       tabIndex={0}
       aria-label={t("common.panel.handle")}

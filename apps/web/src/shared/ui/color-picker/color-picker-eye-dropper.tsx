@@ -22,7 +22,7 @@ function getEyeDropperConstructor(): EyeDropperConstructor | undefined {
     return undefined;
   }
 
-  const candidate: unknown = window.EyeDropper;
+  const candidate = window.EyeDropper;
 
   return typeof candidate === "function"
     ? (candidate as EyeDropperConstructor)
